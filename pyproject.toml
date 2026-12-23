@@ -1,0 +1,20 @@
+[project]
+name = "carchatbot"
+version = "0.1.0"
+description = "Open-source car market AI agent for Uzbekistan"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+  "langchain>=1.0",
+  "langgraph>=1.0",
+  "langchain-ollama",
+  "psycopg[binary,pool]>=3.2",
+  "pgvector",
+  "httpx",
+  "trafilatura",
+  "pydantic>=2",
+  "pydantic-settings",
+  "selectolax>=1.0.2",
+]
+
+[dependency-groups]
+dev = ["pytest"]

@@ -1,0 +1,986 @@
+source,external_id,url,title,model_raw,year,mileage_km,engine_cc,fuel,transmission,body_type,price,currency,city,posted_at
+avtoelon_uz,7778225,https://avtoelon.uz/a/show/7778225,Changan Nevo Q06,Nevo Q06,2026,,1700,ev,automatic,Кроссовер,36900,USD,Ташкент,2026-12-23T15:29:35+05:00
+avtoelon_uz,7556989,https://avtoelon.uz/a/show/7556989,Dong Feng Aeolus L7,Aeolus L7,2026,,,ev,,,22200,USD,Ташкент,2026-12-23T15:29:27+05:00
+avtoelon_uz,7758744,https://avtoelon.uz/a/show/7758744,Xpeng GX,GX,2026,,,hybrid,,,73000,USD,Ташкент,2026-12-23T15:29:18+05:00
+avtoelon_uz,7256532,https://avtoelon.uz/a/show/7256532,ВАЗ (Lada) Vesta,Vesta,2025,,1600,petrol,automatic,Седан,14099,USD,Ташкент,2026-12-23T15:29:10+05:00
+avtoelon_uz,6071382,https://avtoelon.uz/a/show/6071382,Chery Tiggo 2,Tiggo 2,2026,,1200,petrol,automatic,Хэтчбек,17822,USD,Бухара,2026-12-23T15:28:54+05:00
+avtoelon_uz,6772057,https://avtoelon.uz/a/show/6772057,BYD Chazor,Chazor,2026,,1500,hybrid,automatic,Седан,21222,USD,Бухара,2026-12-23T15:28:46+05:00
+avtoelon_uz,6771788,https://avtoelon.uz/a/show/6771788,Haval H6,H6,2026,,1500,petrol,automatic,Кроссовер,27028,USD,Наманган,2026-12-23T15:28:38+05:00
+avtoelon_uz,7686874,https://avtoelon.uz/a/show/7686874,LI L9 Livis,L9 Livis,2026,,,hybrid,automatic,Кроссовер,107804,USD,Самарканд,2026-12-23T15:28:30+05:00
+avtoelon_uz,7596357,https://avtoelon.uz/a/show/7596357,Chery Tiggo 8 Hybrid,Tiggo 8 Hybrid,2026,,1500,hybrid,automatic,Кроссовер,31091,USD,Ташкент,2026-12-23T15:28:21+05:00
+avtoelon_uz,6937157,https://avtoelon.uz/a/show/6937157,BYD Song Plus DM-i,Song Plus DM-i,2026,,1500,hybrid,automatic,Седан,32111,USD,Самарканд,2026-12-23T15:28:13+05:00
+avtoelon_uz,5839022,https://avtoelon.uz/a/show/5839022,BYD Yuan UP,Yuan UP,2026,,,ev,automatic,Кроссовер,22118,USD,Коканд,2026-12-23T15:28:05+05:00
+avtoelon_uz,5389165,https://avtoelon.uz/a/show/5389165,BYD Song Pro DM-i,Song Pro DM-i,2026,,1500,hybrid,automatic,Кроссовер,26306,USD,Ташкент,2026-12-23T15:27:57+05:00
+avtoelon_uz,6456849,https://avtoelon.uz/a/show/6456849,Chevrolet Captiva,Captiva,2025,,,petrol,manual,Кроссовер,27774,USD,Ташкент,2026-12-23T15:27:48+05:00
+avtoelon_uz,7112758,https://avtoelon.uz/a/show/7112758,Great Wall Wingle 7,Wingle 7,2026,,,petrol,automatic,Пикап,29847,USD,Бухара,2026-12-23T15:27:40+05:00
+avtoelon_uz,6909761,https://avtoelon.uz/a/show/6909761,Haval H9,H9,2026,,,petrol,,Внедорожник,44361,USD,Ташкент,2026-12-23T15:27:24+05:00
+avtoelon_uz,6961529,https://avtoelon.uz/a/show/6961529,BYD Atto 8,Atto 8,2026,,,hybrid,automatic,Кроссовер,43938,USD,Наманган,2026-12-23T15:27:16+05:00
+avtoelon_uz,5670622,https://avtoelon.uz/a/show/5670622,Chery Tiggo 8 Pro,Tiggo 8 Pro,2026,,1500,petrol,automatic,Кроссовер,33165,USD,Наманган,2026-12-23T15:27:08+05:00
+avtoelon_uz,7781361,https://avtoelon.uz/a/show/7781361,Chevrolet Gentra,Gentra,2017,395000,1800,gas,manual,Седан,6300,USD,Сариасия,2026-12-23T15:27:05+05:00
+avtoelon_uz,7112753,https://avtoelon.uz/a/show/7112753,Haval H9,H9,2026,,,petrol,automatic,Кроссовер,47263,USD,Бухара,2026-12-23T15:26:59+05:00
+avtoelon_uz,7604044,https://avtoelon.uz/a/show/7604044,Chery Tiggo 4 Pro,Tiggo 4 Pro,2026,,1500,petrol,automatic,Кроссовер,19481,USD,Ташкент,2026-12-23T15:26:51+05:00
+avtoelon_uz,6173553,https://avtoelon.uz/a/show/6173553,Kia K5,K5,2026,,1500,petrol,automatic,Седан,31506,USD,Ташкент,2026-12-23T15:26:43+05:00
+avtoelon_uz,6961972,https://avtoelon.uz/a/show/6961972,BYD Seal 06,Seal 06,2026,,,hybrid,automatic,Седан,29847,USD,Ташкент,2026-12-23T15:26:35+05:00
+avtoelon_uz,6456879,https://avtoelon.uz/a/show/6456879,Chevrolet Onix,Onix,2026,,,petrol,,Седан,13084,USD,Ташкент,2026-12-23T15:26:18+05:00
+avtoelon_uz,6771938,https://avtoelon.uz/a/show/6771938,Haval H6,H6,2026,,,petrol,automatic,Кроссовер,26945,USD,Самарканд,2026-12-23T15:26:10+05:00
+avtoelon_uz,6937856,https://avtoelon.uz/a/show/6937856,BYD Seagull,Seagull,2026,,,ev,automatic,Хэтчбек,17275,USD,Самарканд,2026-12-23T15:26:02+05:00
+avtoelon_uz,6961616,https://avtoelon.uz/a/show/6961616,BYD Atto 8,Atto 8,2026,,,hybrid,automatic,Кроссовер,43938,USD,Коканд,2026-12-23T15:25:53+05:00
+avtoelon_uz,7333885,https://avtoelon.uz/a/show/7333885,Chevrolet Onix,Onix,2026,,,petrol,,Седан,16578,USD,Ташкент,2026-12-23T15:25:45+05:00
+avtoelon_uz,5670643,https://avtoelon.uz/a/show/5670643,Chery Arrizo,Arrizo,2026,,1500,petrol,automatic,Седан,19896,USD,Ташкент,2026-12-23T15:25:37+05:00
+avtoelon_uz,6771915,https://avtoelon.uz/a/show/6771915,Haval M6,M6,2026,,1500,petrol,automatic,Кроссовер,20725,USD,Самарканд,2026-12-23T15:25:29+05:00
+avtoelon_uz,7792917,https://avtoelon.uz/a/show/7792917,Chevrolet Cobalt,Cobalt,2025,,1500,petrol,automatic,Седан,12025,USD,Хива,2026-12-23T15:25:24+05:00
+avtoelon_uz,7745896,https://avtoelon.uz/a/show/7745896,Chevrolet Gentra,Gentra,2023,159000,1800,gas,manual,Седан,8200,USD,Бухара,2026-12-23T15:25:21+05:00
+avtoelon_uz,7604053,https://avtoelon.uz/a/show/7604053,Chery Tiggo 9 Hybrid,Tiggo 9 Hybrid,2026,,1500,hybrid,automatic,Кроссовер,45605,USD,Ташкент,2026-12-23T15:25:20+05:00
+avtoelon_uz,7794693,https://avtoelon.uz/a/show/7794693,Chevrolet Spark,Spark,2020,108000,1300,petrol,automatic,Хэтчбек,7300,USD,Ташкент,2026-12-23T15:25:20+05:00
+avtoelon_uz,7624154,https://avtoelon.uz/a/show/7624154,Deepal SL03,SL03,2024,90000,,ev,automatic,,19500,USD,Наманган,2026-12-23T15:25:19+05:00
+avtoelon_uz,7750501,https://avtoelon.uz/a/show/7750501,Chevrolet Labo,Labo,2022,247000,,gas,,Пикап,5800,USD,Фергана,2026-12-23T15:25:17+05:00
+avtoelon_uz,7787703,https://avtoelon.uz/a/show/7787703,Haval M6,M6,2025,30000,,gas,,,17000,USD,Коканд,2026-12-23T15:25:17+05:00
+avtoelon_uz,7778649,https://avtoelon.uz/a/show/7778649,Chevrolet Damas,Damas,2022,115000,,gas,,Седан,5000,USD,Самарканд,2026-12-23T15:25:16+05:00
+avtoelon_uz,6510535,https://avtoelon.uz/a/show/6510535,BYD Sealion 7,Sealion 7,2026,,,ev,automatic,Кроссовер,37411,USD,Ташкент,2026-12-23T15:25:12+05:00
+avtoelon_uz,7806665,https://avtoelon.uz/a/show/7806665,Arcfox Alpha-T,Alpha-T,2026,,,hybrid,automatic,Кроссовер,25294,USD,Ташкент,2026-12-23T15:24:35+05:00
+avtoelon_uz,7740205,https://avtoelon.uz/a/show/7740205,Toyota RAV 4,RAV 4,2026,,,petrol,automatic,Кроссовер,58136,USD,Самарканд,2026-12-23T15:24:27+05:00
+avtoelon_uz,6703507,https://avtoelon.uz/a/show/6703507,Shineray M7,M7,2025,,0,petrol,,,18566,USD,Ташкент,2026-12-23T15:24:18+05:00
+avtoelon_uz,6700671,https://avtoelon.uz/a/show/6700671,LI L6,L6,2025,,,petrol,,Кроссовер,47263,USD,Ташкент,2026-12-23T15:24:10+05:00
+avtoelon_uz,6628115,https://avtoelon.uz/a/show/6628115,Chevrolet Tahoe,Tahoe,2025,,,petrol,,Внедорожник,121455,USD,Ташкент,2026-12-23T15:24:01+05:00
+avtoelon_uz,7130817,https://avtoelon.uz/a/show/7130817,Deepal S09,S09,2026,,,hybrid,automatic,Кроссовер,61121,USD,Ташкент,2026-12-23T15:23:53+05:00
+avtoelon_uz,7807461,https://avtoelon.uz/a/show/7807461,Chevrolet Nexia 2,Nexia 2,2015,60000,1600,petrol,manual,Седан,6000,USD,Карши,2026-12-23T15:23:45+05:00
+avtoelon_uz,6772073,https://avtoelon.uz/a/show/6772073,BYD Song Plus Champion Edition,Song Plus Champion Edition,2026,,,ev,automatic,Кроссовер,32111,USD,Бухара,2026-12-23T15:23:44+05:00
+avtoelon_uz,6771856,https://avtoelon.uz/a/show/6771856,Haval H6,H6,2026,,,petrol,automatic,Кроссовер,26945,USD,Ташкент,2026-12-23T15:23:36+05:00
+avtoelon_uz,6947112,https://avtoelon.uz/a/show/6947112,LI L6,L6,2024,,,hybrid,automatic,Кроссовер,58044,USD,Самарканд,2026-12-23T15:23:27+05:00
+avtoelon_uz,7655901,https://avtoelon.uz/a/show/7655901,Hyundai Palisade,Palisade,2025,3550,2500,hybrid,,,67900,USD,Ташкент,2026-12-23T15:23:19+05:00
+avtoelon_uz,7759446,https://avtoelon.uz/a/show/7759446,Zeekr 8x,8x,2026,,,hybrid,,,109000,USD,Ташкент,2026-12-23T15:23:10+05:00
+avtoelon_uz,7333877,https://avtoelon.uz/a/show/7333877,Chevrolet Damas,Damas,2026,,,petrol,,Минивэн,7992,USD,Ташкент,2026-12-23T15:23:01+05:00
+avtoelon_uz,7807622,https://avtoelon.uz/a/show/7807622,Chevrolet Gentra,Gentra,2018,315000,1800,petrol,manual,Седан,6950,USD,Фергана,2026-12-23T15:22:58+05:00
+avtoelon_uz,7537484,https://avtoelon.uz/a/show/7537484,Haval H7,H7,2026,,,hybrid,automatic,Кроссовер,37311,USD,Ташкент,2026-12-23T15:22:53+05:00
+avtoelon_uz,6684574,https://avtoelon.uz/a/show/6684574,BYD Song Plus EV Champion,Song Plus EV Champion,2026,,,ev,,Кроссовер,32783,USD,Наманган,2026-12-23T15:22:44+05:00
+avtoelon_uz,5354096,https://avtoelon.uz/a/show/5354096,Chery Tiggo 7,Tiggo 7,2026,,1500,petrol,automatic,Кроссовер,22798,USD,Самарканд,2026-12-23T15:22:36+05:00
+avtoelon_uz,7112701,https://avtoelon.uz/a/show/7112701,Haval M6,M6,2026,,,petrol,automatic,Кроссовер,23213,USD,Бухара,2026-12-23T15:22:27+05:00
+avtoelon_uz,7666216,https://avtoelon.uz/a/show/7666216,Chery Arrizo 6 Pro,Arrizo 6 Pro,2026,,1500,petrol,automatic,Седан,24042,USD,Ташкент,2026-12-23T15:22:19+05:00
+avtoelon_uz,7381515,https://avtoelon.uz/a/show/7381515,Kia K3,K3,2026,,1400,petrol,automatic,Седан,19896,USD,Ташкент,2026-12-23T15:22:10+05:00
+avtoelon_uz,7251247,https://avtoelon.uz/a/show/7251247,BYD Yuan UP DM-i,Yuan UP DM-i,2026,,1500,hybrid,automatic,Кроссовер,22118,USD,Самарканд,2026-12-23T15:22:02+05:00
+avtoelon_uz,5721855,https://avtoelon.uz/a/show/5721855,BYD Chazor,Chazor,2026,,,hybrid,automatic,Седан,22870,USD,Коканд,2026-12-23T15:21:53+05:00
+avtoelon_uz,6296181,https://avtoelon.uz/a/show/6296181,BYD Yuan UP,Yuan UP,2026,,,ev,automatic,Кроссовер,22118,USD,Ташкент,2026-12-23T15:21:45+05:00
+avtoelon_uz,7801495,https://avtoelon.uz/a/show/7801495,Chevrolet Cobalt,Cobalt,2025,45000,1500,gas,automatic,Седан,10750,USD,Фергана,2026-12-23T15:21:40+05:00
+avtoelon_uz,6771897,https://avtoelon.uz/a/show/6771897,Great Wall Wingle 7,Wingle 7,2026,,2400,petrol,automatic,Пикап,29847,USD,Ташкент,2026-12-23T15:21:28+05:00
+avtoelon_uz,7792121,https://avtoelon.uz/a/show/7792121,Chevrolet Nexia 3,Nexia 3,2020,173000,1500,gas,automatic,Седан,6950,USD,Фергана,2026-12-23T15:21:25+05:00
+avtoelon_uz,6456865,https://avtoelon.uz/a/show/6456865,Chevrolet Tracker Premier,Tracker Premier,2026,,,petrol,,Кроссовер,20290,USD,Ташкент,2026-12-23T15:21:20+05:00
+avtoelon_uz,5670602,https://avtoelon.uz/a/show/5670602,Chery Tiggo 8 Pro,Tiggo 8 Pro,2026,,1500,petrol,automatic,Кроссовер,33165,USD,Наманган,2026-12-23T15:21:11+05:00
+avtoelon_uz,6771767,https://avtoelon.uz/a/show/6771767,Haval Jolion,Jolion,2026,,1500,petrol,automatic,Кроссовер,23213,USD,Наманган,2026-12-23T15:21:03+05:00
+avtoelon_uz,7790986,https://avtoelon.uz/a/show/7790986,Chevrolet Gentra,Gentra,2023,77000,1600,gas,automatic,Седан,10950,USD,Фергана,2026-12-23T15:21:02+05:00
+avtoelon_uz,6174226,https://avtoelon.uz/a/show/6174226,Chery Tiggo 7,Tiggo 7,2025,,1500,petrol,automatic,Кроссовер,25701,USD,Ташкент,2026-12-23T15:20:54+05:00
+avtoelon_uz,6515353,https://avtoelon.uz/a/show/6515353,BYD Sealion 7,Sealion 7,2026,,,ev,automatic,Кроссовер,37411,USD,Ташкент,2026-12-23T15:20:46+05:00
+avtoelon_uz,7649991,https://avtoelon.uz/a/show/7649991,Chevrolet Tracker 2,Tracker 2,2026,,,petrol,,,18324,USD,Ташкент,2026-12-23T15:20:37+05:00
+avtoelon_uz,7112738,https://avtoelon.uz/a/show/7112738,Haval Jolion,Jolion,2026,,,petrol,automatic,Кроссовер,27359,USD,Бухара,2026-12-23T15:20:29+05:00
+avtoelon_uz,7750471,https://avtoelon.uz/a/show/7750471,Chevrolet Spark,Spark,2020,116000,1300,petrol,automatic,Хэтчбек,6600,USD,Ташкент,2026-12-23T15:20:23+05:00
+avtoelon_uz,7762602,https://avtoelon.uz/a/show/7762602,Toyota Land Cruiser,Land Cruiser,2020,103000,,petrol,,,71000,USD,Ташкент,2026-12-23T15:20:22+05:00
+avtoelon_uz,6937857,https://avtoelon.uz/a/show/6937857,BYD e2,e2,2026,,,ev,automatic,Хэтчбек,19622,USD,Самарканд,2026-12-23T15:20:20+05:00
+avtoelon_uz,7801047,https://avtoelon.uz/a/show/7801047,Dong Feng EP 008,EP 008,2025,38000,,hybrid,,,27462,USD,Джизак,2026-12-23T15:20:18+05:00
+avtoelon_uz,7801415,https://avtoelon.uz/a/show/7801415,Renault Arkana,Arkana,2021,50000,1600,gas,manual,Хэтчбек,10500,USD,Ташкент,2026-12-23T15:20:16+05:00
+avtoelon_uz,7729898,https://avtoelon.uz/a/show/7729898,Kia K8,K8,2023,70000,3500,gas,,Седан,30500,USD,Ташкент,2026-12-23T15:20:15+05:00
+avtoelon_uz,5721819,https://avtoelon.uz/a/show/5721819,BYD Song Pro DM-i,Song Pro DM-i,2026,,,hybrid,automatic,Кроссовер,26306,USD,Коканд,2026-12-23T15:20:12+05:00
+avtoelon_uz,7706392,https://avtoelon.uz/a/show/7706392,Toyota Land Cruiser,Land Cruiser,2026,,,hybrid,,,129541,USD,Ташкент,2026-12-23T15:19:27+05:00
+avtoelon_uz,7743561,https://avtoelon.uz/a/show/7743561,Chevrolet Cobalt,Cobalt,2025,58000,1500,petrol,automatic,Седан,10700,USD,Ташкент,2026-12-23T15:19:21+05:00
+avtoelon_uz,7652477,https://avtoelon.uz/a/show/7652477,Geely EX5,EX5,2026,,1000,ev,automatic,Кроссовер,29980,USD,Ташкент,2026-12-23T15:19:15+05:00
+avtoelon_uz,7681388,https://avtoelon.uz/a/show/7681388,Deepal S05,S05,2026,,,ev,,,23300,USD,Ташкент,2026-12-23T15:19:09+05:00
+avtoelon_uz,7807625,https://avtoelon.uz/a/show/7807625,Chevrolet Gentra,Gentra,2019,291,1800,gas,manual,Седан,6200,USD,Ташкент,2026-12-23T15:24:42+05:00
+avtoelon_uz,7700689,https://avtoelon.uz/a/show/7700689,Zeekr 9X,9X,2026,25,,hybrid,,,135000,USD,Ташкент,2026-12-23T15:18:58+05:00
+avtoelon_uz,7654867,https://avtoelon.uz/a/show/7654867,GAC Aion i60,Aion i60,2026,100,,ev,automatic,Хэтчбек,28500,USD,Ташкент,2026-12-23T15:18:52+05:00
+avtoelon_uz,7726607,https://avtoelon.uz/a/show/7726607,Xpeng P7,P7,2026,,,hybrid,,,41143,USD,Ташкент,2026-12-23T15:18:46+05:00
+avtoelon_uz,6456856,https://avtoelon.uz/a/show/6456856,Chevrolet Tracker Redline,Tracker Redline,2026,,,petrol,,Кроссовер,20938,USD,Ташкент,2026-12-23T15:18:41+05:00
+avtoelon_uz,6909739,https://avtoelon.uz/a/show/6909739,Haval M6,M6,2025,,1500,petrol,,Кроссовер,20725,USD,Ташкент,2026-12-23T15:18:35+05:00
+avtoelon_uz,6684487,https://avtoelon.uz/a/show/6684487,BYD Chazor,Chazor,2026,,,hybrid,,Седан,21739,USD,Наманган,2026-12-23T15:18:29+05:00
+avtoelon_uz,5392064,https://avtoelon.uz/a/show/5392064,Chery Tiggo 8 Pro,Tiggo 8 Pro,2026,,,petrol,automatic,,33165,USD,Навои,2026-12-23T15:18:23+05:00
+avtoelon_uz,7447321,https://avtoelon.uz/a/show/7447321,BYD Song Plus DM-i Champion,Song Plus DM-i Champion,2026,,1500,hybrid,automatic,Кроссовер,32111,USD,Наманган,2026-12-23T15:18:17+05:00
+avtoelon_uz,7112653,https://avtoelon.uz/a/show/7112653,Haval H9,H9,2026,,,petrol,automatic,Кроссовер,44361,USD,Навои,2026-12-23T15:18:11+05:00
+avtoelon_uz,7771406,https://avtoelon.uz/a/show/7771406,Chevrolet Spark,Spark,2020,160000,1300,petrol,manual,Хэтчбек,5500,USD,Ташкент,2026-12-23T15:18:08+05:00
+avtoelon_uz,7686913,https://avtoelon.uz/a/show/7686913,LI L8,L8,2026,,,hybrid,automatic,Кроссовер,67996,USD,Самарканд,2026-12-23T15:18:05+05:00
+avtoelon_uz,6703697,https://avtoelon.uz/a/show/6703697,Chery Arrizo 8 Hybrid,Arrizo 8 Hybrid,2026,,,petrol,,Седан,28603,USD,Ташкент,2026-12-23T15:17:59+05:00
+avtoelon_uz,7645160,https://avtoelon.uz/a/show/7645160,Kia Sonet,Sonet,2026,,,petrol,automatic,Кроссовер,22383,USD,Ташкент,2026-12-23T15:17:54+05:00
+avtoelon_uz,5432917,https://avtoelon.uz/a/show/5432917,BYD Chazor,Chazor,2026,,,hybrid,automatic,,23993,USD,Ташкент,2026-12-23T15:17:48+05:00
+avtoelon_uz,6771842,https://avtoelon.uz/a/show/6771842,Haval Dargo,Dargo,2026,,,petrol,automatic,Кроссовер,33165,USD,Самарканд,2026-12-23T15:17:37+05:00
+avtoelon_uz,7806720,https://avtoelon.uz/a/show/7806720,Arcfox Alpha-T,Alpha-T,2025,,,hybrid,automatic,Кроссовер,24299,USD,Ташкент,2026-12-23T15:17:31+05:00
+avtoelon_uz,7793671,https://avtoelon.uz/a/show/7793671,Kia Seltos,Seltos,2026,,1500,petrol,automatic,Кроссовер,35446,USD,Ташкент,2026-12-23T15:17:25+05:00
+avtoelon_uz,7759443,https://avtoelon.uz/a/show/7759443,Zeekr 9X,9X,2026,,,hybrid,,,129000,USD,Ташкент,2026-12-23T15:17:19+05:00
+avtoelon_uz,7740223,https://avtoelon.uz/a/show/7740223,Toyota Land Cruiser 300 Premium Hybrid M1,Land Cruiser 300 Premium Hybrid M1,2026,,3500,petrol,automatic,Кроссовер,129557,USD,Самарканд,2026-12-23T15:17:13+05:00
+avtoelon_uz,6701018,https://avtoelon.uz/a/show/6701018,LI L9,L9,2025,,1500,hybrid,automatic,,77036,USD,Ташкент,2026-12-23T15:17:01+05:00
+avtoelon_uz,7001150,https://avtoelon.uz/a/show/7001150,Chevrolet Traverse,Traverse,2026,,2500,petrol,automatic,Внедорожник,65931,USD,Ташкент,2026-12-23T15:16:55+05:00
+avtoelon_uz,7130811,https://avtoelon.uz/a/show/7130811,Deepal G318,G318,2026,,,hybrid,automatic,Кроссовер,44535,USD,Ташкент,2026-12-23T15:16:49+05:00
+avtoelon_uz,5391987,https://avtoelon.uz/a/show/5391987,Chery Tiggo 7,Tiggo 7,2026,,,petrol,automatic,Кроссовер,25867,USD,Карши,2026-12-23T15:16:43+05:00
+avtoelon_uz,7112637,https://avtoelon.uz/a/show/7112637,Haval M6,M6,2026,,,petrol,,Кроссовер,23213,USD,Навои,2026-12-23T15:16:37+05:00
+avtoelon_uz,6217608,https://avtoelon.uz/a/show/6217608,Chery Arrizo 6 Pro,Arrizo 6 Pro,2026,,,petrol,automatic,Седан,17822,USD,Термез,2026-12-23T15:16:31+05:00
+avtoelon_uz,5344308,https://avtoelon.uz/a/show/5344308,BYD Chazor,Chazor,2026,,,hybrid,automatic,,21222,USD,Самарканд,2026-12-23T15:16:26+05:00
+avtoelon_uz,5721760,https://avtoelon.uz/a/show/5721760,BYD Song Plus DM-i Champion,Song Plus DM-i Champion,2026,,1500,hybrid,automatic,Кроссовер,32891,USD,Коканд,2026-12-23T15:16:20+05:00
+avtoelon_uz,5471848,https://avtoelon.uz/a/show/5471848,BYD Chazor,Chazor,2026,,1500,hybrid,automatic,Седан,21739,USD,Ташкент,2026-12-23T15:16:14+05:00
+avtoelon_uz,6415099,https://avtoelon.uz/a/show/6415099,ВАЗ (Lada) Нива,Нива,2026,,,petrol,manual,Кроссовер,18660,USD,Ташкент,2026-12-23T15:16:08+05:00
+avtoelon_uz,7804388,https://avtoelon.uz/a/show/7804388,Kia Sonet,Sonet,2025,1580,,petrol,,,16172,USD,Самарканд,2026-12-23T15:16:05+05:00
+avtoelon_uz,7495239,https://avtoelon.uz/a/show/7495239,Chevrolet Traverse,Traverse,2023,,,petrol,,Внедорожник,57000,USD,Ташкент,2026-12-23T15:16:02+05:00
+avtoelon_uz,7807573,https://avtoelon.uz/a/show/7807573,BYD Han EV,Han EV,2025,42000,,ev,,,32500,USD,Андижан,2026-12-23T15:16:02+05:00
+avtoelon_uz,7112672,https://avtoelon.uz/a/show/7112672,Haval Jolion,Jolion,2026,,,petrol,automatic,Кроссовер,27359,USD,Навои,2026-12-23T15:15:56+05:00
+avtoelon_uz,6909729,https://avtoelon.uz/a/show/6909729,Haval M6,M6,2026,,1500,petrol,,Кроссовер,20725,USD,Ташкент,2026-12-23T15:15:45+05:00
+avtoelon_uz,6684589,https://avtoelon.uz/a/show/6684589,BYD Song Pro DM-i,Song Pro DM-i,2026,,,hybrid,,Кроссовер,26306,USD,Наманган,2026-12-23T15:15:39+05:00
+avtoelon_uz,5354089,https://avtoelon.uz/a/show/5354089,Chery Arrizo,Arrizo,2026,,,petrol,automatic,Седан,17822,USD,Самарканд,2026-12-23T15:15:33+05:00
+avtoelon_uz,6771797,https://avtoelon.uz/a/show/6771797,Haval M6,M6,2026,,1500,petrol,automatic,Кроссовер,20725,USD,Наманган,2026-12-23T15:15:28+05:00
+avtoelon_uz,7749630,https://avtoelon.uz/a/show/7749630,Chevrolet Malibu 2,Malibu 2,2018,140000,2400,petrol,automatic,Седан,16172,USD,Ургенч,2026-12-23T15:15:27+05:00
+avtoelon_uz,7783129,https://avtoelon.uz/a/show/7783129,Chevrolet Nexia 2,Nexia 2,2009,193000,1500,petrol,manual,Седан,3200,USD,Ташкент,2026-12-23T15:15:26+05:00
+avtoelon_uz,7568367,https://avtoelon.uz/a/show/7568367,Chevrolet Gentra,Gentra,2021,66000,1500,petrol,automatic,Седан,10850,USD,Ташкент,2026-12-23T15:15:25+05:00
+avtoelon_uz,7794662,https://avtoelon.uz/a/show/7794662,Chevrolet Cobalt,Cobalt,2013,250000,1500,gas,automatic,Седан,6500,USD,Ташкент,2026-12-23T15:15:24+05:00
+avtoelon_uz,7797808,https://avtoelon.uz/a/show/7797808,Chevrolet Labo,Labo,2018,233000,,gas,,Пикап,5500,USD,Фергана,2026-12-23T15:15:23+05:00
+avtoelon_uz,6217437,https://avtoelon.uz/a/show/6217437,Chery Arrizo 6 Pro,Arrizo 6 Pro,2025,,,petrol,automatic,Седан,17822,USD,Ургенч,2026-12-23T15:15:22+05:00
+avtoelon_uz,7804508,https://avtoelon.uz/a/show/7804508,Chevrolet Nexia 2,Nexia 2,2015,124000,1600,petrol,manual,Седан,4500,USD,Самарканд,2026-12-23T15:15:22+05:00
+avtoelon_uz,7737600,https://avtoelon.uz/a/show/7737600,Chevrolet Cobalt,Cobalt,2025,53500,1500,petrol,automatic,Седан,10700,USD,Джизак,2026-12-23T15:15:21+05:00
+avtoelon_uz,7794666,https://avtoelon.uz/a/show/7794666,ВАЗ (Lada) Vesta,Vesta,2020,199400,,gas,,,7500,USD,Ташкент,2026-12-23T15:15:20+05:00
+avtoelon_uz,7765545,https://avtoelon.uz/a/show/7765545,Chevrolet Nexia 3,Nexia 3,2020,130000,1500,petrol,manual,Седан,7000,USD,Ташкент,2026-12-23T15:15:20+05:00
+avtoelon_uz,7765507,https://avtoelon.uz/a/show/7765507,Chevrolet Tracker 2,Tracker 2,2023,52600,,gas,,,13800,USD,Ташкент,2026-12-23T15:15:17+05:00
+avtoelon_uz,7790720,https://avtoelon.uz/a/show/7790720,Hongqi HS5,HS5,2022,102000,,petrol,,,16586,USD,Шаватский район,2026-12-23T15:15:17+05:00
+avtoelon_uz,7788800,https://avtoelon.uz/a/show/7788800,Dong Feng EP 008,EP 008,2026,10100,,hybrid,,,30000,USD,Ташкент,2026-12-23T15:15:16+05:00
+avtoelon_uz,6173511,https://avtoelon.uz/a/show/6173511,Kia Sorento,Sorento,2026,,2500,petrol,automatic,Кроссовер,51361,USD,Ташкент,2026-12-23T15:15:16+05:00
+avtoelon_uz,5432923,https://avtoelon.uz/a/show/5432923,BYD Chazor,Chazor,2026,,1500,hybrid,automatic,,23993,USD,Ташкент,2026-12-23T15:15:10+05:00
+avtoelon_uz,7806488,https://avtoelon.uz/a/show/7806488,Chevrolet Cobalt,Cobalt,2023,105,1500,petrol,automatic,Седан,9118,USD,Ташкент,2026-12-23T15:15:00+05:00
+avtoelon_uz,7778183,https://avtoelon.uz/a/show/7778183,Changan Nevo A06,Nevo A06,2026,,1000,ev,automatic,Седан,32200,USD,Ташкент,2026-12-23T15:14:36+05:00
+avtoelon_uz,6456951,https://avtoelon.uz/a/show/6456951,Chevrolet Onix,Onix,2026,,1200,petrol,,Седан,14671,USD,Ташкент,2026-12-23T15:14:28+05:00
+avtoelon_uz,6772080,https://avtoelon.uz/a/show/6772080,BYD Yuan UP,Yuan UP,2026,,,ev,automatic,Кроссовер,22118,USD,Бухара,2026-12-23T15:14:20+05:00
+avtoelon_uz,7112676,https://avtoelon.uz/a/show/7112676,Haval H6,H6,2026,,,petrol,automatic,Кроссовер,30677,USD,Навои,2026-12-23T15:14:11+05:00
+avtoelon_uz,6947115,https://avtoelon.uz/a/show/6947115,LI L6,L6,2024,,,hybrid,automatic,Кроссовер,58044,USD,Самарканд,2026-12-23T15:14:03+05:00
+avtoelon_uz,6937884,https://avtoelon.uz/a/show/6937884,BYD Seal 06,Seal 06,2026,,,hybrid,automatic,Седан,30221,USD,Самарканд,2026-12-23T15:13:55+05:00
+avtoelon_uz,5721775,https://avtoelon.uz/a/show/5721775,BYD Song Plus DM-i Champion,Song Plus DM-i Champion,2026,,,hybrid,automatic,Кроссовер,31025,USD,Коканд,2026-12-23T15:13:46+05:00
+avtoelon_uz,5392033,https://avtoelon.uz/a/show/5392033,Chery Arrizo,Arrizo,2026,,1500,petrol,automatic,Седан,19066,USD,Зарафшан,2026-12-23T15:13:31+05:00
+avtoelon_uz,6771946,https://avtoelon.uz/a/show/6771946,Great Wall Wingle 7,Wingle 7,2026,,2400,petrol,automatic,Пикап,29847,USD,Самарканд,2026-12-23T15:13:22+05:00
+avtoelon_uz,6217462,https://avtoelon.uz/a/show/6217462,Chery Tiggo 8 Pro,Tiggo 8 Pro,2026,,,petrol,automatic,Кроссовер,28189,USD,Ургенч,2026-12-23T15:13:14+05:00
+avtoelon_uz,5122274,https://avtoelon.uz/a/show/5122274,BYD Chazor,Chazor,2026,,,hybrid,automatic,Седан,23993,USD,Ташкент,2026-12-23T15:13:06+05:00
+avtoelon_uz,6456870,https://avtoelon.uz/a/show/6456870,Chevrolet Tracker LTZ,Tracker LTZ,2026,,,petrol,,,18337,USD,Ташкент,2026-12-23T15:12:58+05:00
+avtoelon_uz,7807585,https://avtoelon.uz/a/show/7807585,ВАЗ (Lada) Самара (хэтчбек 2109),Самара (хэтчбек 2109),1999,349000,,petrol,manual,Хэтчбек,1850,USD,Ташкент,2026-12-23T15:16:28+05:00
+avtoelon_uz,6771869,https://avtoelon.uz/a/show/6771869,Haval Dargo,Dargo,2026,,,petrol,automatic,Кроссовер,33165,USD,Ташкент,2026-12-23T15:12:49+05:00
+avtoelon_uz,7784834,https://avtoelon.uz/a/show/7784834,Chevrolet Spark,Spark,2019,300000,1300,petrol,manual,Хэтчбек,4900,USD,Ташкент,2026-12-23T15:12:41+05:00
+avtoelon_uz,7759518,https://avtoelon.uz/a/show/7759518,LI L7,L7,2026,,,hybrid,,,64400,USD,Ташкент,2026-12-23T15:12:33+05:00
+avtoelon_uz,6909721,https://avtoelon.uz/a/show/6909721,Haval H6,H6,2025,,2000,petrol,,Кроссовер,26945,USD,Ташкент,2026-12-23T15:12:17+05:00
+avtoelon_uz,6684470,https://avtoelon.uz/a/show/6684470,BYD Yuan UP,Yuan UP,2026,,,ev,automatic,Кроссовер,22118,USD,Наманган,2026-12-23T15:12:08+05:00
+avtoelon_uz,5391996,https://avtoelon.uz/a/show/5391996,Chery Arrizo,Arrizo,2026,,1500,petrol,automatic,Седан,19066,USD,Карши,2026-12-23T15:12:00+05:00
+avtoelon_uz,6771277,https://avtoelon.uz/a/show/6771277,Haval Dargo,Dargo,2026,,2000,petrol,automatic,Кроссовер,33165,USD,Наманган,2026-12-23T15:11:52+05:00
+avtoelon_uz,6174301,https://avtoelon.uz/a/show/6174301,Chery Tiggo 7,Tiggo 7,2026,,1600,petrol,automatic,Кроссовер,27359,USD,Ташкент,2026-12-23T15:11:44+05:00
+avtoelon_uz,7770339,https://avtoelon.uz/a/show/7770339,Chevrolet Spark,Spark,2020,70000,1250,petrol,manual,Хэтчбек,6450,USD,Ташкент,2026-12-23T15:11:41+05:00
+avtoelon_uz,6173492,https://avtoelon.uz/a/show/6173492,Kia Seltos,Seltos,2026,,2000,petrol,automatic,Кроссовер,33870,USD,Ташкент,2026-12-23T15:11:35+05:00
+avtoelon_uz,5344321,https://avtoelon.uz/a/show/5344321,BYD Chazor,Chazor,2026,,,hybrid,automatic,,21222,USD,Самарканд,2026-12-23T15:11:27+05:00
+avtoelon_uz,5718196,https://avtoelon.uz/a/show/5718196,BYD Chazor,Chazor,2026,,1500,hybrid,automatic,Седан,23993,USD,Коканд,2026-12-23T15:11:19+05:00
+avtoelon_uz,5962672,https://avtoelon.uz/a/show/5962672,BYD Song Plus EV Champion,Song Plus EV Champion,2026,,,ev,automatic,Кроссовер,33380,USD,Ташкент,2026-12-23T15:11:11+05:00
+avtoelon_uz,7807000,https://avtoelon.uz/a/show/7807000,Dong Feng EP 008,EP 008,2026,,,hybrid,automatic,Кроссовер,34334,USD,Ташкент,2026-12-23T15:11:02+05:00
+avtoelon_uz,7740234,https://avtoelon.uz/a/show/7740234,Toyota Land Cruiser Prado 250 Luxe L1,Land Cruiser Prado 250 Luxe L1,2026,,2700,petrol,automatic,Кроссовер,92403,USD,Самарканд,2026-12-23T15:10:54+05:00
+avtoelon_uz,6703499,https://avtoelon.uz/a/show/6703499,SWM G01,G01,2025,,,petrol,,,21247,USD,Ташкент,2026-12-23T15:10:46+05:00
+avtoelon_uz,6700894,https://avtoelon.uz/a/show/6700894,LI L6,L6,2025,,,petrol,,Кроссовер,52156,USD,Ташкент,2026-12-23T15:10:38+05:00
+avtoelon_uz,6456877,https://avtoelon.uz/a/show/6456877,Chevrolet Onix,Onix,2026,,,petrol,,Седан,16474,USD,Ташкент,2026-12-23T15:10:29+05:00
+avtoelon_uz,7779498,https://avtoelon.uz/a/show/7779498,Chevrolet Nexia 2,Nexia 2,2011,300000,1600,petrol,manual,Седан,2400,USD,Ташкент,2026-12-23T15:10:28+05:00
+avtoelon_uz,7737084,https://avtoelon.uz/a/show/7737084,Chevrolet Damas,Damas,2024,29000,,gas,,Седан,6400,USD,Ташкент,2026-12-23T15:10:26+05:00
+avtoelon_uz,7705354,https://avtoelon.uz/a/show/7705354,Hyundai Palisade,Palisade,2026,,2500,hybrid,,,73000,USD,Ташкент,2026-12-23T15:10:26+05:00
+avtoelon_uz,7801419,https://avtoelon.uz/a/show/7801419,Daewoo Damas,Damas,2024,25600,,petrol,,Седан,6100,USD,Уйчинский район,2026-12-23T15:10:23+05:00
+avtoelon_uz,7456528,https://avtoelon.uz/a/show/7456528,Chevrolet Malibu 2,Malibu 2,2019,80000,,petrol,,Седан,18100,USD,Джизак,2026-12-23T15:10:22+05:00
+avtoelon_uz,7788971,https://avtoelon.uz/a/show/7788971,Chevrolet Gentra,Gentra,2023,,1600,petrol,automatic,Седан,16800,USD,Джизак,2026-12-23T15:10:21+05:00
+avtoelon_uz,7126745,https://avtoelon.uz/a/show/7126745,Deepal SL03,SL03,2024,,,hybrid,automatic,Седан,25427,USD,Ташкент,2026-12-23T15:10:21+05:00
+avtoelon_uz,7797757,https://avtoelon.uz/a/show/7797757,Daewoo Labo,Labo,1999,,,gas,manual,Пикап,2903,USD,Самарканд,2026-12-23T15:10:17+05:00
+avtoelon_uz,7286675,https://avtoelon.uz/a/show/7286675,Chevrolet Cobalt,Cobalt,2026,27000,1500,gas,automatic,Седан,12500,USD,Джизак,2026-12-23T15:10:17+05:00
+avtoelon_uz,6771780,https://avtoelon.uz/a/show/6771780,Great Wall Wingle 7,Wingle 7,2026,,2400,petrol,automatic,Пикап,29847,USD,Наманган,2026-12-23T15:12:45+05:00
+avtoelon_uz,7598609,https://avtoelon.uz/a/show/7598609,Chevrolet Damas,Damas,2026,,,petrol,,Седан,8039,USD,Ташкент,2026-12-23T15:09:35+05:00
+avtoelon_uz,5392020,https://avtoelon.uz/a/show/5392020,Chery Tiggo 8 Pro,Tiggo 8 Pro,2026,,2000,petrol,automatic,Кроссовер,33165,USD,Карши,2026-12-23T15:09:26+05:00
+avtoelon_uz,7447315,https://avtoelon.uz/a/show/7447315,BYD Chazor,Chazor,2026,,1500,hybrid,automatic,Седан,21222,USD,Наманган,2026-12-23T15:09:17+05:00
+avtoelon_uz,7112648,https://avtoelon.uz/a/show/7112648,Haval Dargo,Dargo,2026,,,petrol,automatic,Кроссовер,33165,USD,Навои,2026-12-23T15:09:08+05:00
+avtoelon_uz,6947125,https://avtoelon.uz/a/show/6947125,LI L9,L9,2025,,,hybrid,automatic,Кроссовер,91217,USD,Самарканд,2026-12-23T15:08:59+05:00
+avtoelon_uz,6180315,https://avtoelon.uz/a/show/6180315,Chery Tiggo 8 Pro,Tiggo 8 Pro,2026,,1600,petrol,automatic,Кроссовер,28189,USD,Ташкент,2026-12-23T15:08:49+05:00
+avtoelon_uz,5838917,https://avtoelon.uz/a/show/5838917,BYD Yuan UP,Yuan UP,2026,,,ev,automatic,Кроссовер,22118,USD,Ташкент,2026-12-23T15:08:40+05:00
+avtoelon_uz,7767558,https://avtoelon.uz/a/show/7767558,Kia Sonet,Sonet,2026,,1500,petrol,automatic,Кроссовер,16578,USD,Ташкент,2026-12-23T15:08:31+05:00
+avtoelon_uz,6771847,https://avtoelon.uz/a/show/6771847,Haval Jolion,Jolion,2026,,,petrol,automatic,Кроссовер,23213,USD,Самарканд,2026-12-23T15:08:13+05:00
+avtoelon_uz,5492916,https://avtoelon.uz/a/show/5492916,BYD Song Plus DM-i Champion,Song Plus DM-i Champion,2026,,1500,hybrid,automatic,Внедорожник,32111,USD,Самарканд,2026-12-23T15:08:04+05:00
+avtoelon_uz,5839037,https://avtoelon.uz/a/show/5839037,BYD Yuan UP,Yuan UP,2026,,,ev,automatic,Кроссовер,22118,USD,Коканд,2026-12-23T15:07:55+05:00
+avtoelon_uz,7333818,https://avtoelon.uz/a/show/7333818,Chevrolet Tahoe,Tahoe,2026,,,petrol,,Внедорожник,121455,USD,Ташкент,2026-12-23T15:07:46+05:00
+avtoelon_uz,6909726,https://avtoelon.uz/a/show/6909726,Haval H6,H6,2025,,2000,petrol,,Кроссовер,26945,USD,Ташкент,2026-12-23T15:07:37+05:00
+avtoelon_uz,6961515,https://avtoelon.uz/a/show/6961515,BYD Atto 8,Atto 8,2026,,,hybrid,automatic,Кроссовер,43938,USD,Наманган,2026-12-23T15:07:28+05:00
+avtoelon_uz,5392100,https://avtoelon.uz/a/show/5392100,Chery Tiggo 8 Pro Max,Tiggo 8 Pro Max,2026,,,petrol,automatic,Кроссовер,39882,USD,Зарафшан,2026-12-23T15:07:19+05:00
+avtoelon_uz,6771892,https://avtoelon.uz/a/show/6771892,Haval M6,M6,2026,,1500,petrol,automatic,Кроссовер,20725,USD,Ташкент,2026-12-23T15:07:10+05:00
+avtoelon_uz,6180303,https://avtoelon.uz/a/show/6180303,Chery Tiggo 8 Pro,Tiggo 8 Pro,2026,,1600,petrol,automatic,Кроссовер,28189,USD,Ташкент,2026-12-23T15:07:01+05:00
+avtoelon_uz,6173485,https://avtoelon.uz/a/show/6173485,Kia Sonet,Sonet,2026,,1500,petrol,automatic,Кроссовер,16578,USD,Ташкент,2026-12-23T15:06:52+05:00
+avtoelon_uz,4829406,https://avtoelon.uz/a/show/4829406,BYD Song Plus Champion Edition,Song Plus Champion Edition,2026,,1500,hybrid,automatic,Кроссовер,33380,USD,Ташкент,2026-12-23T15:06:42+05:00
+avtoelon_uz,7047213,https://avtoelon.uz/a/show/7047213,Chevrolet Traverse,Traverse,2025,,,petrol,automatic,Внедорожник,61182,USD,Ташкент,2026-12-23T15:06:33+05:00
+avtoelon_uz,6771881,https://avtoelon.uz/a/show/6771881,Haval Jolion,Jolion,2026,,1500,petrol,automatic,Кроссовер,23213,USD,Ташкент,2026-12-23T15:06:24+05:00
+avtoelon_uz,7759511,https://avtoelon.uz/a/show/7759511,Zeekr 8x,8x,2026,,,hybrid,,,95000,USD,Ташкент,2026-12-23T15:06:15+05:00
+avtoelon_uz,5354104,https://avtoelon.uz/a/show/5354104,Chery Tiggo 8 Pro,Tiggo 8 Pro,2026,,,petrol,automatic,Кроссовер,33165,USD,Самарканд,2026-12-23T15:05:57+05:00
+avtoelon_uz,7807587,https://avtoelon.uz/a/show/7807587,Chevrolet Nexia 3,Nexia 3,2018,184000,1500,petrol,automatic,Седан,5900,USD,Коканд,2026-12-23T15:06:12+05:00
+avtoelon_uz,6217330,https://avtoelon.uz/a/show/6217330,Chery Tiggo 7,Tiggo 7,2026,,,petrol,automatic,Кроссовер,27359,USD,Ургенч,2026-12-23T15:05:39+05:00
+avtoelon_uz,5344178,https://avtoelon.uz/a/show/5344178,BYD Chazor,Chazor,2026,,,hybrid,automatic,,21222,USD,Самарканд,2026-12-23T15:05:30+05:00
+avtoelon_uz,7660914,https://avtoelon.uz/a/show/7660914,Chevrolet Traverse,Traverse,2023,54000,,petrol,,Внедорожник,36570,USD,Ургенч,2026-12-23T15:05:23+05:00
+avtoelon_uz,7801396,https://avtoelon.uz/a/show/7801396,BYD Yuan UP,Yuan UP,2026,25000,,ev,,,18900,USD,Ташкент,2026-12-23T15:05:23+05:00
+avtoelon_uz,7759760,https://avtoelon.uz/a/show/7759760,Chevrolet Labo,Labo,2025,15600,,gas,,Пикап,7350,USD,Ташкент,2026-12-23T15:05:22+05:00
+avtoelon_uz,7804472,https://avtoelon.uz/a/show/7804472,Chevrolet Damas,Damas,2008,,,gas,,Седан,2800,USD,Самарканд,2026-12-23T15:05:22+05:00
+avtoelon_uz,6961544,https://avtoelon.uz/a/show/6961544,BYD Sealion 7,Sealion 7,2026,,,hybrid,automatic,Кроссовер,37411,USD,Коканд,2026-12-23T15:05:21+05:00
+avtoelon_uz,7750445,https://avtoelon.uz/a/show/7750445,Chevrolet Gentra,Gentra,2021,151000,1600,petrol,automatic,Седан,8750,USD,Наманган,2026-12-23T15:05:21+05:00
+avtoelon_uz,7770905,https://avtoelon.uz/a/show/7770905,Chevrolet Damas,Damas,2020,212000,,gas,,Седан,3800,USD,Коканд,2026-12-23T15:05:20+05:00
+avtoelon_uz,7780259,https://avtoelon.uz/a/show/7780259,Chevrolet Monza,Monza,2023,228000,,gas,,,12500,USD,Ташкент,2026-12-23T15:05:20+05:00
+avtoelon_uz,7788951,https://avtoelon.uz/a/show/7788951,Chevrolet Onix,Onix,2025,33000,,gas,,Седан,12500,USD,Навои,2026-12-23T15:05:19+05:00
+avtoelon_uz,7739038,https://avtoelon.uz/a/show/7739038,Chevrolet Tracker 2,Tracker 2,2025,25000,,gas,,,17500,USD,Самарканд,2026-12-23T15:05:18+05:00
+avtoelon_uz,7737620,https://avtoelon.uz/a/show/7737620,Chevrolet Gentra,Gentra,2022,110000,1800,petrol,manual,Седан,8500,USD,Карши,2026-12-23T15:05:17+05:00
+avtoelon_uz,7732439,https://avtoelon.uz/a/show/7732439,ARO 10 Series,10 Series,2026,28000,,petrol,automatic,Кроссовер,19900,USD,Ташкент,2026-12-23T15:05:16+05:00
+avtoelon_uz,5839013,https://avtoelon.uz/a/show/5839013,BYD Yuan UP,Yuan UP,2026,,,ev,automatic,Кроссовер,22118,USD,Ташкент,2026-12-23T15:05:12+05:00
+avtoelon_uz,7649948,https://avtoelon.uz/a/show/7649948,Chevrolet Equinox,Equinox,2026,,,hybrid,,Кроссовер,39683,USD,Ташкент,2026-12-23T15:04:38+05:00
+avtoelon_uz,6772064,https://avtoelon.uz/a/show/6772064,BYD Song Pro DM-i,Song Pro DM-i,2026,,,hybrid,automatic,Кроссовер,26688,USD,Бухара,2026-12-23T15:04:28+05:00
+avtoelon_uz,6947131,https://avtoelon.uz/a/show/6947131,LI L9,L9,2026,,,hybrid,automatic,Кроссовер,91217,USD,Самарканд,2026-12-23T15:04:10+05:00
+avtoelon_uz,7807031,https://avtoelon.uz/a/show/7807031,Xpeng Mona L03,Mona L03,2026,,,hybrid,automatic,Кроссовер,32095,USD,Ташкент,2026-12-23T15:04:00+05:00
+avtoelon_uz,7740245,https://avtoelon.uz/a/show/7740245,Toyota Camry,Camry,2026,,2500,hybrid,automatic,Седан,54910,USD,Самарканд,2026-12-23T15:03:51+05:00
+avtoelon_uz,7256561,https://avtoelon.uz/a/show/7256561,ВАЗ (Lada) Vesta,Vesta,2025,,1600,petrol,automatic,Седан,14928,USD,Ташкент,2026-12-23T15:03:41+05:00
+avtoelon_uz,6699973,https://avtoelon.uz/a/show/6699973,SWM G03F,G03F,2025,,,petrol,,,19684,USD,Ташкент,2026-12-23T15:03:32+05:00
+avtoelon_uz,7001966,https://avtoelon.uz/a/show/7001966,LI Mega,Mega,2026,,,ev,,Седан,98690,USD,Ташкент,2026-12-23T15:03:22+05:00
+avtoelon_uz,7333881,https://avtoelon.uz/a/show/7333881,Chevrolet Damas 3,Damas 3,2026,,,petrol,,Минивэн,12357,USD,Ташкент,2026-12-23T15:03:13+05:00
+avtoelon_uz,7126751,https://avtoelon.uz/a/show/7126751,Deepal S07,S07,2024,,,hybrid,automatic,Кроссовер,26049,USD,Ташкент,2026-12-23T15:03:03+05:00
+avtoelon_uz,6909811,https://avtoelon.uz/a/show/6909811,Haval Jolion,Jolion,2026,,1500,petrol,,Кроссовер,23213,USD,Ташкент,2026-12-23T15:02:54+05:00
+avtoelon_uz,6684529,https://avtoelon.uz/a/show/6684529,BYD Sealion 7,Sealion 7,2026,,,ev,,Кроссовер,37411,USD,Наманган,2026-12-23T15:02:44+05:00
+avtoelon_uz,7807492,https://avtoelon.uz/a/show/7807492,Chevrolet Labo,Labo,2024,563738,,gas,,Пикап,9952,USD,Карши,2026-12-23T15:02:43+05:00
+avtoelon_uz,5670676,https://avtoelon.uz/a/show/5670676,Chery Tiggo 8 Pro,Tiggo 8 Pro,2026,,2000,petrol,automatic,Кроссовер,31091,USD,Ташкент,2026-12-23T15:02:35+05:00
+avtoelon_uz,6217616,https://avtoelon.uz/a/show/6217616,Chery Tiggo 8 Pro,Tiggo 8 Pro,2026,,,petrol,automatic,Кроссовер,28189,USD,Термез,2026-12-23T15:02:16+05:00
+avtoelon_uz,7807568,https://avtoelon.uz/a/show/7807568,Chevrolet Damas,Damas,2023,16000,,gas,,Седан,5500,USD,Андижан,2026-12-23T15:02:11+05:00
+avtoelon_uz,6173537,https://avtoelon.uz/a/show/6173537,Kia Carnival,Carnival,2026,,3500,petrol,automatic,Купе,49233,USD,Ташкент,2026-12-23T15:02:07+05:00
+avtoelon_uz,4914957,https://avtoelon.uz/a/show/4914957,BYD Song Plus DM-i Champion,Song Plus DM-i Champion,2026,,1500,hybrid,automatic,,32891,USD,Ташкент,2026-12-23T15:01:57+05:00
+avtoelon_uz,6456844,https://avtoelon.uz/a/show/6456844,Chevrolet Labo,Labo,2026,,,petrol,,Пикап,7992,USD,Ташкент,2026-12-23T15:01:48+05:00
+avtoelon_uz,6937831,https://avtoelon.uz/a/show/6937831,BYD Chazor,Chazor,2026,,,hybrid,automatic,Седан,21222,USD,Самарканд,2026-12-23T15:01:29+05:00
+avtoelon_uz,5718208,https://avtoelon.uz/a/show/5718208,BYD Song Pro DM-i,Song Pro DM-i,2026,,1500,hybrid,automatic,Кроссовер,26306,USD,Коканд,2026-12-23T15:01:19+05:00
+avtoelon_uz,7333855,https://avtoelon.uz/a/show/7333855,Chevrolet Captiva,Captiva,2026,,1500,petrol,automatic,Кроссовер,26530,USD,Ташкент,2026-12-23T15:01:10+05:00
+avtoelon_uz,5392133,https://avtoelon.uz/a/show/5392133,Chery Tiggo 8 Pro Max,Tiggo 8 Pro Max,2026,,2000,petrol,automatic,Кроссовер,39882,USD,Навои,2026-12-23T15:01:00+05:00
+avtoelon_uz,6174191,https://avtoelon.uz/a/show/6174191,Chery Arrizo 6 Pro,Arrizo 6 Pro,2026,,1500,petrol,automatic,Седан,17822,USD,Ташкент,2026-12-23T15:00:41+05:00
+avtoelon_uz,7807541,https://avtoelon.uz/a/show/7807541,Chevrolet Spark,Spark,2015,159000,1300,petrol,manual,Хэтчбек,4699,USD,Ташкент,2026-12-23T15:00:31+05:00
+avtoelon_uz,7759018,https://avtoelon.uz/a/show/7759018,Kia K5,K5,2022,36000,,gas,,,20900,USD,Самарканд,2026-12-23T15:00:30+05:00
+avtoelon_uz,7791708,https://avtoelon.uz/a/show/7791708,BYD Chazor,Chazor,2026,14500,,hybrid,,,21000,USD,Самарканд,2026-12-23T15:00:29+05:00
+avtoelon_uz,7731893,https://avtoelon.uz/a/show/7731893,Chevrolet Gentra,Gentra,2023,5400,1600,petrol,automatic,Седан,15000,USD,Наманган,2026-12-23T15:00:26+05:00
+avtoelon_uz,7779495,https://avtoelon.uz/a/show/7779495,Chevrolet Cobalt,Cobalt,2025,16000,1500,petrol,automatic,Седан,10700,USD,Ташкент,2026-12-23T15:00:25+05:00
+avtoelon_uz,7804270,https://avtoelon.uz/a/show/7804270,Chevrolet Spark,Spark,2013,321000,1300,petrol,manual,Хэтчбек,4300,USD,Андижан,2026-12-23T15:00:25+05:00
+avtoelon_uz,7772101,https://avtoelon.uz/a/show/7772101,Chevrolet Labo,Labo,2007,,,gas,,Пикап,3500,USD,Фергана,2026-12-23T15:00:24+05:00
+avtoelon_uz,7788927,https://avtoelon.uz/a/show/7788927,Chevrolet Nexia 3,Nexia 3,2018,228000,1500,petrol,manual,Седан,5700,USD,Коканд,2026-12-23T15:00:23+05:00
+avtoelon_uz,6456825,https://avtoelon.uz/a/show/6456825,Chevrolet Damas,Damas,2026,,,petrol,,Микровэн,8039,USD,Ташкент,2026-12-23T15:00:23+05:00
+avtoelon_uz,7781085,https://avtoelon.uz/a/show/7781085,Chevrolet Spark,Spark,2011,147000,1000,petrol,manual,Хэтчбек,5700,USD,Самарканд,2026-12-23T15:00:22+05:00
+avtoelon_uz,7776502,https://avtoelon.uz/a/show/7776502,Dong Feng EP 008,EP 008,2025,25753,,hybrid,,,29500,USD,Ташкент,2026-12-23T15:00:21+05:00
+avtoelon_uz,7770894,https://avtoelon.uz/a/show/7770894,Chevrolet Gentra,Gentra,2022,90000,1600,gas,automatic,Седан,10000,USD,Кувасай,2026-12-23T15:00:19+05:00
+avtoelon_uz,7794620,https://avtoelon.uz/a/show/7794620,Chevrolet Gentra,Gentra,2022,35400,1600,petrol,automatic,Седан,11500,USD,Зарафшан,2026-12-23T15:00:19+05:00
+avtoelon_uz,7742602,https://avtoelon.uz/a/show/7742602,Aito M7,M7,2026,10000,1500,hybrid,automatic,Внедорожник,35000,USD,Ташкент,2026-12-23T15:00:18+05:00
+avtoelon_uz,7768329,https://avtoelon.uz/a/show/7768329,Chevrolet Gentra,Gentra,2023,84000,1800,gas,manual,Седан,9100,USD,Ташкент,2026-12-23T15:00:17+05:00
+avtoelon_uz,7804466,https://avtoelon.uz/a/show/7804466,Chevrolet Spark,Spark,2021,22000,1300,petrol,automatic,Хэтчбек,9000,USD,Ташкент,2026-12-23T15:00:17+05:00
+avtoelon_uz,7768465,https://avtoelon.uz/a/show/7768465,Kia K5,K5,2026,,1500,petrol,automatic,Седан,31514,USD,Ташкент,2026-12-23T14:59:32+05:00
+avtoelon_uz,7778247,https://avtoelon.uz/a/show/7778247,LI L7,L7,2026,,1700,hybrid,automatic,Кроссовер,63800,USD,Ташкент,2026-12-23T14:59:27+05:00
+avtoelon_uz,7561009,https://avtoelon.uz/a/show/7561009,BYD Yuan Plus,Yuan Plus,2025,,,ev,,,23199,USD,Ташкент,2026-12-23T14:59:21+05:00
+avtoelon_uz,7764015,https://avtoelon.uz/a/show/7764015,Chevrolet Gentra,Gentra,2022,107500,1500,petrol,automatic,Седан,9550,USD,Ташкент,2026-12-23T14:59:16+05:00
+avtoelon_uz,7756455,https://avtoelon.uz/a/show/7756455,Chevrolet Tracker 2,Tracker 2,2024,44000,1200,gas,automatic,Хэтчбек,14850,USD,Фергана,2026-12-23T14:59:11+05:00
+avtoelon_uz,7761990,https://avtoelon.uz/a/show/7761990,Toyota RAV 4,RAV 4,2026,,,hybrid,,,58136,USD,Ташкент,2026-12-23T14:59:05+05:00
+avtoelon_uz,7766713,https://avtoelon.uz/a/show/7766713,Chevrolet Gentra,Gentra,2022,88000,1600,petrol,automatic,Седан,10300,USD,Ташкент,2026-12-23T14:59:00+05:00
+avtoelon_uz,7688430,https://avtoelon.uz/a/show/7688430,BYD Han EV,Han EV,2026,,,ev,,,28000,USD,Ташкент,2026-12-23T14:58:49+05:00
+avtoelon_uz,7760313,https://avtoelon.uz/a/show/7760313,Geely EX2,EX2,2026,,,ev,,,19622,USD,Ташкент,2026-12-23T14:58:44+05:00
+avtoelon_uz,7742271,https://avtoelon.uz/a/show/7742271,Changan Nevo Q05,Nevo Q05,2026,,,ev,,,23900,USD,Ташкент,2026-12-23T14:58:39+05:00
+avtoelon_uz,7475811,https://avtoelon.uz/a/show/7475811,BYD Qin L,Qin L,2025,1200,,ev,automatic,Седан,24800,USD,Ташкент,2026-12-23T14:58:34+05:00
+avtoelon_uz,7660319,https://avtoelon.uz/a/show/7660319,Dong Feng EP 008,EP 008,2025,,,ev,,,32200,USD,Ташкент,2026-12-23T14:58:28+05:00
+avtoelon_uz,7657740,https://avtoelon.uz/a/show/7657740,GAC Aion i60,Aion i60,2026,200,1500,hybrid,automatic,Хэтчбек,25700,USD,Ташкент,2026-12-23T14:58:23+05:00
+avtoelon_uz,7726619,https://avtoelon.uz/a/show/7726619,Xpeng G9,G9,2026,,,hybrid,,,74000,USD,Ташкент,2026-12-23T14:58:18+05:00
+avtoelon_uz,6909845,https://avtoelon.uz/a/show/6909845,Haval Jolion,Jolion,2026,,1500,petrol,,Кроссовер,23213,USD,Ташкент,2026-12-23T14:58:07+05:00
+avtoelon_uz,5392028,https://avtoelon.uz/a/show/5392028,Chery Tiggo 7,Tiggo 7,2026,,1500,petrol,automatic,Кроссовер,26530,USD,Навои,2026-12-23T14:57:57+05:00
+avtoelon_uz,7447316,https://avtoelon.uz/a/show/7447316,BYD Yuan UP,Yuan UP,2026,,,ev,automatic,Кроссовер,22118,USD,Наманган,2026-12-23T14:57:52+05:00
+avtoelon_uz,6178959,https://avtoelon.uz/a/show/6178959,Chery Tiggo 8 Pro,Tiggo 8 Pro,2026,,1600,petrol,automatic,Кроссовер,28189,USD,Ташкент,2026-12-23T14:57:36+05:00
+avtoelon_uz,6173501,https://avtoelon.uz/a/show/6173501,Kia Sportage,Sportage,2026,,2000,petrol,automatic,Кроссовер,37726,USD,Ташкент,2026-12-23T14:57:31+05:00
+avtoelon_uz,7782673,https://avtoelon.uz/a/show/7782673,ВАЗ (Lada) Vesta,Vesta,2021,69000,1800,gas,manual,Универсал,8300,USD,Ташкент,2026-12-23T14:57:29+05:00
+avtoelon_uz,6937748,https://avtoelon.uz/a/show/6937748,BYD Atto 8,Atto 8,2026,,,hybrid,automatic,Кроссовер,43938,USD,Самарканд,2026-12-23T14:57:25+05:00
+avtoelon_uz,5718165,https://avtoelon.uz/a/show/5718165,BYD Song Plus EV Champion,Song Plus EV Champion,2026,,1500,hybrid,automatic,Кроссовер,32783,USD,Коканд,2026-12-23T14:57:20+05:00
+avtoelon_uz,7333875,https://avtoelon.uz/a/show/7333875,Chevrolet Cobalt,Cobalt,2026,,1500,petrol,automatic,Седан,13700,USD,Ташкент,2026-12-23T14:57:10+05:00
+avtoelon_uz,7779483,https://avtoelon.uz/a/show/7779483,Chevrolet Tracker 2,Tracker 2,2022,60000,,gas,,,12900,USD,Фергана,2026-12-23T15:02:28+05:00
+avtoelon_uz,7333872,https://avtoelon.uz/a/show/7333872,Chevrolet Cobalt,Cobalt,2026,,1500,petrol,automatic,Седан,13700,USD,Ташкент,2026-12-23T15:00:18+05:00
+avtoelon_uz,5392024,https://avtoelon.uz/a/show/5392024,Chery Tiggo 8 Pro Max,Tiggo 8 Pro Max,2026,,2000,petrol,automatic,Кроссовер,39882,USD,Карши,2026-12-23T15:00:56+05:00
+avtoelon_uz,6217614,https://avtoelon.uz/a/show/6217614,Chery Tiggo 7,Tiggo 7,2025,,,petrol,automatic,Кроссовер,27359,USD,Термез,2026-12-23T14:56:43+05:00
+avtoelon_uz,7807558,https://avtoelon.uz/a/show/7807558,ВАЗ (Lada) 2106,2106,1989,9999,1600,petrol,manual,Седан,1000,USD,Ташкент,2026-12-23T14:59:10+05:00
+avtoelon_uz,6937848,https://avtoelon.uz/a/show/6937848,BYD Song Plus DM-i Champion,Song Plus DM-i Champion,2026,,,hybrid,automatic,Кроссовер,32111,USD,Самарканд,2026-12-23T14:55:56+05:00
+avtoelon_uz,7542003,https://avtoelon.uz/a/show/7542003,Haval H7,H7,2026,,2000,petrol,automatic,Кроссовер,33165,USD,Ташкент,2026-12-23T14:55:41+05:00
+avtoelon_uz,5670681,https://avtoelon.uz/a/show/5670681,Chery Tiggo 8 Pro Max,Tiggo 8 Pro Max,2026,,2000,petrol,automatic,Кроссовер,39882,USD,Ташкент,2026-12-23T14:56:51+05:00
+avtoelon_uz,7804415,https://avtoelon.uz/a/show/7804415,Chevrolet Nexia 2,Nexia 2,2015,170000,1600,petrol,manual,Седан,5500,USD,Бухара,2026-12-23T14:55:24+05:00
+avtoelon_uz,7732476,https://avtoelon.uz/a/show/7732476,Chevrolet Labo,Labo,2024,87000,,gas,,Пикап,6300,USD,Наманган,2026-12-23T14:55:22+05:00
+avtoelon_uz,7804435,https://avtoelon.uz/a/show/7804435,Chevrolet Gentra,Gentra,2023,29800,1800,petrol,manual,Седан,10200,USD,Ташкент,2026-12-23T14:55:22+05:00
+avtoelon_uz,7801380,https://avtoelon.uz/a/show/7801380,Chevrolet Gentra,Gentra,2020,48000,1600,petrol,automatic,,9500,USD,Ташкент,2026-12-23T14:55:20+05:00
+avtoelon_uz,6174313,https://avtoelon.uz/a/show/6174313,Chery Tiggo 8 Pro Max,Tiggo 8 Pro Max,2026,,2000,petrol,automatic,Кроссовер,32418,USD,Ташкент,2026-12-23T14:55:20+05:00
+avtoelon_uz,7756317,https://avtoelon.uz/a/show/7756317,Chevrolet Nexia 2,Nexia 2,2010,374135,1500,petrol,manual,Седан,3400,USD,Джизак,2026-12-23T14:55:20+05:00
+avtoelon_uz,7756499,https://avtoelon.uz/a/show/7756499,Chevrolet Nexia 3,Nexia 3,2020,150000,1500,gas,automatic,Седан,6250,USD,Джизак,2026-12-23T14:55:16+05:00
+avtoelon_uz,7744265,https://avtoelon.uz/a/show/7744265,Zeekr 9X,9X,2026,,,hybrid,,,112000,USD,Ташкент,2026-12-23T14:53:58+05:00
+avtoelon_uz,6071488,https://avtoelon.uz/a/show/6071488,Chery Tiggo 7,Tiggo 7,2026,,1500,petrol,automatic,Кроссовер,26530,USD,Бухара,2026-12-23T14:53:39+05:00
+avtoelon_uz,7807542,https://avtoelon.uz/a/show/7807542,Chevrolet Lacetti,Lacetti,2015,220000,1800,petrol,manual,Седан,6000,USD,Ташкент,2026-12-23T14:53:28+05:00
+avtoelon_uz,6217638,https://avtoelon.uz/a/show/6217638,Chery Arrizo 6 Pro,Arrizo 6 Pro,2026,,,petrol,automatic,Седан,17822,USD,Нукус,2026-12-23T14:53:19+05:00
+avtoelon_uz,6937842,https://avtoelon.uz/a/show/6937842,BYD Song Plus DM-i Champion,Song Plus DM-i Champion,2026,,,hybrid,automatic,Кроссовер,32111,USD,Самарканд,2026-12-23T14:53:09+05:00
+avtoelon_uz,6909748,https://avtoelon.uz/a/show/6909748,Haval H9,H9,2026,,2000,petrol,,Внедорожник,44361,USD,Ташкент,2026-12-23T14:52:10+05:00
+avtoelon_uz,5354120,https://avtoelon.uz/a/show/5354120,Chery Tiggo 8 Pro Max,Tiggo 8 Pro Max,2026,,2000,petrol,automatic,Кроссовер,39882,USD,Самарканд,2026-12-23T14:51:51+05:00
+avtoelon_uz,6217625,https://avtoelon.uz/a/show/6217625,Chery Tiggo 8 Pro,Tiggo 8 Pro,2026,,,petrol,automatic,Кроссовер,28189,USD,Нукус,2026-12-23T14:51:31+05:00
+avtoelon_uz,7768431,https://avtoelon.uz/a/show/7768431,Kia Seltos,Seltos,2026,,1500,petrol,automatic,Кроссовер,27567,USD,Ташкент,2026-12-23T14:51:02+05:00
+avtoelon_uz,7804428,https://avtoelon.uz/a/show/7804428,Chevrolet Gentra,Gentra,2019,111000,1600,petrol,automatic,Седан,8300,USD,Самарканд,2026-12-23T14:50:26+05:00
+avtoelon_uz,7756286,https://avtoelon.uz/a/show/7756286,Lexus GX 460,GX 460,2015,126000,4600,petrol,automatic,Внедорожник,39500,USD,Ташкент,2026-12-23T14:50:25+05:00
+avtoelon_uz,7765473,https://avtoelon.uz/a/show/7765473,Chevrolet Spark,Spark,2014,116000,1300,gas,manual,Хэтчбек,4999,USD,Бухара,2026-12-23T14:50:25+05:00
+avtoelon_uz,6937838,https://avtoelon.uz/a/show/6937838,BYD Chazor,Chazor,2026,,,hybrid,automatic,Седан,21222,USD,Самарканд,2026-12-23T14:50:22+05:00
+avtoelon_uz,7804394,https://avtoelon.uz/a/show/7804394,Chevrolet Cobalt,Cobalt,2021,86000,1500,gas,automatic,Седан,8800,USD,Самарканд,2026-12-23T14:50:20+05:00
+avtoelon_uz,7773458,https://avtoelon.uz/a/show/7773458,Chevrolet Cobalt,Cobalt,2024,92000,1500,petrol,automatic,Седан,10200,USD,Ташкент,2026-12-23T14:50:19+05:00
+avtoelon_uz,7739553,https://avtoelon.uz/a/show/7739553,Chevrolet Spark,Spark,2020,140000,1300,petrol,manual,Хэтчбек,6300,USD,Ташкент,2026-12-23T14:50:18+05:00
+avtoelon_uz,7788886,https://avtoelon.uz/a/show/7788886,Kia K8,K8,2024,28000,,petrol,,,35000,USD,Коканд,2026-12-23T14:50:17+05:00
+avtoelon_uz,7797737,https://avtoelon.uz/a/show/7797737,BYD Song Pro DM-i,Song Pro DM-i,2026,10200,,hybrid,,,24000,USD,Самарканд,2026-12-23T14:50:16+05:00
+avtoelon_uz,7807533,https://avtoelon.uz/a/show/7807533,Volkswagen Caddy,Caddy,2021,118543,,gas,,,13000,USD,Самарканд,2026-12-23T14:49:36+05:00
+avtoelon_uz,7707642,https://avtoelon.uz/a/show/7707642,Chevrolet Gentra,Gentra,2023,64000,1600,gas,automatic,Седан,12450,USD,Самарканд,2026-12-23T14:49:03+05:00
+avtoelon_uz,5392026,https://avtoelon.uz/a/show/5392026,Chery Arrizo,Arrizo,2026,,1500,petrol,automatic,Седан,17822,USD,Навои,2026-12-23T14:48:45+05:00
+avtoelon_uz,6217629,https://avtoelon.uz/a/show/6217629,Chery Tiggo 7,Tiggo 7,2026,,,petrol,automatic,Кроссовер,28189,USD,Нукус,2026-12-23T14:48:12+05:00
+avtoelon_uz,7807528,https://avtoelon.uz/a/show/7807528,Chevrolet Matiz,Matiz,2017,357000,800,petrol,manual,Хэтчбек,3000,USD,Ташкент,2026-12-23T14:53:32+05:00
+avtoelon_uz,7752499,https://avtoelon.uz/a/show/7752499,Deepal S07,S07,2025,2200,1500,hybrid,automatic,Кроссовер,26900,USD,Ташкент,2026-12-23T14:47:40+05:00
+avtoelon_uz,5392094,https://avtoelon.uz/a/show/5392094,Chery Tiggo 8 Pro,Tiggo 8 Pro,2026,,2000,petrol,automatic,Кроссовер,33165,USD,Зарафшан,2026-12-23T14:46:58+05:00
+avtoelon_uz,6217553,https://avtoelon.uz/a/show/6217553,Chery Tiggo 8 Pro,Tiggo 8 Pro,2026,,,petrol,,Кроссовер,28189,USD,Андижан,2026-12-23T14:46:42+05:00
+avtoelon_uz,6937862,https://avtoelon.uz/a/show/6937862,BYD Yuan UP,Yuan UP,2026,,,ev,automatic,Кроссовер,22118,USD,Самарканд,2026-12-23T14:46:26+05:00
+avtoelon_uz,6071477,https://avtoelon.uz/a/show/6071477,Chery Arrizo,Arrizo,2026,,1500,petrol,automatic,Седан,19066,USD,Бухара,2026-12-23T14:45:36+05:00
+avtoelon_uz,7782739,https://avtoelon.uz/a/show/7782739,Chevrolet Labo,Labo,2025,32000,,gas,,Пикап,7000,USD,Ташкент,2026-12-23T14:45:20+05:00
+avtoelon_uz,6217563,https://avtoelon.uz/a/show/6217563,Chery Tiggo 7,Tiggo 7,2026,,,petrol,automatic,Кроссовер,27359,USD,Андижан,2026-12-23T14:45:19+05:00
+avtoelon_uz,7770758,https://avtoelon.uz/a/show/7770758,Chevrolet Nexia 3,Nexia 3,2022,66000,1500,petrol,automatic,Седан,8127,USD,Джизак,2026-12-23T14:45:19+05:00
+avtoelon_uz,7726957,https://avtoelon.uz/a/show/7726957,Leapmotor C16,C16,2024,19000,1500,hybrid,automatic,Внедорожник,27800,USD,Фергана,2026-12-23T14:45:19+05:00
+avtoelon_uz,7801371,https://avtoelon.uz/a/show/7801371,Chevrolet Tracker 2,Tracker 2,2024,16900,,gas,,,15000,USD,Ургенч,2026-12-23T14:45:17+05:00
+avtoelon_uz,7768312,https://avtoelon.uz/a/show/7768312,Chevrolet Spark,Spark,2012,200277,1300,petrol,manual,Хэтчбек,3700,USD,Бухара,2026-12-23T14:45:16+05:00
+avtoelon_uz,7791056,https://avtoelon.uz/a/show/7791056,GAC Aion i60,Aion i60,2026,,,ev,,,25900,USD,Ташкент,2026-12-23T14:44:35+05:00
+avtoelon_uz,5344300,https://avtoelon.uz/a/show/5344300,BYD Chazor,Chazor,2026,,1500,hybrid,automatic,,21222,USD,Самарканд,2026-12-23T14:43:54+05:00
+avtoelon_uz,5392089,https://avtoelon.uz/a/show/5392089,Chery Tiggo 7,Tiggo 7,2026,,,petrol,automatic,Кроссовер,25867,USD,Зарафшан,2026-12-23T14:43:13+05:00
+avtoelon_uz,6174221,https://avtoelon.uz/a/show/6174221,Chery Tiggo 7,Tiggo 7,2026,,1500,petrol,automatic,Кроссовер,22798,USD,Ташкент,2026-12-23T14:42:56+05:00
+avtoelon_uz,7793623,https://avtoelon.uz/a/show/7793623,Kia K3,K3,2026,,1600,petrol,automatic,Седан,19896,USD,Ташкент,2026-12-23T14:41:33+05:00
+avtoelon_uz,7545334,https://avtoelon.uz/a/show/7545334,Dong Feng EP 008,EP 008,2026,,,hybrid,,,32399,USD,Ташкент,2026-12-23T14:41:25+05:00
+avtoelon_uz,5963177,https://avtoelon.uz/a/show/5963177,Chery Tiggo 2,Tiggo 2,2026,,1000,petrol,automatic,Хэтчбек,17822,USD,Ташкент,2026-12-23T14:41:09+05:00
+avtoelon_uz,6178943,https://avtoelon.uz/a/show/6178943,Chery Tiggo 8 Hybrid,Tiggo 8 Hybrid,2026,,1600,hybrid,automatic,Кроссовер,31091,USD,Ташкент,2026-12-23T14:40:53+05:00
+avtoelon_uz,7801345,https://avtoelon.uz/a/show/7801345,Chevrolet Captiva,Captiva,2017,103000,3000,petrol,automatic,Кроссовер,14500,USD,Ташкент,2026-12-23T14:40:24+05:00
+avtoelon_uz,7757125,https://avtoelon.uz/a/show/7757125,Chevrolet Spark,Spark,2021,118000,1300,petrol,automatic,Хэтчбек,7200,USD,Ташкент,2026-12-23T14:40:23+05:00
+avtoelon_uz,7616563,https://avtoelon.uz/a/show/7616563,Kia Sorento,Sorento,2023,140000,2500,petrol,automatic,Внедорожник,25900,USD,Шахрисабз,2026-12-23T14:40:22+05:00
+avtoelon_uz,7748237,https://avtoelon.uz/a/show/7748237,Leapmotor C16,C16,2025,3000,,hybrid,,,32000,USD,Шахрисабз,2026-12-23T14:40:21+05:00
+avtoelon_uz,7727965,https://avtoelon.uz/a/show/7727965,Chevrolet Lacetti,Lacetti,2014,154,1600,gas,automatic,Седан,7900,USD,Наманган,2026-12-23T14:40:20+05:00
+avtoelon_uz,7788878,https://avtoelon.uz/a/show/7788878,Hongqi E-QM5,E-QM5,2024,86000,,ev,,,17100,USD,Ташкент,2026-12-23T14:40:19+05:00
+avtoelon_uz,7464788,https://avtoelon.uz/a/show/7464788,Chevrolet Damas,Damas,2025,9600,,petrol,,Седан,6500,USD,Ташкент,2026-12-23T14:40:19+05:00
+avtoelon_uz,7296066,https://avtoelon.uz/a/show/7296066,Chevrolet Nexia 3,Nexia 3,2018,127000,1500,gas,manual,Седан,4976,USD,Джизак,2026-12-23T14:40:18+05:00
+avtoelon_uz,7788850,https://avtoelon.uz/a/show/7788850,Chevrolet Cobalt,Cobalt,2016,476140,1500,petrol,manual,Седан,6800,USD,Самарканд,2026-12-23T14:40:18+05:00
+avtoelon_uz,7767285,https://avtoelon.uz/a/show/7767285,Chevrolet Malibu 2,Malibu 2,2020,142000,2000,petrol,automatic,Седан,18650,USD,Фергана,2026-12-23T14:39:33+05:00
+avtoelon_uz,7706381,https://avtoelon.uz/a/show/7706381,Toyota Camry,Camry,2026,,,hybrid,,,54910,USD,Ташкент,2026-12-23T14:39:27+05:00
+avtoelon_uz,7672024,https://avtoelon.uz/a/show/7672024,Chevrolet Malibu 2,Malibu 2,2022,135000,2000,petrol,automatic,Седан,21900,USD,Ташкент,2026-12-23T14:39:21+05:00
+avtoelon_uz,7645450,https://avtoelon.uz/a/show/7645450,Lynk & Co Z10 Ultra,Z10 Ultra,2026,,1000,ev,automatic,Седан,41500,USD,Ташкент,2026-12-23T14:39:16+05:00
+avtoelon_uz,7733771,https://avtoelon.uz/a/show/7733771,BYD Yuan UP,Yuan UP,2026,,,ev,,,23000,USD,Ташкент,2026-12-23T14:39:10+05:00
+avtoelon_uz,7615933,https://avtoelon.uz/a/show/7615933,Zeekr 9X,9X,2026,,2000,hybrid,automatic,Кроссовер,118950,USD,Ташкент,2026-12-23T14:39:05+05:00
+avtoelon_uz,7727224,https://avtoelon.uz/a/show/7727224,Buick Velite 6,Velite 6,2024,58000,,ev,,,16500,USD,Ташкент,2026-12-23T14:38:59+05:00
+avtoelon_uz,7582687,https://avtoelon.uz/a/show/7582687,BYD Chazor,Chazor,2023,40000,1500,hybrid,automatic,Седан,19904,USD,Ташкент,2026-12-23T14:38:53+05:00
+avtoelon_uz,7639999,https://avtoelon.uz/a/show/7639999,Xpeng Mona M03,Mona M03,2026,,1500,hybrid,automatic,,32377,USD,Ташкент,2026-12-23T14:38:48+05:00
+avtoelon_uz,5670593,https://avtoelon.uz/a/show/5670593,Chery Arrizo,Arrizo,2026,,,petrol,automatic,Седан,19066,USD,Наманган,2026-12-23T14:38:26+05:00
+avtoelon_uz,6174196,https://avtoelon.uz/a/show/6174196,Chery Arrizo 6 Pro,Arrizo 6 Pro,2026,,1500,petrol,automatic,Седан,20310,USD,Ташкент,2026-12-23T14:38:03+05:00
+avtoelon_uz,7807499,https://avtoelon.uz/a/show/7807499,Chevrolet Gentra,Gentra,2022,61000,1600,petrol,automatic,Седан,11800,USD,Ташкент,2026-12-23T14:40:40+05:00
+avtoelon_uz,5670632,https://avtoelon.uz/a/show/5670632,Chery Tiggo 8 Pro Max,Tiggo 8 Pro Max,2026,,,petrol,automatic,Кроссовер,39882,USD,Наманган,2026-12-23T14:37:14+05:00
+avtoelon_uz,6217587,https://avtoelon.uz/a/show/6217587,Chery Arrizo 6 Pro,Arrizo 6 Pro,2026,,,petrol,automatic,Седан,17822,USD,Андижан,2026-12-23T14:37:02+05:00
+avtoelon_uz,7585837,https://avtoelon.uz/a/show/7585837,BYD Seagull,Seagull,2024,88000,1500,ev,automatic,Хэтчбек,14300,USD,Коканд,2026-12-23T14:36:34+05:00
+avtoelon_uz,7754836,https://avtoelon.uz/a/show/7754836,Zeekr 8x,8x,2026,,,hybrid,,,99000,USD,Ташкент,2026-12-23T14:36:28+05:00
+avtoelon_uz,7788736,https://avtoelon.uz/a/show/7788736,Daewoo Tico,Tico,1997,99999,,petrol,,,788,USD,Учкудук,2026-12-23T14:35:22+05:00
+avtoelon_uz,7748211,https://avtoelon.uz/a/show/7748211,Kia K5,K5,2021,58000,,petrol,,,20500,USD,Шахрисабз,2026-12-23T14:35:21+05:00
+avtoelon_uz,7785913,https://avtoelon.uz/a/show/7785913,Kia Seltos,Seltos,2021,142000,,gas,,,16400,USD,Фергана,2026-12-23T14:35:18+05:00
+avtoelon_uz,7488118,https://avtoelon.uz/a/show/7488118,Haval M6,M6,2024,284000,,gas,,,13000,USD,Андижан,2026-12-23T14:35:18+05:00
+avtoelon_uz,7804359,https://avtoelon.uz/a/show/7804359,BYD Yuan UP,Yuan UP,2025,33500,,ev,,,20500,USD,Ташкент,2026-12-23T14:35:17+05:00
+avtoelon_uz,7543637,https://avtoelon.uz/a/show/7543637,Hyundai Santa Fe,Santa Fe,2026,,1600,hybrid,automatic,Внедорожник,57700,USD,Самарканд,2026-12-23T14:35:16+05:00
+avtoelon_uz,7640734,https://avtoelon.uz/a/show/7640734,Kia Sportage,Sportage,2023,67000,,gas,,,18500,USD,Шахрисабз,2026-12-23T14:35:16+05:00
+avtoelon_uz,7791636,https://avtoelon.uz/a/show/7791636,Chevrolet Onix,Onix,2024,27600,,petrol,,Седан,11500,USD,Ташкент,2026-12-23T14:35:15+05:00
+avtoelon_uz,7793632,https://avtoelon.uz/a/show/7793632,Kia Sportage,Sportage,2026,,2000,petrol,automatic,Кроссовер,37726,USD,Ташкент,2026-12-23T14:32:54+05:00
+avtoelon_uz,7806373,https://avtoelon.uz/a/show/7806373,Chevrolet Damas,Damas,2020,320000,,gas,,Седан,4000,USD,Фергана,2026-12-23T14:47:22+05:00
+avtoelon_uz,7807489,https://avtoelon.uz/a/show/7807489,Chevrolet Onix,Onix,2025,29000,,petrol,,Седан,12800,USD,Коканд,2026-12-23T14:37:33+05:00
+avtoelon_uz,6612836,https://avtoelon.uz/a/show/6612836,Leapmotor C11,C11,2025,24000,,hybrid,,,27999,USD,Ташкент,2026-12-23T14:30:24+05:00
+avtoelon_uz,7748194,https://avtoelon.uz/a/show/7748194,Deepal SL03,SL03,2024,92000,,hybrid,,,20733,USD,Бухара,2026-12-23T14:30:23+05:00
+avtoelon_uz,7791606,https://avtoelon.uz/a/show/7791606,Chevrolet Spark,Spark,2019,159000,1300,petrol,automatic,Хэтчбек,6500,USD,Андижан,2026-12-23T14:30:21+05:00
+avtoelon_uz,7804369,https://avtoelon.uz/a/show/7804369,Zeekr X,X,2023,103000,,ev,,,22900,USD,Ташкент,2026-12-23T14:30:20+05:00
+avtoelon_uz,7801305,https://avtoelon.uz/a/show/7801305,Chevrolet Nexia 2,Nexia 2,2014,108000,1500,petrol,manual,Седан,4300,USD,Бухара,2026-12-23T14:30:19+05:00
+avtoelon_uz,7801318,https://avtoelon.uz/a/show/7801318,Chevrolet Nexia 2,Nexia 2,2015,182,1500,petrol,manual,Седан,3500,USD,Карши,2026-12-23T14:30:19+05:00
+avtoelon_uz,7797620,https://avtoelon.uz/a/show/7797620,Chevrolet Nexia 3,Nexia 3,2017,370000,1500,gas,automatic,Седан,5500,USD,Ташкент,2026-12-23T14:30:18+05:00
+avtoelon_uz,7762436,https://avtoelon.uz/a/show/7762436,Chevrolet Nexia 2,Nexia 2,2011,430000,1600,petrol,manual,Седан,3000,USD,Андижан,2026-12-23T14:30:17+05:00
+avtoelon_uz,7793713,https://avtoelon.uz/a/show/7793713,Leapmotor C11,C11,2025,23000,,hybrid,,,26000,USD,Ташкент,2026-12-23T14:28:58+05:00
+avtoelon_uz,7804284,https://avtoelon.uz/a/show/7804284,Volkswagen Caddy,Caddy,2022,80000,,gas,,,15500,USD,Бухара,2026-12-23T14:25:23+05:00
+avtoelon_uz,7663753,https://avtoelon.uz/a/show/7663753,Changan UNI-V,UNI-V,2026,,2000,petrol,automatic,Седан,29599,USD,Андижан,2026-12-23T14:25:23+05:00
+avtoelon_uz,7750185,https://avtoelon.uz/a/show/7750185,Hyundai Accent,Accent,2015,177000,1400,petrol,,Седан,8418,USD,Ташкент,2026-12-23T14:25:21+05:00
+avtoelon_uz,7739016,https://avtoelon.uz/a/show/7739016,Chevrolet Captiva,Captiva,2017,61099,2400,petrol,automatic,Кроссовер,14800,USD,Самарканд,2026-12-23T14:25:18+05:00
+avtoelon_uz,7762414,https://avtoelon.uz/a/show/7762414,Chevrolet Equinox,Equinox,2021,126000,,petrol,,Кроссовер,19550,USD,Гулистан,2026-12-23T14:25:17+05:00
+avtoelon_uz,7663772,https://avtoelon.uz/a/show/7663772,Changan UNI-K,UNI-K,2026,,2000,petrol,automatic,Кроссовер,33579,USD,Андижан,2026-12-23T14:25:16+05:00
+avtoelon_uz,7732420,https://avtoelon.uz/a/show/7732420,Chevrolet Gentra,Gentra,2019,82000,1500,petrol,automatic,Седан,7600,USD,Самарканд,2026-12-23T14:25:16+05:00
+avtoelon_uz,7667116,https://avtoelon.uz/a/show/7667116,Changan CS55,CS55,2023,,,petrol,,,24871,USD,Андижан,2026-12-23T14:25:15+05:00
+avtoelon_uz,7801285,https://avtoelon.uz/a/show/7801285,Honda eNS1,eNS1,2023,27000,,ev,,,17500,USD,Ташкент,2026-12-23T14:25:15+05:00
+avtoelon_uz,7663789,https://avtoelon.uz/a/show/7663789,Changan UNI-E,UNI-E,2026,,,ev,,,21388,USD,Андижан,2026-12-23T14:25:15+05:00
+avtoelon_uz,7793636,https://avtoelon.uz/a/show/7793636,Kia Sorento,Sorento,2026,,2500,petrol,automatic,Кроссовер,61362,USD,Ташкент,2026-12-23T14:23:55+05:00
+avtoelon_uz,7806625,https://avtoelon.uz/a/show/7806625,Chevrolet Tracker,Tracker,2019,189000,,,,Кроссовер,9200,USD,Фергана,2026-12-23T14:22:35+05:00
+avtoelon_uz,7803738,https://avtoelon.uz/a/show/7803738,Chevrolet Damas,Damas,2025,30000,,gas,,Седан,5950,USD,Фергана,2026-12-23T14:21:15+05:00
+avtoelon_uz,7752422,https://avtoelon.uz/a/show/7752422,ВАЗ (Lada) 2104,2104,1990,,1500,petrol,manual,Универсал,1400,USD,Наманган,2026-12-23T14:20:29+05:00
+avtoelon_uz,7785865,https://avtoelon.uz/a/show/7785865,Chevrolet Gentra,Gentra,2014,200000,1600,petrol,automatic,Седан,7200,USD,Ташкент,2026-12-23T14:20:28+05:00
+avtoelon_uz,7773433,https://avtoelon.uz/a/show/7773433,Chevrolet Gentra,Gentra,2023,51000,1600,gas,automatic,Седан,10700,USD,Ташкент,2026-12-23T14:20:27+05:00
+avtoelon_uz,7677932,https://avtoelon.uz/a/show/7677932,ВАЗ (Lada) Нива,Нива,2016,91000,,gas,manual,,7200,USD,Чартакский район,2026-12-23T14:20:26+05:00
+avtoelon_uz,7785894,https://avtoelon.uz/a/show/7785894,Chevrolet Gentra,Gentra,2024,37200,1600,petrol,automatic,Седан,12000,USD,Ташкент,2026-12-23T14:20:25+05:00
+avtoelon_uz,7748198,https://avtoelon.uz/a/show/7748198,Chevrolet Malibu 2,Malibu 2,2018,41000,,petrol,,Седан,20000,USD,Ташкент,2026-12-23T14:20:23+05:00
+avtoelon_uz,7791600,https://avtoelon.uz/a/show/7791600,Chevrolet Labo,Labo,2022,249,,gas,,Пикап,5500,USD,Нурафшон,2026-12-23T14:20:22+05:00
+avtoelon_uz,7712922,https://avtoelon.uz/a/show/7712922,Chevrolet Gentra,Gentra,2021,115000,1600,petrol,automatic,Седан,9703,USD,Самарканд,2026-12-23T14:20:21+05:00
+avtoelon_uz,7788803,https://avtoelon.uz/a/show/7788803,Chevrolet Spark,Spark,2015,97000,1300,petrol,automatic,Хэтчбек,6200,USD,Ташкент,2026-12-23T14:20:20+05:00
+avtoelon_uz,7785880,https://avtoelon.uz/a/show/7785880,Chevrolet Malibu 2,Malibu 2,2021,88000,2000,petrol,automatic,Седан,21480,USD,Навои,2026-12-23T14:20:19+05:00
+avtoelon_uz,7807440,https://avtoelon.uz/a/show/7807440,BYD Song Plus DM-i Champion,Song Plus DM-i Champion,2024,46000,,hybrid,,,24000,USD,Ташкент,2026-12-23T14:18:34+05:00
+avtoelon_uz,7796375,https://avtoelon.uz/a/show/7796375,Chevrolet Nexia 2,Nexia 2,2010,290000,1600,petrol,manual,Седан,2903,USD,Навои,2026-12-23T14:15:28+05:00
+avtoelon_uz,7780100,https://avtoelon.uz/a/show/7780100,Chevrolet Malibu 2,Malibu 2,2020,52000,1500,petrol,automatic,Седан,18500,USD,Андижан,2026-12-23T14:15:25+05:00
+avtoelon_uz,7775747,https://avtoelon.uz/a/show/7775747,Chevrolet Captiva,Captiva,2010,173000,3200,gas,automatic,Кроссовер,7049,USD,Джизак,2026-12-23T14:15:23+05:00
+avtoelon_uz,7804312,https://avtoelon.uz/a/show/7804312,Daewoo Damas,Damas,2026,10000,,gas,,Седан,7000,USD,Фергана,2026-12-23T14:15:22+05:00
+avtoelon_uz,7765256,https://avtoelon.uz/a/show/7765256,Chevrolet Spark,Spark,2017,115000,1300,petrol,manual,Хэтчбек,5500,USD,Наманган,2026-12-23T14:15:20+05:00
+avtoelon_uz,7768191,https://avtoelon.uz/a/show/7768191,BMW X5,X5,2022,13600,,petrol,,,85000,USD,Ташкент,2026-12-23T14:15:19+05:00
+avtoelon_uz,7748155,https://avtoelon.uz/a/show/7748155,Chevrolet Lacetti,Lacetti,2010,268000,1800,gas,manual,Седан,4290,USD,Самарканд,2026-12-23T14:15:19+05:00
+avtoelon_uz,7785257,https://avtoelon.uz/a/show/7785257,Chevrolet Cobalt,Cobalt,2023,8000,1500,petrol,automatic,Седан,10600,USD,Самарканд,2026-12-23T14:15:18+05:00
+avtoelon_uz,7750290,https://avtoelon.uz/a/show/7750290,Honda Crider,Crider,2023,78000,,gas,,,10300,USD,Ташкент,2026-12-23T14:15:18+05:00
+avtoelon_uz,7793638,https://avtoelon.uz/a/show/7793638,Kia Carens,Carens,2026,,1500,petrol,automatic,Минивэн,28189,USD,Ташкент,2026-12-23T14:14:29+05:00
+avtoelon_uz,7807407,https://avtoelon.uz/a/show/7807407,Daewoo Nexia,Nexia,2009,300000,,gas,,Седан,1990,USD,Кошкупырский район,2026-12-23T14:11:43+05:00
+avtoelon_uz,7784668,https://avtoelon.uz/a/show/7784668,Chevrolet Captiva,Captiva,2015,225000,3200,petrol,automatic,Кроссовер,11500,USD,Джизак,2026-12-23T14:10:28+05:00
+avtoelon_uz,7791567,https://avtoelon.uz/a/show/7791567,Chevrolet Gentra,Gentra,2023,66000,1500,gas,manual,Седан,9288,USD,Ургенч,2026-12-23T14:10:26+05:00
+avtoelon_uz,7726761,https://avtoelon.uz/a/show/7726761,Chevrolet Tracker 2,Tracker 2,2023,38000,,gas,,,14500,USD,Бухара,2026-12-23T14:10:25+05:00
+avtoelon_uz,7725535,https://avtoelon.uz/a/show/7725535,Chevrolet Gentra,Gentra,2020,120000,1600,gas,automatic,Седан,9950,USD,Шахрисабз,2026-12-23T14:10:24+05:00
+avtoelon_uz,7804310,https://avtoelon.uz/a/show/7804310,Chevrolet Gentra,Gentra,2015,150000,1600,petrol,automatic,Седан,6350,USD,Ташкент,2026-12-23T14:10:23+05:00
+avtoelon_uz,7761042,https://avtoelon.uz/a/show/7761042,Chevrolet Malibu 2,Malibu 2,2023,71000,,petrol,,Седан,26000,USD,Карши,2026-12-23T14:10:23+05:00
+avtoelon_uz,7791566,https://avtoelon.uz/a/show/7791566,Volvo Polestar 2,Polestar 2,2021,55000,,ev,,,17000,USD,Ташкент,2026-12-23T14:10:21+05:00
+avtoelon_uz,7762349,https://avtoelon.uz/a/show/7762349,Hobby 545 KMF,545 KMF,2020,,,petrol,,,42000,USD,Кибрайский район,2026-12-23T14:10:16+05:00
+avtoelon_uz,7767595,https://avtoelon.uz/a/show/7767595,Chevrolet Gentra,Gentra,2017,155000,1500,gas,automatic,Седан,7500,USD,Ташкент,2026-12-23T14:10:16+05:00
+avtoelon_uz,7268961,https://avtoelon.uz/a/show/7268961,Toyota Land Cruiser,Land Cruiser,2023,11000,3500,petrol,automatic,Внедорожник,88000,USD,Бухара,2026-12-23T14:10:06+05:00
+avtoelon_uz,7804031,https://avtoelon.uz/a/show/7804031,Chevrolet Gentra,Gentra,2023,75000,1600,petrol,automatic,Седан,12400,USD,Бухара,2026-12-23T14:06:09+05:00
+avtoelon_uz,7793642,https://avtoelon.uz/a/show/7793642,Kia Carnival,Carnival,2026,,3500,petrol,automatic,Минивэн,51825,USD,Ташкент,2026-12-23T14:06:13+05:00
+avtoelon_uz,7777083,https://avtoelon.uz/a/show/7777083,Chevrolet Nexia 3,Nexia 3,2020,156000,1500,gas,automatic,Седан,7300,USD,Самарканд,2026-12-23T14:06:06+05:00
+avtoelon_uz,7801233,https://avtoelon.uz/a/show/7801233,Chevrolet Cobalt,Cobalt,2020,132000,1500,petrol,automatic,Седан,7800,USD,Андижан,2026-12-23T14:05:25+05:00
+avtoelon_uz,7801214,https://avtoelon.uz/a/show/7801214,Chevrolet Gentra,Gentra,2022,33000,1600,petrol,automatic,Седан,12700,USD,Бухара,2026-12-23T14:05:25+05:00
+avtoelon_uz,7776291,https://avtoelon.uz/a/show/7776291,Chevrolet Cobalt,Cobalt,2020,38000,1500,petrol,manual,Седан,8850,USD,Наманган,2026-12-23T14:05:24+05:00
+avtoelon_uz,7776327,https://avtoelon.uz/a/show/7776327,BYD Qin L,Qin L,2025,1100,,ev,,,24400,USD,Ургенч,2026-12-23T14:05:23+05:00
+avtoelon_uz,7727112,https://avtoelon.uz/a/show/7727112,Chevrolet Cobalt,Cobalt,2013,500,1500,gas,manual,Седан,6200,USD,Фергана,2026-12-23T14:05:20+05:00
+avtoelon_uz,7785793,https://avtoelon.uz/a/show/7785793,Chevrolet Cobalt,Cobalt,2025,33000,1500,petrol,automatic,Седан,11000,USD,Джизак,2026-12-23T14:05:20+05:00
+avtoelon_uz,7785814,https://avtoelon.uz/a/show/7785814,Chevrolet Damas,Damas,2019,175000,,petrol,manual,Минивэн,4644,USD,Ташкент,2026-12-23T14:05:18+05:00
+avtoelon_uz,7728947,https://avtoelon.uz/a/show/7728947,Chevrolet Damas,Damas,2023,94000,,gas,,Седан,5300,USD,Ташкент,2026-12-23T14:05:18+05:00
+avtoelon_uz,7748093,https://avtoelon.uz/a/show/7748093,Kia K5,K5,2021,33000,,gas,,,23700,USD,Самарканд,2026-12-23T14:05:16+05:00
+avtoelon_uz,7805398,https://avtoelon.uz/a/show/7805398,Chevrolet Gentra,Gentra,2023,83000,1600,gas,automatic,Седан,11500,USD,Фергана,2026-12-23T14:02:28+05:00
+avtoelon_uz,7807408,https://avtoelon.uz/a/show/7807408,Chevrolet Nexia 3,Nexia 3,2020,40000,1500,petrol,manual,Седан,6000,USD,Бухара,2026-12-23T14:00:50+05:00
+avtoelon_uz,7807410,https://avtoelon.uz/a/show/7807410,Chevrolet Cobalt,Cobalt,2015,258000,1500,petrol,manual,Седан,6300,USD,Ташкент,2026-12-23T15:23:02+05:00
+avtoelon_uz,7807389,https://avtoelon.uz/a/show/7807389,ЗАЗ Forza,Forza,2014,158000,,gas,,Хэтчбек,3000,USD,Андижан,2026-12-23T14:00:49+05:00
+avtoelon_uz,7801235,https://avtoelon.uz/a/show/7801235,Chevrolet Labo,Labo,2022,125000,,gas,,Пикап,8000,USD,Ташкент,2026-12-23T14:00:24+05:00
+avtoelon_uz,7801225,https://avtoelon.uz/a/show/7801225,Chevrolet Gentra,Gentra,2020,194000,1600,petrol,automatic,Седан,7600,USD,Гулистан,2026-12-23T14:00:23+05:00
+avtoelon_uz,7804260,https://avtoelon.uz/a/show/7804260,Chevrolet Gentra,Gentra,2022,130000,1800,gas,manual,Седан,7879,USD,Сарыасийский район,2026-12-23T14:00:21+05:00
+avtoelon_uz,7788726,https://avtoelon.uz/a/show/7788726,Chevrolet Spark,Spark,2016,,1300,petrol,automatic,Хэтчбек,5600,USD,Ташкент,2026-12-23T14:00:20+05:00
+avtoelon_uz,7785806,https://avtoelon.uz/a/show/7785806,BYD Yuan UP,Yuan UP,2026,5400,1500,hybrid,automatic,,20500,USD,Ташкент,2026-12-23T14:00:19+05:00
+avtoelon_uz,7801222,https://avtoelon.uz/a/show/7801222,Chevrolet Cobalt,Cobalt,2023,106117,1500,petrol,manual,Седан,10000,USD,Бухара,2026-12-23T14:00:17+05:00
+avtoelon_uz,7806148,https://avtoelon.uz/a/show/7806148,ВАЗ (Lada) 2107,2107,2011,123,,petrol,manual,Седан,3000,USD,Ташкент,2026-12-23T13:58:04+05:00
+avtoelon_uz,7631322,https://avtoelon.uz/a/show/7631322,Chevrolet Gentra,Gentra,2022,130000,1600,gas,automatic,Седан,9500,USD,Ташкент,2026-12-23T13:59:24+05:00
+avtoelon_uz,7794369,https://avtoelon.uz/a/show/7794369,Chevrolet Tracker 2,Tracker 2,2023,48000,,gas,,,13500,USD,Фергана,2026-12-23T13:55:29+05:00
+avtoelon_uz,7788731,https://avtoelon.uz/a/show/7788731,Chevrolet Nexia 3,Nexia 3,2022,56000,1500,petrol,automatic,Седан,9600,USD,Ташкент,2026-12-23T13:55:28+05:00
+avtoelon_uz,7681106,https://avtoelon.uz/a/show/7681106,Chevrolet Nexia 2,Nexia 2,2016,176000,1600,gas,manual,Седан,4700,USD,Шахрисабз,2026-12-23T13:55:27+05:00
+avtoelon_uz,7791413,https://avtoelon.uz/a/show/7791413,Chevrolet Gentra,Gentra,2022,160000,1600,gas,automatic,Седан,10490,USD,Самарканд,2026-12-23T13:55:27+05:00
+avtoelon_uz,7729657,https://avtoelon.uz/a/show/7729657,LI L9,L9,2025,12000,,hybrid,,,67500,USD,Ташкент,2026-12-23T13:55:24+05:00
+avtoelon_uz,7753065,https://avtoelon.uz/a/show/7753065,Chevrolet Malibu 2,Malibu 2,2018,128000,,petrol,,Седан,20000,USD,Ташкент,2026-12-23T13:55:23+05:00
+avtoelon_uz,7702241,https://avtoelon.uz/a/show/7702241,Kia Sorento,Sorento,2023,77000,,gas,,,25500,USD,Наманган,2026-12-23T13:55:22+05:00
+avtoelon_uz,7680338,https://avtoelon.uz/a/show/7680338,Chevrolet Malibu 2,Malibu 2,2020,94000,2000,petrol,automatic,Седан,19800,USD,Бухара,2026-12-23T13:55:21+05:00
+avtoelon_uz,7700917,https://avtoelon.uz/a/show/7700917,Chevrolet Captiva,Captiva,2018,69000,3000,petrol,automatic,Кроссовер,15000,USD,Самарканд,2026-12-23T13:55:20+05:00
+avtoelon_uz,7804250,https://avtoelon.uz/a/show/7804250,Chevrolet Nexia 2,Nexia 2,2014,79556,1600,petrol,manual,Седан,4800,USD,Бухара,2026-12-23T13:55:19+05:00
+avtoelon_uz,7742905,https://avtoelon.uz/a/show/7742905,Chevrolet Damas,Damas,2025,62000,,gas,,Седан,5900,USD,Навои,2026-12-23T13:55:19+05:00
+avtoelon_uz,7745855,https://avtoelon.uz/a/show/7745855,Chevrolet Captiva,Captiva,2012,152000,3000,petrol,automatic,Кроссовер,10000,USD,Фергана,2026-12-23T13:55:17+05:00
+avtoelon_uz,7801176,https://avtoelon.uz/a/show/7801176,Chevrolet Tahoe,Tahoe,2023,69000,,petrol,,Внедорожник,60000,USD,Ташкент,2026-12-23T13:55:16+05:00
+avtoelon_uz,7807401,https://avtoelon.uz/a/show/7807401,Chevrolet Gentra,Gentra,2023,47000,1600,petrol,automatic,Седан,11500,USD,Коканд,2026-12-23T13:54:59+05:00
+avtoelon_uz,7807392,https://avtoelon.uz/a/show/7807392,Chevrolet Lacetti,Lacetti,2010,380000,1600,petrol,automatic,Седан,3800,USD,Ташкент,2026-12-23T13:55:24+05:00
+avtoelon_uz,7807388,https://avtoelon.uz/a/show/7807388,ГАЗ 31029 (Волга),31029 (Волга),1992,,,petrol,manual,Седан,3317,USD,Самарканд,2026-12-23T13:53:35+05:00
+avtoelon_uz,7807192,https://avtoelon.uz/a/show/7807192,Chevrolet Lacetti,Lacetti,2012,295,1800,petrol,manual,Седан,4300,USD,Самарканд,2026-12-23T13:50:33+05:00
+avtoelon_uz,7788714,https://avtoelon.uz/a/show/7788714,Chevrolet Spark,Spark,2017,,1300,petrol,automatic,Хэтчбек,6200,USD,Ташкент,2026-12-23T13:50:26+05:00
+avtoelon_uz,7567641,https://avtoelon.uz/a/show/7567641,Chevrolet Gentra,Gentra,2016,110000,,petrol,automatic,Седан,7800,USD,Ташкент,2026-12-23T13:50:26+05:00
+avtoelon_uz,7756093,https://avtoelon.uz/a/show/7756093,Chevrolet Lacetti,Lacetti,2010,230000,1600,petrol,automatic,Седан,6000,USD,Ташкент,2026-12-23T13:50:25+05:00
+avtoelon_uz,7804235,https://avtoelon.uz/a/show/7804235,Chevrolet Tracker 2,Tracker 2,2024,35000,,gas,,,17000,USD,Самарканд,2026-12-23T13:50:24+05:00
+avtoelon_uz,7791484,https://avtoelon.uz/a/show/7791484,Daewoo Nexia,Nexia,2006,466000,,gas,,Седан,2700,USD,Коканд,2026-12-23T13:50:23+05:00
+avtoelon_uz,7804162,https://avtoelon.uz/a/show/7804162,Chevrolet Cobalt,Cobalt,2026,19000,1500,gas,automatic,Седан,12300,USD,Ташкент,2026-12-23T13:50:23+05:00
+avtoelon_uz,7797501,https://avtoelon.uz/a/show/7797501,Chevrolet Labo,Labo,2025,25900,,gas,,Пикап,6200,USD,Ташкент,2026-12-23T13:50:22+05:00
+avtoelon_uz,7801169,https://avtoelon.uz/a/show/7801169,Chevrolet Lacetti,Lacetti,2013,303000,1800,petrol,manual,Седан,5500,USD,Гулистан,2026-12-23T13:50:22+05:00
+avtoelon_uz,7768302,https://avtoelon.uz/a/show/7768302,BAIC BJ60,BJ60,2025,29000,,hybrid,,,40000,USD,Ташкент,2026-12-23T13:50:20+05:00
+avtoelon_uz,7788671,https://avtoelon.uz/a/show/7788671,Kia Soul,Soul,2022,35045,1600,petrol,automatic,Хэтчбек,21562,USD,Ташкент,2026-12-23T13:50:20+05:00
+avtoelon_uz,7729903,https://avtoelon.uz/a/show/7729903,Chevrolet Spark,Spark,2020,277000,,gas,manual,,5200,USD,Кибрай,2026-12-23T13:50:19+05:00
+avtoelon_uz,7771342,https://avtoelon.uz/a/show/7771342,Chevrolet Tracker 2,Tracker 2,2021,51000,1000,petrol,automatic,,13500,USD,Ташкент,2026-12-23T13:50:18+05:00
+avtoelon_uz,7785443,https://avtoelon.uz/a/show/7785443,Chevrolet Gentra,Gentra,2023,70000,1600,petrol,automatic,Седан,10500,USD,Наманган,2026-12-23T13:50:18+05:00
+avtoelon_uz,7804236,https://avtoelon.uz/a/show/7804236,Chevrolet Matiz,Matiz,2013,153000,800,petrol,manual,Хэтчбек,2600,USD,Ташкент,2026-12-23T13:50:17+05:00
+avtoelon_uz,7785782,https://avtoelon.uz/a/show/7785782,Chevrolet Malibu 2,Malibu 2,2019,133000,2400,gas,,Седан,16300,USD,Бухара,2026-12-23T13:50:16+05:00
+avtoelon_uz,7763121,https://avtoelon.uz/a/show/7763121,Chevrolet Spark,Spark,2014,200000,1000,petrol,automatic,Хэтчбек,5200,USD,Андижан,2026-12-23T13:50:16+05:00
+avtoelon_uz,7788687,https://avtoelon.uz/a/show/7788687,Chevrolet Damas 3,Damas 3,2026,5000,1500,petrol,,Микровэн,11500,USD,Самарканд,2026-12-23T13:50:16+05:00
+avtoelon_uz,7807353,https://avtoelon.uz/a/show/7807353,Chevrolet Spark,Spark,2013,150000,1300,gas,manual,Хэтчбек,4230,USD,Навои,2026-12-23T13:53:22+05:00
+avtoelon_uz,7807363,https://avtoelon.uz/a/show/7807363,Chevrolet Nexia 3,Nexia 3,2018,183000,1500,gas,manual,Седан,6200,USD,Гулистан,2026-12-23T13:55:24+05:00
+avtoelon_uz,7783593,https://avtoelon.uz/a/show/7783593,Chevrolet Cobalt,Cobalt,2025,12000,1500,petrol,automatic,Седан,10700,USD,Карши,2026-12-23T13:53:31+05:00
+avtoelon_uz,7785694,https://avtoelon.uz/a/show/7785694,Chevrolet Nexia 2,Nexia 2,2015,210000,,gas,,Седан,3900,USD,Гулистан,2026-12-23T13:45:31+05:00
+avtoelon_uz,7786327,https://avtoelon.uz/a/show/7786327,Chevrolet Spark,Spark,2018,88000,1300,petrol,automatic,Хэтчбек,6500,USD,Ташкент,2026-12-23T13:45:29+05:00
+avtoelon_uz,7791470,https://avtoelon.uz/a/show/7791470,Chevrolet Tracker 2,Tracker 2,2025,33000,,petrol,automatic,Кроссовер,15000,USD,Куйичирчикский район,2026-12-23T13:45:29+05:00
+avtoelon_uz,7788635,https://avtoelon.uz/a/show/7788635,Chevrolet Gentra,Gentra,2022,113500,1600,petrol,automatic,Седан,9950,USD,Наманган,2026-12-23T13:45:28+05:00
+avtoelon_uz,7804213,https://avtoelon.uz/a/show/7804213,Chevrolet Nexia 3,Nexia 3,2023,100000,1500,petrol,automatic,Седан,8000,USD,Бухара,2026-12-23T13:45:27+05:00
+avtoelon_uz,7801149,https://avtoelon.uz/a/show/7801149,Chevrolet Spark,Spark,2012,353000,1300,gas,manual,Хэтчбек,4500,USD,Фергана,2026-12-23T13:45:26+05:00
+avtoelon_uz,7797469,https://avtoelon.uz/a/show/7797469,Chevrolet Labo,Labo,2024,33000,,gas,,Пикап,7250,USD,Ташкент,2026-12-23T13:45:24+05:00
+avtoelon_uz,7732294,https://avtoelon.uz/a/show/7732294,Chevrolet Tracker 2,Tracker 2,2023,900,,petrol,,,15343,USD,Ургенч,2026-12-23T13:45:23+05:00
+avtoelon_uz,7804216,https://avtoelon.uz/a/show/7804216,Chevrolet Nexia 2,Nexia 2,2015,213000,1600,gas,manual,Седан,4000,USD,Ташкент,2026-12-23T13:45:22+05:00
+avtoelon_uz,7776245,https://avtoelon.uz/a/show/7776245,Chevrolet Cobalt,Cobalt,2022,115000,1500,petrol,automatic,Седан,9000,USD,Нукус,2026-12-23T13:45:21+05:00
+avtoelon_uz,7508561,https://avtoelon.uz/a/show/7508561,Chevrolet Cobalt,Cobalt,2023,46904,1500,gas,automatic,Седан,10200,USD,Самарканд,2026-12-23T13:45:21+05:00
+avtoelon_uz,7804221,https://avtoelon.uz/a/show/7804221,Chevrolet Spark,Spark,2010,510000,1300,petrol,manual,Хэтчбек,3000,USD,Ташкент,2026-12-23T13:45:20+05:00
+avtoelon_uz,7791489,https://avtoelon.uz/a/show/7791489,Chevrolet Captiva,Captiva,2011,220,3200,gas,automatic,Кроссовер,8000,USD,Ташкент,2026-12-23T13:45:19+05:00
+avtoelon_uz,7748107,https://avtoelon.uz/a/show/7748107,Chevrolet Spark,Spark,2011,72000,1300,petrol,manual,Хэтчбек,3732,USD,Яккабагский район,2026-12-23T13:45:18+05:00
+avtoelon_uz,7791500,https://avtoelon.uz/a/show/7791500,BYD Song Plus EV Champion,Song Plus EV Champion,2024,59900,,ev,,,22200,USD,Ташкент,2026-12-23T13:45:17+05:00
+avtoelon_uz,7794372,https://avtoelon.uz/a/show/7794372,Hyundai Sonata,Sonata,2022,44440,,petrol,,,21000,USD,Шахрисабз,2026-12-23T13:45:16+05:00
+avtoelon_uz,7768470,https://avtoelon.uz/a/show/7768470,Daewoo Nexia,Nexia,2006,210000,,gas,,Седан,2903,USD,Шахрисабз,2026-12-23T13:40:26+05:00
+avtoelon_uz,7799248,https://avtoelon.uz/a/show/7799248,Kia Sonet,Sonet,2025,22000,1500,petrol,automatic,Кроссовер,13300,USD,Ташкент,2026-12-23T13:40:23+05:00
+avtoelon_uz,7804196,https://avtoelon.uz/a/show/7804196,Chevrolet Gentra,Gentra,2024,67000,1600,gas,automatic,Седан,11500,USD,Дангаринский район,2026-12-23T13:40:23+05:00
+avtoelon_uz,7776239,https://avtoelon.uz/a/show/7776239,Chevrolet Captiva,Captiva,2011,244000,2400,petrol,manual,Кроссовер,8500,USD,Ташкент,2026-12-23T13:40:20+05:00
+avtoelon_uz,7593308,https://avtoelon.uz/a/show/7593308,Chevrolet Onix,Onix,2024,98000,1200,gas,automatic,Седан,10600,USD,Ташкент,2026-12-23T13:40:19+05:00
+avtoelon_uz,7794317,https://avtoelon.uz/a/show/7794317,Chevrolet Cobalt,Cobalt,2022,126121,1500,petrol,automatic,Седан,9500,USD,Ташкент,2026-12-23T13:40:19+05:00
+avtoelon_uz,7784055,https://avtoelon.uz/a/show/7784055,Chevrolet Lacetti,Lacetti,2011,388000,1800,petrol,manual,Седан,4478,USD,Навои,2026-12-23T13:40:18+05:00
+avtoelon_uz,7797442,https://avtoelon.uz/a/show/7797442,Chevrolet Damas,Damas,2010,361000,,gas,,Седан,2800,USD,Фергана,2026-12-23T13:40:17+05:00
+avtoelon_uz,7788674,https://avtoelon.uz/a/show/7788674,Chevrolet Cobalt,Cobalt,2024,51000,1500,petrol,automatic,Седан,10200,USD,Ташкент,2026-12-23T13:40:16+05:00
+avtoelon_uz,7727059,https://avtoelon.uz/a/show/7727059,Changan Nevo A06,Nevo A06,2026,,,ev,,,31000,USD,Ташкент,2026-12-23T13:40:16+05:00
+avtoelon_uz,7748457,https://avtoelon.uz/a/show/7748457,Chevrolet Nexia 2,Nexia 2,2009,185000,1600,petrol,manual,Седан,3650,USD,Фергана,2026-12-23T13:35:23+05:00
+avtoelon_uz,7776220,https://avtoelon.uz/a/show/7776220,Dong Feng Aeolus L7,Aeolus L7,2026,,,ev,,,22300,USD,Ташкент,2026-12-23T13:35:23+05:00
+avtoelon_uz,7762738,https://avtoelon.uz/a/show/7762738,Chevrolet Cobalt,Cobalt,2022,100000,1500,gas,automatic,Седан,9000,USD,Бухара,2026-12-23T13:35:23+05:00
+avtoelon_uz,7655431,https://avtoelon.uz/a/show/7655431,Chevrolet Nexia 2,Nexia 2,2015,198000,1600,gas,manual,Седан,4064,USD,Сарыасийский район,2026-12-23T13:35:22+05:00
+avtoelon_uz,7779243,https://avtoelon.uz/a/show/7779243,Haval M6,M6,2025,25000,,gas,,,19500,USD,Китабский район,2026-12-23T13:35:22+05:00
+avtoelon_uz,7804174,https://avtoelon.uz/a/show/7804174,Chevrolet Gentra,Gentra,2023,59000,1600,petrol,automatic,Седан,10150,USD,Ташкент,2026-12-23T13:35:21+05:00
+avtoelon_uz,7708080,https://avtoelon.uz/a/show/7708080,Chevrolet Tracker 2,Tracker 2,2023,52000,,petrol,,,14200,USD,Ташкент,2026-12-23T13:35:19+05:00
+avtoelon_uz,7776202,https://avtoelon.uz/a/show/7776202,JAC M3,M3,2023,112000,,gas,,,13000,USD,Наманган,2026-12-23T13:35:19+05:00
+avtoelon_uz,7749187,https://avtoelon.uz/a/show/7749187,Kia Sorento,Sorento,2024,24200,3500,petrol,automatic,,38200,USD,Ташкент,2026-12-23T13:42:26+05:00
+avtoelon_uz,7776233,https://avtoelon.uz/a/show/7776233,Chevrolet TrailBlazer,TrailBlazer,2020,154000,,gas,,Внедорожник,17000,USD,Ташкент,2026-12-23T13:35:18+05:00
+avtoelon_uz,7734572,https://avtoelon.uz/a/show/7734572,Chevrolet Malibu 2,Malibu 2,2020,146500,,gas,,Седан,18000,USD,Фергана,2026-12-23T13:35:18+05:00
+avtoelon_uz,7722781,https://avtoelon.uz/a/show/7722781,Chevrolet Tahoe,Tahoe,2024,69000,5300,gas,,Внедорожник,68000,USD,Ташкент,2026-12-23T13:35:17+05:00
+avtoelon_uz,7791448,https://avtoelon.uz/a/show/7791448,Daewoo Nexia,Nexia,2007,374000,,gas,,Седан,3490,USD,Коканд,2026-12-23T13:35:15+05:00
+avtoelon_uz,7666519,https://avtoelon.uz/a/show/7666519,Hyundai Santa Fe,Santa Fe,2007,227000,,gas,,,7000,USD,Наманган,2026-12-23T13:31:35+05:00
+avtoelon_uz,7807330,https://avtoelon.uz/a/show/7807330,Chevrolet Malibu 2,Malibu 2,2020,150000,,petrol,,Седан,17500,USD,Самарканд,2026-12-23T13:31:28+05:00
+avtoelon_uz,7791402,https://avtoelon.uz/a/show/7791402,УАЗ 469,469,1985,999999,,diesel,manual,Внедорожник,3500,USD,Турткульский район,2026-12-23T13:30:26+05:00
+avtoelon_uz,7750092,https://avtoelon.uz/a/show/7750092,Kia Seltos,Seltos,2023,55500,,gas,,,20500,USD,Ургенч,2026-12-23T13:30:25+05:00
+avtoelon_uz,7797128,https://avtoelon.uz/a/show/7797128,Chevrolet Matiz,Matiz,2012,43749,800,petrol,manual,Хэтчбек,2000,USD,Самарканд,2026-12-23T13:30:23+05:00
+avtoelon_uz,7725604,https://avtoelon.uz/a/show/7725604,Toyota Land Cruiser,Land Cruiser,2022,98,3500,petrol,automatic,Внедорожник,72000,USD,Ташкент,2026-12-23T13:30:22+05:00
+avtoelon_uz,7346357,https://avtoelon.uz/a/show/7346357,Chevrolet Malibu,Malibu,2016,205000,2400,gas,manual,Седан,9999,USD,Бухара,2026-12-23T13:30:22+05:00
+avtoelon_uz,7801110,https://avtoelon.uz/a/show/7801110,Chery Tiggo 8 Pro,Tiggo 8 Pro,2023,70000,,petrol,,,19000,USD,Ташкент,2026-12-23T13:30:21+05:00
+avtoelon_uz,7667266,https://avtoelon.uz/a/show/7667266,Chevrolet Gentra,Gentra,2023,34000,1600,petrol,automatic,Седан,11900,USD,Фергана,2026-12-23T13:30:20+05:00
+avtoelon_uz,7798305,https://avtoelon.uz/a/show/7798305,Chevrolet Onix,Onix,2024,167,,gas,,Седан,8500,USD,Бухара,2026-12-23T13:30:18+05:00
+avtoelon_uz,7472830,https://avtoelon.uz/a/show/7472830,Chevrolet Nexia 3,Nexia 3,2020,26000,1500,petrol,automatic,Седан,9000,USD,Ташкент,2026-12-23T13:30:47+05:00
+avtoelon_uz,7701349,https://avtoelon.uz/a/show/7701349,Chevrolet Lacetti,Lacetti,2012,310000,1800,gas,manual,Седан,4700,USD,Андижан,2026-12-23T13:29:28+05:00
+avtoelon_uz,7807313,https://avtoelon.uz/a/show/7807313,Jetour Dasheng,Dasheng,2023,54000,,petrol,,,18500,USD,Фергана,2026-12-23T13:29:39+05:00
+avtoelon_uz,7763771,https://avtoelon.uz/a/show/7763771,Daewoo Nexia,Nexia,2006,280000,,gas,manual,Седан,4500,USD,Ташкент,2026-12-23T13:27:46+05:00
+avtoelon_uz,7753957,https://avtoelon.uz/a/show/7753957,Chevrolet Epica,Epica,2008,312000,2000,gas,automatic,Седан,5050,USD,Фергана,2026-12-23T14:28:29+05:00
+avtoelon_uz,7803145,https://avtoelon.uz/a/show/7803145,Chevrolet Nexia 3,Nexia 3,2017,392000,1500,gas,manual,Седан,3800,USD,Навои,2026-12-23T13:31:17+05:00
+avtoelon_uz,7779937,https://avtoelon.uz/a/show/7779937,Chevrolet Malibu 2,Malibu 2,2024,58000,,petrol,,Седан,25200,USD,Самарканд,2026-12-23T13:25:25+05:00
+avtoelon_uz,7795613,https://avtoelon.uz/a/show/7795613,Chevrolet Equinox,Equinox,2022,105000,,petrol,,Кроссовер,22000,USD,Фергана,2026-12-23T13:25:24+05:00
+avtoelon_uz,7788582,https://avtoelon.uz/a/show/7788582,Suzuki Vitara,Vitara,2007,215000,,gas,,,13500,USD,Карши,2026-12-23T13:25:24+05:00
+avtoelon_uz,7797391,https://avtoelon.uz/a/show/7797391,Chevrolet Cobalt,Cobalt,2025,61000,1500,gas,automatic,Седан,10800,USD,Андижан,2026-12-23T13:25:23+05:00
+avtoelon_uz,7788602,https://avtoelon.uz/a/show/7788602,Chevrolet Spark,Spark,2020,54500,1300,petrol,automatic,Хэтчбек,7700,USD,Ташкент,2026-12-23T13:25:22+05:00
+avtoelon_uz,7776172,https://avtoelon.uz/a/show/7776172,Chevrolet Cobalt,Cobalt,2023,50000,1500,gas,automatic,Седан,9100,USD,Китабский район,2026-12-23T13:25:21+05:00
+avtoelon_uz,7745140,https://avtoelon.uz/a/show/7745140,Chevrolet Monza,Monza,2023,55000,,petrol,,,13500,USD,Андижан,2026-12-23T13:25:21+05:00
+avtoelon_uz,7745138,https://avtoelon.uz/a/show/7745138,Chevrolet Gentra,Gentra,2023,60000,1600,petrol,automatic,Седан,13000,USD,Бухара,2026-12-23T13:25:20+05:00
+avtoelon_uz,7729575,https://avtoelon.uz/a/show/7729575,ВАЗ (Lada) 2107,2107,2003,251820,,petrol,manual,Седан,1600,USD,Фергана,2026-12-23T13:25:19+05:00
+avtoelon_uz,7776154,https://avtoelon.uz/a/show/7776154,Chevrolet Nexia 2,Nexia 2,2009,448300,1500,gas,manual,Седан,2500,USD,Учкурганский район,2026-12-23T13:25:18+05:00
+avtoelon_uz,7804149,https://avtoelon.uz/a/show/7804149,Chevrolet Gentra,Gentra,2018,244444,1600,gas,automatic,Седан,7850,USD,Янгиюльский район,2026-12-23T13:25:17+05:00
+avtoelon_uz,7735584,https://avtoelon.uz/a/show/7735584,Chevrolet Captiva,Captiva,2012,178000,3200,petrol,automatic,Кроссовер,10781,USD,Кунградский район,2026-12-23T13:25:16+05:00
+avtoelon_uz,7780618,https://avtoelon.uz/a/show/7780618,Chevrolet Spark,Spark,2020,260000,1300,gas,manual,Хэтчбек,5200,USD,Ташкент,2026-12-23T13:23:12+05:00
+avtoelon_uz,7747421,https://avtoelon.uz/a/show/7747421,Chevrolet Onix,Onix,2024,45000,,gas,,Седан,11600,USD,Самарканд,2026-12-23T14:28:02+05:00
+avtoelon_uz,7742328,https://avtoelon.uz/a/show/7742328,Mercedes-Benz Sprinter,Sprinter,2008,650000,,gas,,,16000,USD,Ташкент,2026-12-23T13:20:24+05:00
+avtoelon_uz,7771360,https://avtoelon.uz/a/show/7771360,Chevrolet Damas,Damas,2021,103000,,gas,,Седан,4500,USD,Ташкент,2026-12-23T13:20:24+05:00
+avtoelon_uz,7758745,https://avtoelon.uz/a/show/7758745,Chevrolet Gentra,Gentra,2023,31000,1600,petrol,automatic,Седан,13500,USD,Ташкент,2026-12-23T13:20:24+05:00
+avtoelon_uz,7776143,https://avtoelon.uz/a/show/7776143,Hyundai Sonata,Sonata,2023,39780,,gas,,,20500,USD,Самарканд,2026-12-23T13:20:21+05:00
+avtoelon_uz,7758730,https://avtoelon.uz/a/show/7758730,Chevrolet Nexia 2,Nexia 2,2015,119000,1600,gas,manual,Седан,4800,USD,Фергана,2026-12-23T13:20:21+05:00
+avtoelon_uz,7804135,https://avtoelon.uz/a/show/7804135,Chevrolet Cobalt,Cobalt,2015,565000,1500,petrol,manual,Седан,5700,USD,Коканд,2026-12-23T13:20:20+05:00
+avtoelon_uz,7767630,https://avtoelon.uz/a/show/7767630,Chevrolet Malibu 2,Malibu 2,2018,95000,,petrol,,Седан,16172,USD,Ургенч,2026-12-23T13:20:20+05:00
+avtoelon_uz,7796757,https://avtoelon.uz/a/show/7796757,Chevrolet Lacetti,Lacetti,2013,350000,1600,petrol,automatic,Седан,5000,USD,Ташкент,2026-12-23T13:20:19+05:00
+avtoelon_uz,7745128,https://avtoelon.uz/a/show/7745128,Kia Sonet,Sonet,2026,31000,,petrol,,,18000,USD,Ташкент,2026-12-23T13:20:18+05:00
+avtoelon_uz,7762220,https://avtoelon.uz/a/show/7762220,Chery Tiggo 7 Pro,Tiggo 7 Pro,2025,30000,,gas,,,19400,USD,Камашинский район,2026-12-23T13:20:18+05:00
+avtoelon_uz,7754699,https://avtoelon.uz/a/show/7754699,SWM G01,G01,2025,17000,,gas,,,17000,USD,Гулистан,2026-12-23T13:20:17+05:00
+avtoelon_uz,7790063,https://avtoelon.uz/a/show/7790063,Chevrolet Onix,Onix,2025,42000,1300,gas,automatic,Седан,12600,USD,Фергана,2026-12-23T13:20:16+05:00
+avtoelon_uz,7731257,https://avtoelon.uz/a/show/7731257,Chevrolet Malibu 2,Malibu 2,2022,52000,2000,petrol,,Седан,24000,USD,Андижан,2026-12-23T13:55:25+05:00
+avtoelon_uz,7407460,https://avtoelon.uz/a/show/7407460,Chevrolet Matiz,Matiz,2009,,800,gas,manual,Седан,2200,USD,Коканд,2026-12-23T13:15:25+05:00
+avtoelon_uz,7776097,https://avtoelon.uz/a/show/7776097,Dong Feng EP 008,EP 008,2025,1,,hybrid,,,31000,USD,Ташкент,2026-12-23T13:15:25+05:00
+avtoelon_uz,7755975,https://avtoelon.uz/a/show/7755975,Chevrolet Labo,Labo,2025,58500,,gas,,Пикап,6700,USD,Наманган,2026-12-23T13:15:24+05:00
+avtoelon_uz,7793215,https://avtoelon.uz/a/show/7793215,LI L9,L9,2024,15000,,hybrid,,,59900,USD,Джизак,2026-12-23T13:15:24+05:00
+avtoelon_uz,7764369,https://avtoelon.uz/a/show/7764369,Chevrolet Cobalt,Cobalt,2024,33000,1500,petrol,automatic,Седан,10700,USD,Ташкент,2026-12-23T13:15:24+05:00
+avtoelon_uz,7622666,https://avtoelon.uz/a/show/7622666,Chevrolet Cobalt,Cobalt,2022,52000,1500,petrol,automatic,Седан,9200,USD,Самарканд,2026-12-23T13:15:23+05:00
+avtoelon_uz,7793152,https://avtoelon.uz/a/show/7793152,Chevrolet Lacetti,Lacetti,2009,262000,1800,petrol,automatic,Седан,4900,USD,Ташкент,2026-12-23T13:15:22+05:00
+avtoelon_uz,7791334,https://avtoelon.uz/a/show/7791334,Chevrolet Damas,Damas,2024,53,,gas,,Хэтчбек,5391,USD,Ургенч,2026-12-23T13:15:22+05:00
+avtoelon_uz,7779874,https://avtoelon.uz/a/show/7779874,Chevrolet Gentra,Gentra,2019,202000,1600,petrol,automatic,Седан,7700,USD,Ташкент,2026-12-23T13:15:21+05:00
+avtoelon_uz,7801066,https://avtoelon.uz/a/show/7801066,BYD Yuan UP,Yuan UP,2025,15000,,ev,,,20600,USD,Коканд,2026-12-23T13:15:18+05:00
+avtoelon_uz,7755962,https://avtoelon.uz/a/show/7755962,Chevrolet Malibu,Malibu,2012,254000,2400,gas,manual,Седан,7600,USD,Ташкент,2026-12-23T13:15:16+05:00
+avtoelon_uz,7807267,https://avtoelon.uz/a/show/7807267,Chevrolet Cobalt,Cobalt,2025,87000,1500,petrol,automatic,Седан,9200,USD,Бухара,2026-12-23T15:04:28+05:00
+avtoelon_uz,7797285,https://avtoelon.uz/a/show/7797285,Chevrolet Cobalt,Cobalt,2018,213500,1500,gas,automatic,Седан,7270,USD,Ташкент,2026-12-23T14:55:13+05:00
+avtoelon_uz,7699475,https://avtoelon.uz/a/show/7699475,Chevrolet Gentra,Gentra,2023,12500,1600,petrol,automatic,Седан,11500,USD,Ташкент,2026-12-23T13:10:29+05:00
+avtoelon_uz,7772269,https://avtoelon.uz/a/show/7772269,Chevrolet Nexia 2,Nexia 2,2009,,1500,gas,manual,Седан,2500,USD,Сариасия,2026-12-23T13:10:27+05:00
+avtoelon_uz,7804105,https://avtoelon.uz/a/show/7804105,Chevrolet Cobalt,Cobalt,2022,80000,1500,petrol,automatic,Седан,9200,USD,Термез,2026-12-23T13:10:26+05:00
+avtoelon_uz,7755923,https://avtoelon.uz/a/show/7755923,Zeekr 009,009,2025,,,hybrid,,,120000,USD,Ташкент,2026-12-23T13:10:25+05:00
+avtoelon_uz,7788537,https://avtoelon.uz/a/show/7788537,BYD Yuan UP,Yuan UP,2025,24000,,ev,,,20700,USD,Ташкент,2026-12-23T13:10:25+05:00
+avtoelon_uz,7804116,https://avtoelon.uz/a/show/7804116,Chery Arrizo 6 Pro,Arrizo 6 Pro,2023,66000,,gas,,,14000,USD,Карши,2026-12-23T13:10:23+05:00
+avtoelon_uz,7782811,https://avtoelon.uz/a/show/7782811,Chevrolet Onix,Onix,2024,90000,,gas,,Седан,9500,USD,Андижан,2026-12-23T13:10:22+05:00
+avtoelon_uz,7704230,https://avtoelon.uz/a/show/7704230,Chevrolet Captiva,Captiva,2024,25000,1500,gas,automatic,Кроссовер,18245,USD,Ургенч,2026-12-23T13:10:21+05:00
+avtoelon_uz,7752304,https://avtoelon.uz/a/show/7752304,Chevrolet Onix,Onix,2025,23500,1200,petrol,automatic,Седан,12500,USD,Самарканд,2026-12-23T13:10:20+05:00
+avtoelon_uz,7680748,https://avtoelon.uz/a/show/7680748,Chevrolet Nexia 2,Nexia 2,2015,165000,1600,gas,manual,Седан,4500,USD,Акдарьинский район,2026-12-23T13:10:17+05:00
+avtoelon_uz,7646127,https://avtoelon.uz/a/show/7646127,Toyota Corolla,Corolla,2008,224319,,gas,,,7800,USD,Наманган,2026-12-23T13:10:16+05:00
+avtoelon_uz,7780898,https://avtoelon.uz/a/show/7780898,Chevrolet Gentra,Gentra,2017,116450,1800,gas,manual,Седан,6350,USD,Самарканд,2026-12-23T13:07:50+05:00
+avtoelon_uz,7791930,https://avtoelon.uz/a/show/7791930,Chevrolet Cobalt,Cobalt,2014,432000,1500,gas,manual,Седан,4700,USD,Андижан,2026-12-23T13:05:58+05:00
+avtoelon_uz,7757026,https://avtoelon.uz/a/show/7757026,Daewoo Damas,Damas,2008,,,gas,,Седан,2100,USD,Андижан,2026-12-23T13:05:34+05:00
+avtoelon_uz,7804089,https://avtoelon.uz/a/show/7804089,Chevrolet Spark,Spark,2014,357000,1300,petrol,manual,Хэтчбек,5200,USD,Нурафшон,2026-12-23T13:05:20+05:00
+avtoelon_uz,7800708,https://avtoelon.uz/a/show/7800708,Chevrolet Nexia 2,Nexia 2,2009,615000,1600,petrol,manual,Седан,2500,USD,Андижан,2026-12-23T13:05:20+05:00
+avtoelon_uz,7775989,https://avtoelon.uz/a/show/7775989,Chevrolet Cobalt,Cobalt,2022,108000,1500,petrol,automatic,Седан,9000,USD,Ташкент,2026-12-23T13:05:18+05:00
+avtoelon_uz,7785624,https://avtoelon.uz/a/show/7785624,Chevrolet Cobalt,Cobalt,2013,240000,1500,petrol,manual,Седан,6100,USD,Фергана,2026-12-23T13:05:17+05:00
+avtoelon_uz,7768326,https://avtoelon.uz/a/show/7768326,Daewoo Nexia,Nexia,2004,184682,,gas,,Седан,1825,USD,Самарканд,2026-12-23T13:05:17+05:00
+avtoelon_uz,7797320,https://avtoelon.uz/a/show/7797320,Chevrolet Lacetti,Lacetti,2013,350000,1800,petrol,manual,Седан,4990,USD,Ташкент,2026-12-23T13:05:16+05:00
+avtoelon_uz,7729465,https://avtoelon.uz/a/show/7729465,ВАЗ (Lada) Vesta,Vesta,2019,173000,1800,gas,manual,,6635,USD,Кошкупырский район,2026-12-23T13:05:16+05:00
+avtoelon_uz,7730971,https://avtoelon.uz/a/show/7730971,Nissan X-Trail,X-Trail,2016,115000,2500,petrol,automatic,Кроссовер,21250,USD,Ташкент,2026-12-23T13:05:16+05:00
+avtoelon_uz,7779848,https://avtoelon.uz/a/show/7779848,Chevrolet Nexia 3,Nexia 3,2022,31700,1500,petrol,automatic,Седан,8300,USD,Бухара,2026-12-23T13:05:15+05:00
+avtoelon_uz,7805695,https://avtoelon.uz/a/show/7805695,Chevrolet Damas,Damas,2018,206000,,gas,,Седан,3500,USD,Андижан,2026-12-23T13:04:50+05:00
+avtoelon_uz,7691035,https://avtoelon.uz/a/show/7691035,УАЗ 469,469,2001,35000,1600,petrol,manual,Внедорожник,7000,USD,Карши,2026-12-23T13:00:25+05:00
+avtoelon_uz,7807213,https://avtoelon.uz/a/show/7807213,Chevrolet Matiz,Matiz,2014,250000,800,gas,manual,Хэтчбек,4000,USD,Куштепинский район,2026-12-23T13:18:05+05:00
+avtoelon_uz,7614743,https://avtoelon.uz/a/show/7614743,ГАЗ 3110 (Волга),3110 (Волга),1998,,,gas,manual,Седан,2500,USD,Ташкент,2026-12-23T13:00:23+05:00
+avtoelon_uz,7788521,https://avtoelon.uz/a/show/7788521,Daewoo Lacetti,Lacetti,2004,252436,1800,petrol,manual,Седан,3450,USD,Самарканд,2026-12-23T13:00:22+05:00
+avtoelon_uz,7779810,https://avtoelon.uz/a/show/7779810,Chevrolet Damas,Damas,2006,200000,,gas,,Седан,2500,USD,Самарканд,2026-12-23T13:00:22+05:00
+avtoelon_uz,7049223,https://avtoelon.uz/a/show/7049223,Chevrolet Cruze,Cruze,2009,191500,1600,gas,manual,,7049,USD,Карши,2026-12-23T13:00:21+05:00
+avtoelon_uz,7737284,https://avtoelon.uz/a/show/7737284,Chevrolet Cobalt,Cobalt,2024,70000,1500,petrol,automatic,Седан,10500,USD,Элликкалинский район,2026-12-23T13:00:19+05:00
+avtoelon_uz,7804039,https://avtoelon.uz/a/show/7804039,Chevrolet Matiz,Matiz,2012,301000,,gas,,Хэтчбек,2900,USD,Андижан,2026-12-23T13:00:18+05:00
+avtoelon_uz,7801020,https://avtoelon.uz/a/show/7801020,Chevrolet Tracker,Tracker,2020,122000,,petrol,manual,Кроссовер,10000,USD,Ургенч,2026-12-23T13:00:18+05:00
+avtoelon_uz,7797261,https://avtoelon.uz/a/show/7797261,Chevrolet Labo,Labo,2017,117000,,gas,,Пикап,5100,USD,Самарканд,2026-12-23T13:00:17+05:00
+avtoelon_uz,7791370,https://avtoelon.uz/a/show/7791370,Chevrolet Matiz,Matiz,2010,293000,800,gas,manual,Хэтчбек,2900,USD,Андижан,2026-12-23T13:00:17+05:00
+avtoelon_uz,7807206,https://avtoelon.uz/a/show/7807206,Chevrolet Damas,Damas,2025,65000,,petrol,,Седан,5600,USD,Ташкент,2026-12-23T12:58:31+05:00
+avtoelon_uz,7773182,https://avtoelon.uz/a/show/7773182,Chevrolet Gentra,Gentra,2023,36310,1600,petrol,automatic,Седан,12900,USD,Ташкент,2026-12-23T12:55:26+05:00
+avtoelon_uz,7791357,https://avtoelon.uz/a/show/7791357,Chevrolet Gentra,Gentra,2019,137000,1500,gas,manual,Седан,9000,USD,Ташкент,2026-12-23T12:55:25+05:00
+avtoelon_uz,7790112,https://avtoelon.uz/a/show/7790112,Hyundai Tucson,Tucson,2022,65000,,gas,,,19999,USD,Самарканд,2026-12-23T12:55:24+05:00
+avtoelon_uz,7728047,https://avtoelon.uz/a/show/7728047,BYD Han EV,Han EV,2022,110000,,ev,,,25500,USD,Фергана,2026-12-23T12:55:24+05:00
+avtoelon_uz,7707313,https://avtoelon.uz/a/show/7707313,Chevrolet Equinox,Equinox,2021,76000,2000,gas,automatic,Кроссовер,22199,USD,Термез,2026-12-23T12:55:22+05:00
+avtoelon_uz,7780602,https://avtoelon.uz/a/show/7780602,Chevrolet Tracker,Tracker,2020,85000,,petrol,automatic,Кроссовер,13000,USD,Ташкент,2026-12-23T12:55:21+05:00
+avtoelon_uz,7307912,https://avtoelon.uz/a/show/7307912,ВАЗ (Lada) Самара (хэтчбек 2109),Самара (хэтчбек 2109),1990,590000,1500,gas,manual,Хэтчбек,1659,USD,Джизак,2026-12-23T12:55:20+05:00
+avtoelon_uz,7796750,https://avtoelon.uz/a/show/7796750,Daewoo Matiz (Standart),Matiz (Standart),2003,17000,800,petrol,manual,Хэтчбек,1500,USD,Бухара,2026-12-23T12:55:17+05:00
+avtoelon_uz,7791336,https://avtoelon.uz/a/show/7791336,ВАЗ (Lada) Нива,Нива,2016,35000,,gas,,,7464,USD,Турткульский район,2026-12-23T12:55:16+05:00
+avtoelon_uz,7800951,https://avtoelon.uz/a/show/7800951,Chevrolet Gentra,Gentra,2017,171000,1500,gas,automatic,Седан,7500,USD,Ангрен,2026-12-23T12:50:27+05:00
+avtoelon_uz,7788905,https://avtoelon.uz/a/show/7788905,BYD Qin Plus,Qin Plus,2024,33500,1000,ev,automatic,Купе,18699,USD,Ташкент,2026-12-23T12:50:27+05:00
+avtoelon_uz,7644697,https://avtoelon.uz/a/show/7644697,Chevrolet Cobalt,Cobalt,2023,106000,1500,petrol,automatic,Седан,9500,USD,Ташкент,2026-12-23T12:50:25+05:00
+avtoelon_uz,7752869,https://avtoelon.uz/a/show/7752869,Voyah Free,Free,2024,38000,,hybrid,,,33000,USD,Фергана,2026-12-23T12:50:24+05:00
+avtoelon_uz,7800284,https://avtoelon.uz/a/show/7800284,Chevrolet Gentra,Gentra,2014,280000,1600,petrol,automatic,Седан,6500,USD,Ташкент,2026-12-23T12:50:24+05:00
+avtoelon_uz,7488394,https://avtoelon.uz/a/show/7488394,Chevrolet Nexia 3,Nexia 3,2021,23000,,petrol,,Седан,8000,USD,Ташкент,2026-12-23T12:50:23+05:00
+avtoelon_uz,7786008,https://avtoelon.uz/a/show/7786008,Kia Sonet,Sonet,2025,9000,1500,petrol,automatic,Кроссовер,13500,USD,Ташкент,2026-12-23T12:50:23+05:00
+avtoelon_uz,7790795,https://avtoelon.uz/a/show/7790795,Chevrolet Nexia 2,Nexia 2,2015,390000,1600,gas,manual,Седан,3100,USD,Джизак,2026-12-23T12:50:21+05:00
+avtoelon_uz,7728466,https://avtoelon.uz/a/show/7728466,Chevrolet Labo,Labo,2016,600000,,gas,,Пикап,3000,USD,Ташкент,2026-12-23T12:50:21+05:00
+avtoelon_uz,7782766,https://avtoelon.uz/a/show/7782766,GAC Aion i60,Aion i60,2026,16500,,ev,,,26300,USD,Ташкент,2026-12-23T12:50:21+05:00
+avtoelon_uz,7733671,https://avtoelon.uz/a/show/7733671,Chevrolet Gentra,Gentra,2022,51000,1500,gas,automatic,Седан,10950,USD,Самарканд,2026-12-23T12:50:19+05:00
+avtoelon_uz,7735431,https://avtoelon.uz/a/show/7735431,Chevrolet Gentra,Gentra,2019,173020,1600,petrol,automatic,Седан,8300,USD,Ташкент,2026-12-23T12:50:18+05:00
+avtoelon_uz,7752280,https://avtoelon.uz/a/show/7752280,Deepal S09,S09,2025,52000,,hybrid,,,43000,USD,Джизак,2026-12-23T12:50:17+05:00
+avtoelon_uz,7768018,https://avtoelon.uz/a/show/7768018,Hyundai Ioniq 5,Ioniq 5,2022,40000,,ev,,,24900,USD,Андижан,2026-12-23T12:50:17+05:00
+avtoelon_uz,7779551,https://avtoelon.uz/a/show/7779551,Chevrolet Labo,Labo,2025,39000,,gas,,Пикап,6800,USD,Термез,2026-12-23T12:50:08+05:00
+avtoelon_uz,7807092,https://avtoelon.uz/a/show/7807092,Chevrolet Gentra,Gentra,2015,2600,1800,gas,manual,Седан,6199,USD,Термез,2026-12-23T12:51:39+05:00
+avtoelon_uz,7630661,https://avtoelon.uz/a/show/7630661,Chevrolet Gentra,Gentra,2020,51500,1500,gas,manual,Седан,8708,USD,Ташкент,2026-12-23T12:45:24+05:00
+avtoelon_uz,7724729,https://avtoelon.uz/a/show/7724729,Chevrolet Damas,Damas,2023,114,,gas,,Седан,5200,USD,Юкарычирчикский район,2026-12-23T12:45:23+05:00
+avtoelon_uz,7793985,https://avtoelon.uz/a/show/7793985,Leapmotor C01,C01,2026,2000,,hybrid,,,24500,USD,Ташкент,2026-12-23T12:45:23+05:00
+avtoelon_uz,7804019,https://avtoelon.uz/a/show/7804019,Chevrolet Nexia 3,Nexia 3,2018,82000,1500,petrol,manual,Седан,6800,USD,Ташкент,2026-12-23T12:45:22+05:00
+avtoelon_uz,7682403,https://avtoelon.uz/a/show/7682403,ВАЗ (Lada) XRAY,XRAY,2019,125000,1800,gas,manual,Универсал,6000,USD,Фергана,2026-12-23T12:45:19+05:00
+avtoelon_uz,7546588,https://avtoelon.uz/a/show/7546588,Chevrolet Gentra,Gentra,2022,57000,1600,petrol,automatic,Седан,9300,USD,Ташкент,2026-12-23T12:45:19+05:00
+avtoelon_uz,7749979,https://avtoelon.uz/a/show/7749979,Chevrolet Gentra,Gentra,2022,69000,1600,petrol,automatic,Седан,10300,USD,Термез,2026-12-23T12:45:18+05:00
+avtoelon_uz,7739401,https://avtoelon.uz/a/show/7739401,Chevrolet Gentra,Gentra,2023,55000,1600,petrol,automatic,Седан,11200,USD,Ташкент,2026-12-23T12:45:17+05:00
+avtoelon_uz,7776034,https://avtoelon.uz/a/show/7776034,BYD Yuan UP,Yuan UP,2026,18574,,ev,automatic,,22200,USD,Фергана,2026-12-23T12:45:16+05:00
+avtoelon_uz,7807133,https://avtoelon.uz/a/show/7807133,ВАЗ (Lada) Kalina,Kalina,2008,282000,1500,gas,manual,Хэтчбек,4000,USD,Ташкент,2026-12-23T13:33:54+05:00
+avtoelon_uz,7763358,https://avtoelon.uz/a/show/7763358,Chevrolet Spark,Spark,2020,179000,1250,gas,manual,Хэтчбек,4500,USD,Наманган,2026-12-23T12:43:05+05:00
+avtoelon_uz,7807097,https://avtoelon.uz/a/show/7807097,Leapmotor C16,C16,2025,7600,,hybrid,,,28300,USD,Наманган,2026-12-23T12:41:47+05:00
+avtoelon_uz,7801852,https://avtoelon.uz/a/show/7801852,Chevrolet Nexia 3,Nexia 3,2020,141000,1500,petrol,automatic,Седан,7490,USD,Коканд,2026-12-23T12:41:03+05:00
+avtoelon_uz,7807140,https://avtoelon.uz/a/show/7807140,Chevrolet Nexia 3,Nexia 3,2020,1500,1500,petrol,automatic,Седан,6050,USD,Самарканд,2026-12-23T12:40:50+05:00
+avtoelon_uz,7394983,https://avtoelon.uz/a/show/7394983,ГАЗ 31105 (Волга),31105 (Волга),2008,163000,2400,petrol,manual,Седан,5700,USD,Ташкент,2026-12-23T12:40:27+05:00
+avtoelon_uz,7541078,https://avtoelon.uz/a/show/7541078,Kia Sportage,Sportage,2023,5900,2000,petrol,automatic,Кроссовер,25500,USD,Ташкент,2026-12-23T12:40:25+05:00
+avtoelon_uz,7797182,https://avtoelon.uz/a/show/7797182,Chevrolet Spark,Spark,2014,69000,1300,petrol,manual,Хэтчбек,4550,USD,Самарканд,2026-12-23T12:40:25+05:00
+avtoelon_uz,7776004,https://avtoelon.uz/a/show/7776004,BYD Yuan UP,Yuan UP,2026,3900,,hybrid,,,21850,USD,Бухара,2026-12-23T12:40:24+05:00
+avtoelon_uz,7803998,https://avtoelon.uz/a/show/7803998,Chery Tiggo 7 Pro,Tiggo 7 Pro,2023,78000,1500,gas,automatic,Внедорожник,16800,USD,Джизак,2026-12-23T12:40:24+05:00
+avtoelon_uz,7800885,https://avtoelon.uz/a/show/7800885,Chevrolet Malibu 2,Malibu 2,2022,71513,2000,petrol,automatic,Седан,24800,USD,Ташкент,2026-12-23T12:40:23+05:00
+avtoelon_uz,7678367,https://avtoelon.uz/a/show/7678367,Jetour Т2,Т2,2024,17000,,petrol,,,27700,USD,Бухара,2026-12-23T12:40:23+05:00
+avtoelon_uz,7800965,https://avtoelon.uz/a/show/7800965,Chevrolet Nexia 3,Nexia 3,2019,106000,1500,gas,manual,Седан,7500,USD,Фергана,2026-12-23T12:40:22+05:00
+avtoelon_uz,7715961,https://avtoelon.uz/a/show/7715961,Chevrolet Gentra,Gentra,2022,50000,1500,gas,automatic,Седан,10950,USD,Самарканд,2026-12-23T12:40:20+05:00
+avtoelon_uz,7786263,https://avtoelon.uz/a/show/7786263,Chevrolet Nexia 3,Nexia 3,2017,180000,1500,gas,manual,Седан,5100,USD,Ташкент,2026-12-23T12:40:20+05:00
+avtoelon_uz,7803994,https://avtoelon.uz/a/show/7803994,Haval Jolion,Jolion,2025,67000,,gas,,,16600,USD,Термез,2026-12-23T12:40:19+05:00
+avtoelon_uz,7678652,https://avtoelon.uz/a/show/7678652,BYD Song Plus EV Champion,Song Plus EV Champion,2024,86000,,ev,,,23990,USD,Китабский район,2026-12-23T12:40:19+05:00
+avtoelon_uz,7778709,https://avtoelon.uz/a/show/7778709,Chevrolet Onix,Onix,2025,20000,1200,petrol,automatic,Седан,12900,USD,Самарканд,2026-12-23T12:40:18+05:00
+avtoelon_uz,7749954,https://avtoelon.uz/a/show/7749954,Deepal S09,S09,2025,,,hybrid,,,48900,USD,Ташкент,2026-12-23T12:40:18+05:00
+avtoelon_uz,7758931,https://avtoelon.uz/a/show/7758931,Hyundai Santa Fe,Santa Fe,2022,44000,,petrol,,,25000,USD,Бухара,2026-12-23T12:40:17+05:00
+avtoelon_uz,7796996,https://avtoelon.uz/a/show/7796996,Chevrolet Nexia 3,Nexia 3,2019,174000,1500,petrol,manual,Седан,6220,USD,Самарканд,2026-12-23T12:40:17+05:00
+avtoelon_uz,7726253,https://avtoelon.uz/a/show/7726253,Chevrolet Malibu,Malibu,2012,217000,2400,petrol,manual,Седан,7464,USD,Китабский район,2026-12-23T12:40:16+05:00
+avtoelon_uz,7727380,https://avtoelon.uz/a/show/7727380,Toyota Land Cruiser,Land Cruiser,2018,90000,,petrol,,,59900,USD,Бухара,2026-12-23T12:40:15+05:00
+avtoelon_uz,7668458,https://avtoelon.uz/a/show/7668458,Chevrolet Nexia 2,Nexia 2,2015,208000,1600,gas,manual,Седан,3566,USD,Гулистан,2026-12-23T12:37:43+05:00
+avtoelon_uz,7673116,https://avtoelon.uz/a/show/7673116,Chevrolet Gentra,Gentra,2015,250000,1600,petrol,automatic,Седан,6400,USD,Самарканд,2026-12-23T12:35:19+05:00
+avtoelon_uz,7790780,https://avtoelon.uz/a/show/7790780,BYD Song Plus DM-i Champion,Song Plus DM-i Champion,2024,29600,2000,hybrid,automatic,Хэтчбек,25900,USD,Ташкент,2026-12-23T12:35:19+05:00
+avtoelon_uz,7744983,https://avtoelon.uz/a/show/7744983,Chevrolet Tracker 2,Tracker 2,2023,64000,,gas,,,13500,USD,Ташкент,2026-12-23T12:35:18+05:00
+avtoelon_uz,7742211,https://avtoelon.uz/a/show/7742211,Deepal S05,S05,2026,650,,ev,,,24900,USD,Ташкент,2026-12-23T12:35:17+05:00
+avtoelon_uz,7788457,https://avtoelon.uz/a/show/7788457,Chevrolet Tracker 2,Tracker 2,2023,82000,,gas,,,12800,USD,Самарканд,2026-12-23T12:35:16+05:00
+avtoelon_uz,7730031,https://avtoelon.uz/a/show/7730031,Chevrolet Cobalt,Cobalt,2023,45000,1500,petrol,automatic,Седан,10830,USD,Ташкент,2026-12-23T12:35:15+05:00
+avtoelon_uz,7782675,https://avtoelon.uz/a/show/7782675,Chevrolet Spark,Spark,2014,246000,1300,petrol,manual,Хэтчбек,4000,USD,Ургутский район,2026-12-23T12:35:15+05:00
+avtoelon_uz,7807080,https://avtoelon.uz/a/show/7807080,Chevrolet Cobalt,Cobalt,2025,65000,1500,gas,automatic,Седан,11200,USD,Ташкент,2026-12-23T12:47:20+05:00
+avtoelon_uz,7796813,https://avtoelon.uz/a/show/7796813,Chevrolet Tracker,Tracker,2020,104000,,gas,,Кроссовер,9570,USD,Фергана,2026-12-23T12:47:31+05:00
+avtoelon_uz,7789880,https://avtoelon.uz/a/show/7789880,Chevrolet Matiz,Matiz,2015,187500,,petrol,manual,Хэтчбек,3300,USD,Ташкент,2026-12-23T15:30:23+05:00
+avtoelon_uz,7800887,https://avtoelon.uz/a/show/7800887,Chevrolet Nexia 3,Nexia 3,2020,160000,1500,gas,manual,Седан,6300,USD,Джизак,2026-12-23T15:30:25+05:00
+avtoelon_uz,7779752,https://avtoelon.uz/a/show/7779752,Hyundai Santa Fe,Santa Fe,2025,12000,,petrol,,,49900,USD,Ташкент,2026-12-23T12:30:24+05:00
+avtoelon_uz,7797166,https://avtoelon.uz/a/show/7797166,Chevrolet Spark,Spark,2016,115,1300,petrol,manual,Хэтчбек,7000,USD,Шахрисабз,2026-12-23T15:30:16+05:00
+avtoelon_uz,7758804,https://avtoelon.uz/a/show/7758804,Chevrolet Cobalt,Cobalt,2021,98000,1500,petrol,automatic,Седан,9650,USD,Самарканд,2026-12-23T15:30:18+05:00
+avtoelon_uz,7782633,https://avtoelon.uz/a/show/7782633,Dong Feng EP 008,EP 008,2025,40000,,hybrid,,,27900,USD,Андижан,2026-12-23T12:30:21+05:00
+avtoelon_uz,7760130,https://avtoelon.uz/a/show/7760130,Chevrolet Labo,Labo,2004,,,gas,,,3300,USD,Зарафшан,2026-12-23T15:30:17+05:00
+avtoelon_uz,7807062,https://avtoelon.uz/a/show/7807062,Chevrolet Gentra,Gentra,2023,59000,1600,petrol,automatic,Седан,10000,USD,Ташкент,2026-12-23T15:25:19+05:00
+avtoelon_uz,7676859,https://avtoelon.uz/a/show/7676859,Chevrolet Labo,Labo,2025,31000,,gas,,Пикап,7900,USD,Булунгур,2026-12-23T12:30:19+05:00
+avtoelon_uz,7800947,https://avtoelon.uz/a/show/7800947,Chevrolet Cobalt,Cobalt,2025,24800,,gas,automatic,Седан,10500,USD,Ургенч,2026-12-23T15:30:22+05:00
+avtoelon_uz,7774307,https://avtoelon.uz/a/show/7774307,Chevrolet Spark,Spark,2018,205000,1300,petrol,manual,Хэтчбек,5200,USD,Ташкент,2026-12-23T12:30:18+05:00
+avtoelon_uz,7775958,https://avtoelon.uz/a/show/7775958,Chevrolet Nexia 3,Nexia 3,2020,219000,1500,gas,manual,Седан,6700,USD,Фергана,2026-12-23T15:30:21+05:00
+avtoelon_uz,6425931,https://avtoelon.uz/a/show/6425931,Chevrolet Lacetti,Lacetti,2010,180000,1800,gas,manual,Седан,5900,USD,Ташкент,2026-12-23T12:27:16+05:00
+avtoelon_uz,7686042,https://avtoelon.uz/a/show/7686042,Daewoo Nexia,Nexia,2008,360000,1500,gas,manual,Седан,2073,USD,Джизак,2026-12-23T12:25:21+05:00
+avtoelon_uz,7765016,https://avtoelon.uz/a/show/7765016,ВАЗ (Lada) Largus,Largus,2016,155000,1600,gas,manual,Универсал,10000,USD,Коканд,2026-12-23T12:25:21+05:00
+avtoelon_uz,7446668,https://avtoelon.uz/a/show/7446668,ВАЗ (Lada) Vesta,Vesta,2020,260000,1800,gas,,,6900,USD,Самарканд,2026-12-23T15:25:21+05:00
+avtoelon_uz,7781005,https://avtoelon.uz/a/show/7781005,Chevrolet Cobalt,Cobalt,2020,80000,1500,petrol,manual,Седан,8000,USD,Бухара,2026-12-23T15:25:20+05:00
+avtoelon_uz,7661618,https://avtoelon.uz/a/show/7661618,Daewoo Damas,Damas,1999,500000,,gas,,Седан,1750,USD,Китабский район,2026-12-23T15:25:23+05:00
+avtoelon_uz,7768846,https://avtoelon.uz/a/show/7768846,Chevrolet Nexia 3,Nexia 3,2022,65000,1500,petrol,automatic,Седан,9200,USD,Фергана,2026-12-23T15:25:18+05:00
+avtoelon_uz,7797087,https://avtoelon.uz/a/show/7797087,Chevrolet Cruze,Cruze,2009,210000,,gas,,,6900,USD,Навои,2026-12-23T15:25:22+05:00
+avtoelon_uz,7770514,https://avtoelon.uz/a/show/7770514,Chevrolet Niva,Niva,2016,90000,1700,petrol,,,7500,USD,Чирчик,2026-12-23T15:25:22+05:00
+avtoelon_uz,7767940,https://avtoelon.uz/a/show/7767940,Chery Tiggo 7 Pro,Tiggo 7 Pro,2023,72000,,gas,automatic,Кроссовер,16300,USD,Самарканд,2026-12-23T15:25:21+05:00
+avtoelon_uz,7807055,https://avtoelon.uz/a/show/7807055,Chevrolet Nexia 2,Nexia 2,2010,104000,1500,petrol,manual,Седан,3815,USD,Бухара,2026-12-23T15:25:24+05:00
+avtoelon_uz,7752673,https://avtoelon.uz/a/show/7752673,Chevrolet Tracker 2,Tracker 2,2021,,,petrol,automatic,,13500,USD,Уртачирчикский район,2026-12-23T15:20:21+05:00
+avtoelon_uz,7623661,https://avtoelon.uz/a/show/7623661,Ravon Spark,Spark,2018,49000,1300,petrol,automatic,Хэтчбек,7300,USD,Ташкент,2026-12-23T15:20:21+05:00
+avtoelon_uz,7767930,https://avtoelon.uz/a/show/7767930,BYD Song Plus DM-i Champion,Song Plus DM-i Champion,2026,8000,,hybrid,,,31000,USD,Навои,2026-12-23T15:20:23+05:00
+avtoelon_uz,7730880,https://avtoelon.uz/a/show/7730880,Chery Arrizo 6 Pro,Arrizo 6 Pro,2023,28000,,petrol,,,13600,USD,Ташкент,2026-12-23T15:30:23+05:00
+avtoelon_uz,7803915,https://avtoelon.uz/a/show/7803915,Chevrolet Matiz,Matiz,2010,46000,800,petrol,manual,Хэтчбек,4000,USD,Узунский район,2026-12-23T15:20:19+05:00
+avtoelon_uz,7763540,https://avtoelon.uz/a/show/7763540,Chevrolet Damas,Damas,2018,350000,,gas,,Седан,3800,USD,Ташкент,2026-12-23T12:20:25+05:00
+avtoelon_uz,7788337,https://avtoelon.uz/a/show/7788337,Chevrolet Malibu,Malibu,2014,76400,2400,petrol,automatic,Седан,11500,USD,Ургенч,2026-12-23T15:20:22+05:00
+avtoelon_uz,7787371,https://avtoelon.uz/a/show/7787371,Chevrolet Traverse,Traverse,2023,62400,,petrol,,Внедорожник,38200,USD,Бухара,2026-12-23T12:20:24+05:00
+avtoelon_uz,7760612,https://avtoelon.uz/a/show/7760612,Volkswagen Transporter,Transporter,2007,,,gas,,,7000,USD,Ташкент,2026-12-23T15:20:25+05:00
+avtoelon_uz,7785453,https://avtoelon.uz/a/show/7785453,LI L7,L7,2024,36000,,hybrid,,,48800,USD,Фергана,2026-12-23T15:30:24+05:00
+avtoelon_uz,7779116,https://avtoelon.uz/a/show/7779116,Chevrolet Gentra,Gentra,2018,92000,1600,petrol,automatic,Седан,8900,USD,Ташкент,2026-12-23T12:20:19+05:00
+avtoelon_uz,7785423,https://avtoelon.uz/a/show/7785423,Chevrolet Labo,Labo,2022,230000,,gas,,Пикап,6000,USD,Ташкент,2026-12-23T15:30:21+05:00
+avtoelon_uz,7705452,https://avtoelon.uz/a/show/7705452,Chery Arrizo 6 Pro,Arrizo 6 Pro,2023,37000,,petrol,,,13599,USD,Ташкент,2026-12-23T15:30:19+05:00
+avtoelon_uz,7739334,https://avtoelon.uz/a/show/7739334,Chevrolet Labo,Labo,2025,25000,,gas,,Пикап,7000,USD,Ташкент,2026-12-23T15:20:19+05:00
+avtoelon_uz,7803935,https://avtoelon.uz/a/show/7803935,Chevrolet Spark,Spark,2017,197000,1300,petrol,automatic,Хэтчбек,6000,USD,Самарканд,2026-12-23T15:20:18+05:00
+avtoelon_uz,7803914,https://avtoelon.uz/a/show/7803914,Chevrolet Cobalt,Cobalt,2021,41000,1500,petrol,automatic,Седан,8800,USD,Андижан,2026-12-23T15:20:17+05:00
+avtoelon_uz,7807045,https://avtoelon.uz/a/show/7807045,Chery Tiggo 7 Pro,Tiggo 7 Pro,2023,82000,,gas,,,16000,USD,Самарканд,2026-12-23T15:20:20+05:00
+avtoelon_uz,7802037,https://avtoelon.uz/a/show/7802037,Chevrolet Cobalt,Cobalt,2024,21000,1500,gas,automatic,Седан,10300,USD,Ташкент,2026-12-23T15:21:32+05:00
+avtoelon_uz,7789292,https://avtoelon.uz/a/show/7789292,Chevrolet Damas,Damas,2022,9999,,gas,,Седан,4800,USD,Самарканд,2026-12-23T15:15:22+05:00
+avtoelon_uz,7797080,https://avtoelon.uz/a/show/7797080,Chevrolet Nexia 2,Nexia 2,2016,165000,1600,gas,manual,Седан,4000,USD,Бухара,2026-12-23T15:15:16+05:00
+avtoelon_uz,7735170,https://avtoelon.uz/a/show/7735170,Kia Sportage,Sportage,2024,11800,,gas,,,36000,USD,Бухара,2026-12-23T15:15:27+05:00
+avtoelon_uz,7803904,https://avtoelon.uz/a/show/7803904,ВАЗ (Lada) XRAY,XRAY,2018,130000,,gas,,,6500,USD,Чиракчинский район,2026-12-23T15:15:26+05:00
+avtoelon_uz,7795495,https://avtoelon.uz/a/show/7795495,Chevrolet Nexia 2,Nexia 2,2014,87000,1500,petrol,manual,Седан,4500,USD,Бухара,2026-12-23T15:15:26+05:00
+avtoelon_uz,7785465,https://avtoelon.uz/a/show/7785465,Chevrolet Nexia 2,Nexia 2,2010,183440,1500,petrol,manual,Седан,5000,USD,Самарканд,2026-12-23T15:25:23+05:00
+avtoelon_uz,7726679,https://avtoelon.uz/a/show/7726679,Chevrolet Spark,Spark,2018,448000,1200,petrol,manual,Хэтчбек,4600,USD,Ташкент,2026-12-23T15:15:20+05:00
+avtoelon_uz,7716105,https://avtoelon.uz/a/show/7716105,Chevrolet Labo,Labo,2023,160000,,gas,,Пикап,5600,USD,Янги Маргилан,2026-12-23T15:15:25+05:00
+avtoelon_uz,7782627,https://avtoelon.uz/a/show/7782627,Chevrolet Gentra,Gentra,2022,119000,1600,petrol,automatic,Седан,10600,USD,Андижан,2026-12-23T15:15:18+05:00
+avtoelon_uz,7801509,https://avtoelon.uz/a/show/7801509,Daewoo Damas,Damas,2001,524510,800,gas,manual,Седан,2000,USD,Самарканд,2026-12-23T15:15:16+05:00
+avtoelon_uz,7747834,https://avtoelon.uz/a/show/7747834,ВАЗ (Lada) Largus,Largus,2015,343000,1600,petrol,,Универсал,5100,USD,Самарканд,2026-12-23T15:15:23+05:00
+avtoelon_uz,7735263,https://avtoelon.uz/a/show/7735263,Kia K8,K8,2023,67000,,petrol,,,32400,USD,Ташкент,2026-12-23T12:15:18+05:00
+avtoelon_uz,7800892,https://avtoelon.uz/a/show/7800892,Daewoo Nexia,Nexia,2008,120,,gas,,Седан,2800,USD,Пешкунский район,2026-12-23T15:15:24+05:00
+avtoelon_uz,7796787,https://avtoelon.uz/a/show/7796787,Hongqi HS5,HS5,2022,28500,2000,petrol,,,24000,USD,Джизак,2026-12-23T15:10:19+05:00
+avtoelon_uz,7726785,https://avtoelon.uz/a/show/7726785,Dong Feng EP 008,EP 008,2025,6900,,hybrid,,,30500,USD,Самарканд,2026-12-23T12:10:27+05:00
+avtoelon_uz,7788063,https://avtoelon.uz/a/show/7788063,Kia Sonet,Sonet,2026,3000,1500,petrol,,,19000,USD,Навои,2026-12-23T15:10:21+05:00
+avtoelon_uz,7791184,https://avtoelon.uz/a/show/7791184,Daewoo Nexia,Nexia,2006,,1500,gas,manual,Седан,1300,USD,Коканд,2026-12-23T15:10:19+05:00
+avtoelon_uz,7624927,https://avtoelon.uz/a/show/7624927,Jeep Grand Cherokee,Grand Cherokee,2016,112000,3600,petrol,automatic,Внедорожник,30500,USD,Ташкент,2026-12-23T12:10:25+05:00
+avtoelon_uz,7772945,https://avtoelon.uz/a/show/7772945,Hyundai Tucson,Tucson,2022,88000,,gas,,,23000,USD,Ташкент,2026-12-23T15:10:19+05:00
+avtoelon_uz,7794078,https://avtoelon.uz/a/show/7794078,Daewoo Nexia,Nexia,2006,260000,,gas,,Седан,3000,USD,Шахрисабз,2026-12-23T15:10:18+05:00
+avtoelon_uz,7739332,https://avtoelon.uz/a/show/7739332,Chevrolet Spark,Spark,2022,51000,1300,petrol,automatic,Хэтчбек,8100,USD,Шахрисабз,2026-12-23T15:10:18+05:00
+avtoelon_uz,7689378,https://avtoelon.uz/a/show/7689378,Daewoo Matiz Best,Matiz Best,2012,380,800,petrol,manual,Хэтчбек,2800,USD,Самарканд,2026-12-23T12:10:20+05:00
+avtoelon_uz,7797058,https://avtoelon.uz/a/show/7797058,Chevrolet Tracker,Tracker,2025,26000,,petrol,automatic,Кроссовер,13500,USD,Карши,2026-12-23T15:10:23+05:00
+avtoelon_uz,7803896,https://avtoelon.uz/a/show/7803896,Chevrolet Cobalt,Cobalt,2025,240000,1500,gas,automatic,Седан,8708,USD,Турткульский район,2026-12-23T15:10:24+05:00
+avtoelon_uz,7786501,https://avtoelon.uz/a/show/7786501,Chevrolet Cobalt,Cobalt,2025,27200,1500,petrol,automatic,Седан,11000,USD,Термез,2026-12-23T15:10:27+05:00
+avtoelon_uz,7807008,https://avtoelon.uz/a/show/7807008,Chevrolet Nexia 3,Nexia 3,2021,47000,1500,petrol,automatic,Седан,8500,USD,Ташкент,2026-12-23T15:10:22+05:00
+avtoelon_uz,7806924,https://avtoelon.uz/a/show/7806924,Chevrolet Cobalt,Cobalt,2020,158000,1500,petrol,manual,Седан,7100,USD,Самарканд,2026-12-23T15:10:27+05:00
+avtoelon_uz,7796844,https://avtoelon.uz/a/show/7796844,Chevrolet Damas,Damas,2014,441895,,gas,,Седан,3317,USD,Самарканд,2026-12-23T15:05:19+05:00
+avtoelon_uz,7712536,https://avtoelon.uz/a/show/7712536,Kia Carnival,Carnival,2006,290000,,gas,,,5000,USD,Бекабад,2026-12-23T15:05:15+05:00
+avtoelon_uz,7764267,https://avtoelon.uz/a/show/7764267,Chevrolet Gentra,Gentra,2022,65000,1500,gas,manual,Седан,9800,USD,Наманган,2026-12-23T15:05:21+05:00
+avtoelon_uz,7752637,https://avtoelon.uz/a/show/7752637,Chevrolet Lacetti,Lacetti,2009,200000,1800,gas,automatic,Седан,4000,USD,Ургутский район,2026-12-23T15:05:24+05:00
+avtoelon_uz,7770484,https://avtoelon.uz/a/show/7770484,ВАЗ (Lada) Нива,Нива,2015,2,1800,gas,manual,Внедорожник,7800,USD,Наманган,2026-12-23T15:05:25+05:00
+avtoelon_uz,7800685,https://avtoelon.uz/a/show/7800685,Chevrolet Cobalt,Cobalt,2014,280000,1500,petrol,automatic,Седан,6300,USD,Наманган,2026-12-23T15:05:23+05:00
+avtoelon_uz,7794043,https://avtoelon.uz/a/show/7794043,Honda Crider,Crider,2023,100000,,gas,,,12300,USD,Наманган,2026-12-23T12:00:27+05:00
+avtoelon_uz,7800874,https://avtoelon.uz/a/show/7800874,Chevrolet Matiz,Matiz,2014,250000,800,petrol,manual,Хэтчбек,3300,USD,Коканд,2026-12-23T15:00:28+05:00
+avtoelon_uz,7797029,https://avtoelon.uz/a/show/7797029,Chevrolet Nexia 2,Nexia 2,2014,95000,1500,gas,manual,Седан,4147,USD,Кызырыкский район,2026-12-23T15:00:27+05:00
+avtoelon_uz,7747797,https://avtoelon.uz/a/show/7747797,Aito M7,M7,2025,10000,,hybrid,,,33500,USD,Ташкент,2026-12-23T15:00:30+05:00
+avtoelon_uz,7749842,https://avtoelon.uz/a/show/7749842,Chevrolet Malibu,Malibu,2015,290000,2400,gas,manual,Седан,9000,USD,Гулистан,2026-12-23T15:00:29+05:00
+avtoelon_uz,7800867,https://avtoelon.uz/a/show/7800867,Chevrolet Malibu 2,Malibu 2,2018,90000,,petrol,,Седан,20000,USD,Карши,2026-12-23T12:00:21+05:00
+avtoelon_uz,7779653,https://avtoelon.uz/a/show/7779653,Chevrolet Cobalt,Cobalt,2022,124000,1500,petrol,automatic,Седан,8000,USD,Джизак,2026-12-23T15:00:18+05:00
+avtoelon_uz,7803486,https://avtoelon.uz/a/show/7803486,Chevrolet Tracker 2,Tracker 2,2024,13000,,petrol,,,15500,USD,Ташкент,2026-12-23T15:00:16+05:00
+avtoelon_uz,7749917,https://avtoelon.uz/a/show/7749917,Chevrolet Gentra,Gentra,2020,91000,1600,petrol,automatic,Седан,9000,USD,Джизак,2026-12-23T15:00:19+05:00
+avtoelon_uz,7803835,https://avtoelon.uz/a/show/7803835,Kia Sorento,Sorento,2026,15000,2000,petrol,automatic,,39500,USD,Ташкент,2026-12-23T12:00:19+05:00
+avtoelon_uz,7729277,https://avtoelon.uz/a/show/7729277,Chevrolet Cobalt,Cobalt,2022,88000,1500,gas,automatic,Седан,9700,USD,Ташкент,2026-12-23T15:00:21+05:00
+avtoelon_uz,7738483,https://avtoelon.uz/a/show/7738483,Chevrolet Nexia 3,Nexia 3,2019,130000,1500,petrol,automatic,Седан,7500,USD,Ташкент,2026-12-23T12:00:18+05:00
+avtoelon_uz,7746986,https://avtoelon.uz/a/show/7746986,Chevrolet Cobalt,Cobalt,2024,110000,1500,gas,automatic,Седан,9400,USD,Ташкент,2026-12-23T15:00:24+05:00
+avtoelon_uz,7761936,https://avtoelon.uz/a/show/7761936,Voyah Taishan,Taishan,2025,9500,,hybrid,automatic,Универсал,72000,USD,Ташкент,2026-12-23T15:00:24+05:00
+avtoelon_uz,7773854,https://avtoelon.uz/a/show/7773854,Chevrolet Captiva,Captiva,2017,130000,2400,gas,automatic,Минивэн,15500,USD,Коканд,2026-12-23T15:00:23+05:00
+avtoelon_uz,7797016,https://avtoelon.uz/a/show/7797016,Daewoo Nexia,Nexia,2005,400000,,gas,,Седан,1800,USD,Навои,2026-12-23T15:00:22+05:00
+avtoelon_uz,7806943,https://avtoelon.uz/a/show/7806943,Chevrolet Nexia 3,Nexia 3,2020,205,1500,gas,manual,Седан,6303,USD,Навои,2026-12-23T15:00:20+05:00
+avtoelon_uz,7806967,https://avtoelon.uz/a/show/7806967,Chevrolet Cobalt,Cobalt,2022,257000,1500,petrol,automatic,Седан,8300,USD,Андижан,2026-12-23T15:00:20+05:00
+avtoelon_uz,7770423,https://avtoelon.uz/a/show/7770423,Mercedes-Benz Sprinter,Sprinter,2012,400000,2200,diesel,manual,Фургон,28000,USD,Ташкент,2026-12-23T14:55:18+05:00
+avtoelon_uz,7739265,https://avtoelon.uz/a/show/7739265,Chevrolet Damas,Damas,2022,117376,,gas,,Седан,5000,USD,Фергана,2026-12-23T14:55:15+05:00
+avtoelon_uz,7741941,https://avtoelon.uz/a/show/7741941,Aito M7,M7,2025,10000,,hybrid,,,32500,USD,Ташкент,2026-12-23T14:55:16+05:00
+avtoelon_uz,7794059,https://avtoelon.uz/a/show/7794059,JAC M3,M3,2024,67000,,gas,,,15550,USD,Навои,2026-12-23T14:55:25+05:00
+avtoelon_uz,7764874,https://avtoelon.uz/a/show/7764874,Chevrolet Gentra,Gentra,2023,35500,1600,gas,manual,Седан,11000,USD,Китабский район,2026-12-23T15:05:16+05:00
+avtoelon_uz,7735150,https://avtoelon.uz/a/show/7735150,BYD Song Plus EV Champion,Song Plus EV Champion,2024,29000,,ev,,,28200,USD,Ташкент,2026-12-23T14:55:23+05:00
+avtoelon_uz,7605932,https://avtoelon.uz/a/show/7605932,Hyundai Tucson,Tucson,2026,,2000,petrol,automatic,Внедорожник,37237,USD,Ташкент,2026-12-23T14:55:23+05:00
+avtoelon_uz,7605930,https://avtoelon.uz/a/show/7605930,Hyundai Tucson,Tucson,2026,,2000,petrol,automatic,Внедорожник,41383,USD,Ташкент,2026-12-23T14:55:24+05:00
+avtoelon_uz,7605925,https://avtoelon.uz/a/show/7605925,Hyundai Tucson,Tucson,2026,,2000,petrol,automatic,Внедорожник,48018,USD,Ташкент,2026-12-23T14:55:19+05:00
+avtoelon_uz,7605920,https://avtoelon.uz/a/show/7605920,Hyundai Tucson,Tucson,2026,,2000,petrol,automatic,Внедорожник,48018,USD,Ташкент,2026-12-23T14:55:17+05:00
+avtoelon_uz,7605909,https://avtoelon.uz/a/show/7605909,Hyundai Elantra,Elantra,2026,,1600,petrol,automatic,Седан,31431,USD,Ташкент,2026-12-23T14:55:21+05:00
+avtoelon_uz,7605897,https://avtoelon.uz/a/show/7605897,Hyundai Elantra,Elantra,2026,,1600,petrol,automatic,Седан,24797,USD,Ташкент,2026-12-23T14:55:19+05:00
+avtoelon_uz,7605892,https://avtoelon.uz/a/show/7605892,Hyundai Elantra,Elantra,2026,,1600,petrol,automatic,Седан,31431,USD,Ташкент,2026-12-23T14:55:18+05:00
+avtoelon_uz,7595870,https://avtoelon.uz/a/show/7595870,Hyundai Sonata,Sonata,2026,,2500,petrol,automatic,Седан,40554,USD,Ташкент,2026-12-23T14:55:18+05:00
+avtoelon_uz,7710022,https://avtoelon.uz/a/show/7710022,Chevrolet Captiva,Captiva,2012,,3000,gas,automatic,Кроссовер,7500,USD,Самарканд,2026-12-23T11:52:28+05:00
+avtoelon_uz,7806961,https://avtoelon.uz/a/show/7806961,Chevrolet Gentra,Gentra,2021,121000,1600,petrol,automatic,Седан,8500,USD,Ташкент,2026-12-23T14:55:17+05:00
+avtoelon_uz,7660777,https://avtoelon.uz/a/show/7660777,Chevrolet Malibu 2,Malibu 2,2023,44000,,petrol,,Седан,24500,USD,Ташкент,2026-12-23T14:55:21+05:00
+avtoelon_uz,7726718,https://avtoelon.uz/a/show/7726718,BYD Song Pro DM-i,Song Pro DM-i,2024,50000,,hybrid,,,20700,USD,Ташкент,2026-12-23T14:50:21+05:00
+avtoelon_uz,7726740,https://avtoelon.uz/a/show/7726740,Chevrolet Spark,Spark,2022,43000,1300,petrol,automatic,Хэтчбек,8399,USD,Ташкент,2026-12-23T14:50:24+05:00
+avtoelon_uz,7775433,https://avtoelon.uz/a/show/7775433,Chevrolet Nexia 2,Nexia 2,2016,175000,1500,gas,manual,Седан,4450,USD,Андижан,2026-12-23T11:50:19+05:00
+avtoelon_uz,7775725,https://avtoelon.uz/a/show/7775725,Chevrolet Cobalt,Cobalt,2022,84839,1500,petrol,automatic,Седан,8900,USD,Ташкент,2026-12-23T14:50:22+05:00
+avtoelon_uz,7800849,https://avtoelon.uz/a/show/7800849,Chevrolet Monza,Monza,2023,36000,,gas,,,14800,USD,Фергана,2026-12-23T14:50:16+05:00
+avtoelon_uz,7778844,https://avtoelon.uz/a/show/7778844,Chevrolet Gentra,Gentra,2022,52000,1600,petrol,automatic,Седан,11200,USD,Ташкент,2026-12-23T11:50:16+05:00
+avtoelon_uz,7604922,https://avtoelon.uz/a/show/7604922,Hyundai Tucson,Tucson,2026,,2000,petrol,automatic,Кроссовер,48018,USD,Ташкент,2026-12-23T14:50:22+05:00
+avtoelon_uz,7604908,https://avtoelon.uz/a/show/7604908,Hyundai Sonata,Sonata,2026,,2500,petrol,automatic,Седан,45530,USD,Ташкент,2026-12-23T14:50:22+05:00
+avtoelon_uz,7604906,https://avtoelon.uz/a/show/7604906,Hyundai Sonata,Sonata,2026,,2500,petrol,automatic,Седан,40554,USD,Ташкент,2026-12-23T14:50:21+05:00
+avtoelon_uz,7604899,https://avtoelon.uz/a/show/7604899,Hyundai Sonata,Sonata,2026,,2500,petrol,,Седан,37237,USD,Ташкент,2026-12-23T14:50:19+05:00
+avtoelon_uz,7604892,https://avtoelon.uz/a/show/7604892,Hyundai Elantra,Elantra,2026,,1600,petrol,automatic,Седан,24797,USD,Ташкент,2026-12-23T14:50:23+05:00
+avtoelon_uz,7604888,https://avtoelon.uz/a/show/7604888,Hyundai Elantra,Elantra,2026,,1600,petrol,automatic,Седан,31431,USD,Ташкент,2026-12-23T14:50:26+05:00
+avtoelon_uz,7604881,https://avtoelon.uz/a/show/7604881,Hyundai Elantra,Elantra,2026,,1600,petrol,automatic,Седан,28943,USD,Ташкент,2026-12-23T14:50:18+05:00
+avtoelon_uz,7595786,https://avtoelon.uz/a/show/7595786,Hyundai Mufasa,Mufasa,2026,,2000,petrol,automatic,Кроссовер,35578,USD,Ташкент,2026-12-23T14:50:21+05:00
+avtoelon_uz,7595646,https://avtoelon.uz/a/show/7595646,Hyundai Mufasa,Mufasa,2026,,2000,petrol,automatic,Кроссовер,31431,USD,Ташкент,2026-12-23T14:50:23+05:00
+avtoelon_uz,7772931,https://avtoelon.uz/a/show/7772931,Chevrolet Malibu 2,Malibu 2,2022,38000,,petrol,automatic,Седан,24900,USD,Бухара,2026-12-23T14:45:20+05:00
+avtoelon_uz,7791130,https://avtoelon.uz/a/show/7791130,Chevrolet Nexia 3,Nexia 3,2018,112000,1500,gas,manual,Седан,6000,USD,Денау,2026-12-23T14:45:18+05:00
+avtoelon_uz,7654736,https://avtoelon.uz/a/show/7654736,Chevrolet Gentra,Gentra,2024,3090,1800,petrol,manual,Седан,11000,USD,Джизак,2026-12-23T14:45:21+05:00
+avtoelon_uz,7764844,https://avtoelon.uz/a/show/7764844,Chevrolet Spark,Spark,2013,230000,1250,gas,manual,Хэтчбек,5000,USD,Язъяванский район,2026-12-23T14:50:24+05:00
+avtoelon_uz,7796940,https://avtoelon.uz/a/show/7796940,ВАЗ (Lada) Largus Сross,Largus Сross,2022,89000,,gas,,,13269,USD,Джизак,2026-12-23T14:40:22+05:00
+avtoelon_uz,7793982,https://avtoelon.uz/a/show/7793982,Volkswagen Caddy,Caddy,2020,89400,,petrol,,,17000,USD,Ташкент,2026-12-23T14:40:16+05:00
+avtoelon_uz,7687295,https://avtoelon.uz/a/show/7687295,Chevrolet Matiz,Matiz,2011,470000,800,petrol,manual,Хэтчбек,2800,USD,Самарканд,2026-12-23T14:40:26+05:00
+avtoelon_uz,7796701,https://avtoelon.uz/a/show/7796701,Opel Mokka,Mokka,2023,26000,,petrol,,,18500,USD,Шахрисабз,2026-12-23T14:40:25+05:00
+avtoelon_uz,7770371,https://avtoelon.uz/a/show/7770371,Chevrolet Nexia 2,Nexia 2,2013,294421,1500,gas,manual,Седан,3900,USD,Фергана,2026-12-23T14:40:24+05:00
+avtoelon_uz,7791144,https://avtoelon.uz/a/show/7791144,BYD Yuan UP,Yuan UP,2026,80,,ev,,,23950,USD,Самарканд,2026-12-23T14:40:24+05:00
+avtoelon_uz,7800829,https://avtoelon.uz/a/show/7800829,Chevrolet Gentra,Gentra,2020,82000,1800,petrol,manual,Седан,7464,USD,Алтынсайский район,2026-12-23T14:40:17+05:00
+avtoelon_uz,7785365,https://avtoelon.uz/a/show/7785365,Chevrolet Nexia 3,Nexia 3,2019,170000,1500,petrol,automatic,Седан,6800,USD,Самарканд,2026-12-23T14:50:16+05:00
+avtoelon_uz,7759325,https://avtoelon.uz/a/show/7759325,Chevrolet Spark,Spark,2018,98000,1300,petrol,automatic,Хэтчбек,6500,USD,Бухара,2026-12-23T14:40:16+05:00
+avtoelon_uz,7651473,https://avtoelon.uz/a/show/7651473,ВАЗ (Lada) XRAY,XRAY,2018,135000,,gas,,,5683,USD,Нукус,2026-12-23T14:40:23+05:00
+avtoelon_uz,7673363,https://avtoelon.uz/a/show/7673363,Chery Arrizo 6 Pro,Arrizo 6 Pro,2023,58000,,gas,,,13684,USD,Навои,2026-12-23T14:40:21+05:00
+avtoelon_uz,7742042,https://avtoelon.uz/a/show/7742042,Chevrolet Gentra,Gentra,2023,1700,1500,petrol,automatic,Седан,14016,USD,Навои,2026-12-23T14:40:21+05:00
+avtoelon_uz,7791138,https://avtoelon.uz/a/show/7791138,Chevrolet Damas,Damas,2024,52000,,gas,manual,Седан,5391,USD,Ургенч,2026-12-23T14:40:20+05:00
+avtoelon_uz,7784909,https://avtoelon.uz/a/show/7784909,Dong Feng EP 008,EP 008,2025,45000,,hybrid,,,28500,USD,Самарканд,2026-12-23T14:45:18+05:00
+avtoelon_uz,7803755,https://avtoelon.uz/a/show/7803755,Chevrolet Nexia 3,Nexia 3,2019,164500,1500,gas,manual,Седан,5800,USD,Ташкент,2026-12-23T14:35:17+05:00
+avtoelon_uz,7802875,https://avtoelon.uz/a/show/7802875,Chevrolet Nexia 3,Nexia 3,2017,133000,1500,gas,automatic,Седан,8000,USD,Ташкент,2026-12-23T14:35:17+05:00
+avtoelon_uz,7785351,https://avtoelon.uz/a/show/7785351,Chevrolet Gentra,Gentra,2023,52500,1600,petrol,automatic,Седан,10200,USD,Ургенч,2026-12-23T14:45:16+05:00
+avtoelon_uz,7731198,https://avtoelon.uz/a/show/7731198,Kia EV6,EV6,2022,93000,,ev,,,32000,USD,Фергана,2026-12-23T11:35:19+05:00
+avtoelon_uz,7727171,https://avtoelon.uz/a/show/7727171,Chevrolet Nexia 3,Nexia 3,2020,70000,1500,petrol,manual,Седан,7000,USD,Андижан,2026-12-23T11:35:18+05:00
+avtoelon_uz,7791115,https://avtoelon.uz/a/show/7791115,Chevrolet Tracker,Tracker,2024,26000,,gas,automatic,Кроссовер,15343,USD,Ургенч,2026-12-23T14:35:22+05:00
+avtoelon_uz,7782515,https://avtoelon.uz/a/show/7782515,Chevrolet Nexia 2,Nexia 2,2015,133000,1500,petrol,manual,Седан,5200,USD,Ташкент,2026-12-23T14:35:21+05:00
+avtoelon_uz,7788278,https://avtoelon.uz/a/show/7788278,Chevrolet Spark,Spark,2017,560000,1300,petrol,manual,Хэтчбек,4000,USD,Ташкент,2026-12-23T14:35:20+05:00
+avtoelon_uz,7781293,https://avtoelon.uz/a/show/7781293,ВАЗ (Lada) 2104,2104,1990,90000,1500,petrol,manual,Универсал,2200,USD,Пскентский район,2026-12-23T14:35:19+05:00
+avtoelon_uz,7560303,https://avtoelon.uz/a/show/7560303,ВАЗ (Lada) 2104,2104,2012,174000,1500,petrol,manual,Универсал,2500,USD,Ташкент,2026-12-23T14:35:19+05:00
+avtoelon_uz,7791098,https://avtoelon.uz/a/show/7791098,Chevrolet Damas,Damas,2025,34000,,gas,,Седан,6500,USD,Самарканд,2026-12-23T14:30:24+05:00
+avtoelon_uz,7800683,https://avtoelon.uz/a/show/7800683,Chevrolet Damas,Damas,2022,136000,,gas,,Седан,5200,USD,Фергана,2026-12-23T14:30:20+05:00
+avtoelon_uz,7779539,https://avtoelon.uz/a/show/7779539,Chevrolet Onix,Onix,2024,53000,,gas,manual,Седан,9000,USD,Самарканд,2026-12-23T14:30:22+05:00
+avtoelon_uz,7735026,https://avtoelon.uz/a/show/7735026,BYD Seagull,Seagull,2023,33000,,ev,,,14500,USD,Ташкент,2026-12-23T14:30:22+05:00
+avtoelon_uz,7610832,https://avtoelon.uz/a/show/7610832,BYD Song Plus DM-i,Song Plus DM-i,2023,77000,,ev,,,22500,USD,Китабский район,2026-12-23T14:30:21+05:00
+avtoelon_uz,7805917,https://avtoelon.uz/a/show/7805917,Chevrolet Gentra,Gentra,2016,450000,1600,gas,manual,Седан,5500,USD,Кибрайский район,2026-12-23T14:30:20+05:00
+avtoelon_uz,7805953,https://avtoelon.uz/a/show/7805953,Daewoo Espero,Espero,1994,,2200,gas,automatic,Седан,1244,USD,Ташкент,2026-12-23T11:26:47+05:00
+avtoelon_uz,7761898,https://avtoelon.uz/a/show/7761898,Chevrolet Gentra,Gentra,2015,93000,1800,gas,manual,Седан,7049,USD,Чиракчинский район,2026-12-23T14:25:20+05:00
+avtoelon_uz,7800755,https://avtoelon.uz/a/show/7800755,Chevrolet Tracker 2,Tracker 2,2021,77000,,petrol,,,12800,USD,Наманган,2026-12-23T14:25:19+05:00
+avtoelon_uz,7634245,https://avtoelon.uz/a/show/7634245,Honda Elysion,Elysion,2005,,,gas,,,9123,USD,Денау,2026-12-23T14:25:22+05:00
+avtoelon_uz,7759292,https://avtoelon.uz/a/show/7759292,Chevrolet Gentra,Gentra,2022,65000,1600,petrol,manual,Седан,10500,USD,Самарканд,2026-12-23T14:25:14+05:00
+avtoelon_uz,7806861,https://avtoelon.uz/a/show/7806861,Chevrolet Nexia 3,Nexia 3,2020,103000,1500,petrol,automatic,Седан,8000,USD,Ташкент,2026-12-23T14:25:19+05:00
+avtoelon_uz,7806828,https://avtoelon.uz/a/show/7806828,Chevrolet Spark,Spark,2015,311000,1300,gas,manual,Хэтчбек,4500,USD,Термез,2026-12-23T14:25:17+05:00
+avtoelon_uz,7798908,https://avtoelon.uz/a/show/7798908,Chevrolet Damas,Damas,2025,26000,,gas,,Седан,6100,USD,Ташкент,2026-12-23T14:25:14+05:00
+avtoelon_uz,7767701,https://avtoelon.uz/a/show/7767701,Chevrolet Spark,Spark,2014,228000,1250,petrol,manual,Седан,4300,USD,Чирчик,2026-12-23T14:20:22+05:00
+avtoelon_uz,7745689,https://avtoelon.uz/a/show/7745689,Chevrolet Cobalt,Cobalt,2024,36000,1500,petrol,automatic,Седан,9200,USD,Ташкент,2026-12-23T14:20:24+05:00
+avtoelon_uz,7743501,https://avtoelon.uz/a/show/7743501,Chevrolet Malibu 2,Malibu 2,2022,32000,2000,gas,,Седан,32500,USD,Ташкент,2026-12-23T14:20:20+05:00
+avtoelon_uz,7780216,https://avtoelon.uz/a/show/7780216,Dong Feng EP 008,EP 008,2026,,,hybrid,,,32000,USD,Ташкент,2026-12-23T15:20:16+05:00
+avtoelon_uz,7782460,https://avtoelon.uz/a/show/7782460,Chevrolet Gentra,Gentra,2018,144000,1600,gas,automatic,Седан,7500,USD,Самарканд,2026-12-23T14:20:18+05:00
+avtoelon_uz,7628438,https://avtoelon.uz/a/show/7628438,ВАЗ (Lada) Vesta Sport,Vesta Sport,2020,101000,1800,gas,manual,Седан,10500,USD,Андижан,2026-12-23T14:20:17+05:00
+avtoelon_uz,7772991,https://avtoelon.uz/a/show/7772991,Chevrolet Nexia 3,Nexia 3,2018,140000,1500,gas,manual,Седан,5600,USD,Жондорский район,2026-12-23T14:20:19+05:00
+avtoelon_uz,6896512,https://avtoelon.uz/a/show/6896512,Chevrolet Cobalt,Cobalt,2020,94380,1500,gas,manual,Седан,8000,USD,Ташкент,2026-12-23T14:20:24+05:00
+avtoelon_uz,7777547,https://avtoelon.uz/a/show/7777547,Chevrolet Gentra,Gentra,2020,95000,1600,petrol,automatic,Седан,10200,USD,Ташкент,2026-12-23T14:20:20+05:00
+avtoelon_uz,7738926,https://avtoelon.uz/a/show/7738926,Chevrolet Cobalt,Cobalt,2023,169000,1500,petrol,manual,Седан,9500,USD,Ташкент,2026-12-23T14:20:28+05:00
+avtoelon_uz,7730144,https://avtoelon.uz/a/show/7730144,Chevrolet Nexia 3,Nexia 3,2016,400000,1500,gas,manual,Седан,4900,USD,Ташкент,2026-12-23T14:20:18+05:00
+avtoelon_uz,7806435,https://avtoelon.uz/a/show/7806435,Chevrolet Captiva,Captiva,2012,160000,3000,petrol,automatic,Кроссовер,8500,USD,Фергана,2026-12-23T14:20:27+05:00
+avtoelon_uz,7806823,https://avtoelon.uz/a/show/7806823,Chevrolet Gentra,Gentra,2022,37000,1600,petrol,automatic,Седан,11300,USD,Ургенч,2026-12-23T14:20:26+05:00
+avtoelon_uz,7801517,https://avtoelon.uz/a/show/7801517,ARO 10 Series,10 Series,2015,,,petrol,,,7464,USD,Ташкент,2026-12-23T15:20:19+05:00
+avtoelon_uz,7800725,https://avtoelon.uz/a/show/7800725,Chevrolet Spark,Spark,2018,192000,1300,petrol,manual,Хэтчбек,6700,USD,Термез,2026-12-23T14:15:21+05:00
+avtoelon_uz,7782467,https://avtoelon.uz/a/show/7782467,Mercedes-Benz CLS 63 AMG,CLS 63 AMG,1994,163000,,petrol,,,33000,USD,Бухара,2026-12-23T14:15:26+05:00
+avtoelon_uz,7734954,https://avtoelon.uz/a/show/7734954,Chevrolet Malibu 2,Malibu 2,2018,160000,,petrol,,Седан,13500,USD,Ташкент,2026-12-23T14:15:25+05:00
+avtoelon_uz,7745050,https://avtoelon.uz/a/show/7745050,Chevrolet Gentra,Gentra,2022,27000,1800,gas,manual,Седан,10300,USD,Бухара,2026-12-23T14:15:18+05:00
+avtoelon_uz,7739133,https://avtoelon.uz/a/show/7739133,Chevrolet Cobalt,Cobalt,2020,140000,1500,petrol,automatic,Седан,7800,USD,Ташкент,2026-12-23T14:15:17+05:00
+avtoelon_uz,7803701,https://avtoelon.uz/a/show/7803701,Chevrolet Cobalt,Cobalt,2025,11000,1500,petrol,automatic,Седан,10300,USD,Андижан,2026-12-23T14:15:21+05:00
+avtoelon_uz,7780553,https://avtoelon.uz/a/show/7780553,Jetour Dasheng,Dasheng,2023,37000,1500,petrol,automatic,Седан,16500,USD,Ташкент,2026-12-23T14:15:22+05:00
+avtoelon_uz,7569389,https://avtoelon.uz/a/show/7569389,Hyundai Ioniq 6,Ioniq 6,2025,21000,4400,ev,automatic,Минивэн,65900,USD,Коканд,2026-12-23T15:15:18+05:00
+avtoelon_uz,7790365,https://avtoelon.uz/a/show/7790365,Leapmotor C16,C16,2024,25000,,ev,,,26500,USD,Ташкент,2026-12-23T15:15:17+05:00
+avtoelon_uz,7691212,https://avtoelon.uz/a/show/7691212,Chevrolet Damas,Damas,2026,10000,,petrol,,Седан,7000,USD,Ташкент,2026-12-23T14:15:24+05:00
+avtoelon_uz,7796842,https://avtoelon.uz/a/show/7796842,Chevrolet Traverse,Traverse,2025,30000,,petrol,,Внедорожник,43500,USD,Ташкент,2026-12-23T14:15:24+05:00
+avtoelon_uz,6784695,https://avtoelon.uz/a/show/6784695,Chevrolet Nexia 3,Nexia 3,2022,5947,1500,petrol,manual,Седан,10500,USD,Джизак,2026-12-23T14:15:23+05:00
+avtoelon_uz,7782636,https://avtoelon.uz/a/show/7782636,Leapmotor C16,C16,2025,56250,1000,hybrid,automatic,Внедорожник,26500,USD,Ташкент,2026-12-23T14:15:27+05:00
+avtoelon_uz,7768139,https://avtoelon.uz/a/show/7768139,Chevrolet Nexia 3,Nexia 3,2020,215000,1500,gas,automatic,Седан,6900,USD,Ташкент,2026-12-23T14:15:27+05:00
+avtoelon_uz,7803698,https://avtoelon.uz/a/show/7803698,Chevrolet Spark,Spark,2019,240000,1300,petrol,automatic,Хэтчбек,6500,USD,Фергана,2026-12-23T14:15:22+05:00
+avtoelon_uz,7791078,https://avtoelon.uz/a/show/7791078,Chevrolet Gentra,Gentra,2024,25000,1600,petrol,automatic,Седан,12300,USD,Ташкент,2026-12-23T14:15:27+05:00
+avtoelon_uz,7759232,https://avtoelon.uz/a/show/7759232,Chevrolet Gentra,Gentra,2019,138000,1600,gas,automatic,Седан,8293,USD,Самарканд,2026-12-23T14:10:27+05:00
+avtoelon_uz,7775648,https://avtoelon.uz/a/show/7775648,Chevrolet Gentra,Gentra,2024,39500,1600,gas,automatic,Седан,13000,USD,Фергана,2026-12-23T15:10:25+05:00
+avtoelon_uz,7803645,https://avtoelon.uz/a/show/7803645,Chevrolet Nexia 2,Nexia 2,2013,187465,1600,petrol,manual,Седан,3800,USD,Бухара,2026-12-23T14:10:26+05:00
+avtoelon_uz,7725369,https://avtoelon.uz/a/show/7725369,Chevrolet Gentra,Gentra,2020,99000,1600,petrol,automatic,Седан,9900,USD,Ташкент,2026-12-23T14:10:25+05:00
+avtoelon_uz,7764460,https://avtoelon.uz/a/show/7764460,Neta Neta S,Neta S,2025,17000,2500,ev,automatic,Седан,24000,USD,Ташкент,2026-12-23T14:20:28+05:00
+avtoelon_uz,7788171,https://avtoelon.uz/a/show/7788171,Chevrolet Nexia 3,Nexia 3,2018,54000,1500,petrol,automatic,Седан,7900,USD,Ташкент,2026-12-23T14:10:21+05:00
+avtoelon_uz,7752607,https://avtoelon.uz/a/show/7752607,Daewoo Nexia,Nexia,2007,,,gas,,Седан,2000,USD,Коканд,2026-12-23T14:10:19+05:00
+avtoelon_uz,7776915,https://avtoelon.uz/a/show/7776915,Chevrolet Malibu 2,Malibu 2,2018,71777,2400,petrol,,Седан,18250,USD,Карши,2026-12-23T14:10:18+05:00
+avtoelon_uz,7765053,https://avtoelon.uz/a/show/7765053,Chevrolet Spark,Spark,2012,280000,1300,gas,manual,Хэтчбек,4976,USD,Сарыасийский район,2026-12-23T14:10:19+05:00
+avtoelon_uz,7729212,https://avtoelon.uz/a/show/7729212,Chevrolet Gentra,Gentra,2019,96654,,gas,manual,,8600,USD,Наманган,2026-12-23T14:10:18+05:00
+avtoelon_uz,7763479,https://avtoelon.uz/a/show/7763479,ВАЗ (Lada) 2106,2106,1990,68000,1600,petrol,manual,Седан,995,USD,Бухара,2026-12-23T14:10:16+05:00
+avtoelon_uz,7806788,https://avtoelon.uz/a/show/7806788,Chevrolet Onix,Onix,2025,9000,,petrol,,Седан,12400,USD,Коканд,2026-12-23T14:10:21+05:00
+avtoelon_uz,7770756,https://avtoelon.uz/a/show/7770756,Chevrolet Spark,Spark,2012,300000,1200,petrol,manual,Хэтчбек,3800,USD,Ташкент,2026-12-23T11:08:36+05:00
+avtoelon_uz,7806781,https://avtoelon.uz/a/show/7806781,Daewoo Matiz Creative,Matiz Creative,2009,206000,800,petrol,manual,Хэтчбек,2500,USD,Самарканд,2026-12-23T14:10:27+05:00
+avtoelon_uz,7806784,https://avtoelon.uz/a/show/7806784,BYD Yuan UP,Yuan UP,2025,120500,,ev,,,18300,USD,Ташкент,2026-12-23T14:10:17+05:00
+avtoelon_uz,7784928,https://avtoelon.uz/a/show/7784928,Chery Tiggo 7,Tiggo 7,2023,21000,,petrol,automatic,Кроссовер,16800,USD,Ташкент,2026-12-23T14:10:20+05:00
+avtoelon_uz,7789195,https://avtoelon.uz/a/show/7789195,Chevrolet Damas,Damas,2013,211000,,gas,,Седан,2488,USD,Самарканд,2026-12-23T14:05:20+05:00
+avtoelon_uz,7785187,https://avtoelon.uz/a/show/7785187,Chevrolet Epica,Epica,2011,130000,2400,petrol,automatic,Седан,7900,USD,Самарканд,2026-12-23T14:05:21+05:00
+avtoelon_uz,7593700,https://avtoelon.uz/a/show/7593700,Chevrolet Malibu 2,Malibu 2,2019,195000,2000,gas,automatic,Седан,15500,USD,Андижан,2026-12-23T15:05:17+05:00
+avtoelon_uz,7793891,https://avtoelon.uz/a/show/7793891,Chevrolet Nexia 3,Nexia 3,2020,167000,1500,petrol,manual,Седан,5805,USD,Джизак,2026-12-23T14:05:16+05:00
+avtoelon_uz,7735415,https://avtoelon.uz/a/show/7735415,Chevrolet Cobalt,Cobalt,2025,14350,1500,petrol,automatic,Седан,11000,USD,Джизак,2026-12-23T14:05:19+05:00
+avtoelon_uz,7748563,https://avtoelon.uz/a/show/7748563,Chevrolet Nexia 3,Nexia 3,2020,95000,1500,gas,automatic,Седан,6700,USD,Ташкент,2026-12-23T14:05:17+05:00
+avtoelon_uz,7800709,https://avtoelon.uz/a/show/7800709,BYD Song Plus EV Champion,Song Plus EV Champion,2024,53000,,ev,,,25500,USD,Андижан,2026-12-23T14:05:22+05:00
+avtoelon_uz,7791243,https://avtoelon.uz/a/show/7791243,Chevrolet Nexia 2,Nexia 2,2016,251000,,gas,,Седан,4500,USD,Гулистан,2026-12-23T14:05:15+05:00
+avtoelon_uz,7793908,https://avtoelon.uz/a/show/7793908,Chevrolet Onix,Onix,2024,20500,,petrol,,Седан,10600,USD,Самарканд,2026-12-23T14:05:22+05:00
+avtoelon_uz,7726624,https://avtoelon.uz/a/show/7726624,Chevrolet Onix,Onix,2025,52000,,gas,automatic,Седан,14000,USD,Ташкент,2026-12-23T14:05:22+05:00
+avtoelon_uz,7805816,https://avtoelon.uz/a/show/7805816,BYD Atto 8,Atto 8,2026,17500,,hybrid,,,47500,USD,Карши,2026-12-23T14:05:17+05:00
+avtoelon_uz,7800690,https://avtoelon.uz/a/show/7800690,Chevrolet Gentra,Gentra,2021,87000,1800,petrol,manual,Седан,7464,USD,Термез,2026-12-23T14:00:22+05:00
+avtoelon_uz,7774768,https://avtoelon.uz/a/show/7774768,Kia Sportage,Sportage,2023,64000,,gas,,,23000,USD,Навои,2026-12-23T14:00:23+05:00
+avtoelon_uz,7777315,https://avtoelon.uz/a/show/7777315,Daewoo Damas,Damas,1996,5000000,,gas,,Седан,1000,USD,Ташкент,2026-12-23T14:00:22+05:00
+avtoelon_uz,7599676,https://avtoelon.uz/a/show/7599676,Skoda Kodiaq,Kodiaq,2021,65000,2000,gas,automatic,Кроссовер,23000,USD,Коканд,2026-12-23T14:00:24+05:00
+avtoelon_uz,7788166,https://avtoelon.uz/a/show/7788166,Chevrolet Damas,Damas,2025,38000,,gas,,Седан,6200,USD,Фергана,2026-12-23T14:00:20+05:00
+avtoelon_uz,7798462,https://avtoelon.uz/a/show/7798462,Chevrolet Gentra,Gentra,2016,363000,1500,petrol,manual,Седан,5500,USD,Ташкент,2026-12-23T14:00:18+05:00
+avtoelon_uz,7660094,https://avtoelon.uz/a/show/7660094,Chevrolet Monza,Monza,2023,69000,,gas,,,13900,USD,Ташкент,2026-12-23T14:10:17+05:00
+avtoelon_uz,7792330,https://avtoelon.uz/a/show/7792330,Chevrolet Damas,Damas,2025,30000,,gas,,Седан,5722,USD,Гулистан,2026-12-23T10:56:19+05:00
+avtoelon_uz,7752966,https://avtoelon.uz/a/show/7752966,Chevrolet Nexia 2,Nexia 2,2009,439000,1500,petrol,manual,Седан,2200,USD,Андижан,2026-12-23T13:55:22+05:00
+avtoelon_uz,7726586,https://avtoelon.uz/a/show/7726586,Deepal S07,S07,2025,,,hybrid,,,25377,USD,Ташкент,2026-12-23T13:55:24+05:00
+avtoelon_uz,7730529,https://avtoelon.uz/a/show/7730529,Chevrolet Cobalt,Cobalt,2024,35000,1500,petrol,automatic,Седан,9200,USD,Ташкент,2026-12-23T13:55:23+05:00
+avtoelon_uz,7800654,https://avtoelon.uz/a/show/7800654,Chevrolet Cobalt,Cobalt,2024,61000,1500,petrol,manual,Седан,8293,USD,Термез,2026-12-23T13:55:16+05:00
+avtoelon_uz,7791009,https://avtoelon.uz/a/show/7791009,Chevrolet Damas,Damas,2024,27000,,gas,manual,Седан,6000,USD,Нурафшон,2026-12-23T13:55:25+05:00
+avtoelon_uz,7621852,https://avtoelon.uz/a/show/7621852,Chevrolet Gentra,Gentra,2022,41000,1500,petrol,automatic,Седан,11500,USD,Ташкент,2026-12-23T12:55:18+05:00
+avtoelon_uz,7792784,https://avtoelon.uz/a/show/7792784,Chevrolet Gentra,Gentra,2023,13550,1500,petrol,manual,Седан,11200,USD,Наманган,2026-12-23T13:55:26+05:00
+avtoelon_uz,7747608,https://avtoelon.uz/a/show/7747608,Chevrolet Spark,Spark,2013,159000,1300,petrol,manual,Хэтчбек,4200,USD,Байсунский район,2026-12-23T13:55:18+05:00
+avtoelon_uz,7739910,https://avtoelon.uz/a/show/7739910,Chevrolet Cobalt,Cobalt,2025,33000,1500,petrol,automatic,Седан,10500,USD,Ташкент,2026-12-23T12:55:16+05:00
+avtoelon_uz,7778193,https://avtoelon.uz/a/show/7778193,Chevrolet Damas,Damas,2024,15000,800,petrol,manual,Седан,5805,USD,Термез,2026-12-23T13:55:20+05:00
+avtoelon_uz,7755659,https://avtoelon.uz/a/show/7755659,Daewoo Nexia,Nexia,2006,880000,,gas,,Седан,2000,USD,Уйчинский район,2026-12-23T13:55:26+05:00
+avtoelon_uz,7806766,https://avtoelon.uz/a/show/7806766,Daewoo Nexia II,Nexia II,2013,228000,1500,petrol,manual,Седан,3500,USD,Фергана,2026-12-23T13:55:20+05:00
+avtoelon_uz,7806755,https://avtoelon.uz/a/show/7806755,Daewoo Tico,Tico,1998,324555,,gas,,,1180,USD,Фергана,2026-12-23T13:55:24+05:00
+avtoelon_uz,7806741,https://avtoelon.uz/a/show/7806741,Chevrolet Nexia 3,Nexia 3,2022,92000,1500,petrol,automatic,Седан,8500,USD,Андижан,2026-12-23T13:55:28+05:00
+avtoelon_uz,7790990,https://avtoelon.uz/a/show/7790990,Chevrolet Nexia 3,Nexia 3,2020,235000,1500,petrol,manual,Седан,6469,USD,Бухара,2026-12-23T13:50:26+05:00
+avtoelon_uz,7800625,https://avtoelon.uz/a/show/7800625,Jetour X90 Plus,X90 Plus,2023,13000,,petrol,,,25000,USD,Бухара,2026-12-23T13:50:25+05:00
+avtoelon_uz,7770270,https://avtoelon.uz/a/show/7770270,Chevrolet Gentra,Gentra,2022,32000,1500,petrol,automatic,Седан,11400,USD,Самарканд,2026-12-23T13:50:17+05:00
+avtoelon_uz,7755231,https://avtoelon.uz/a/show/7755231,Chevrolet Matiz,Matiz,2015,93000,800,petrol,manual,Хэтчбек,4000,USD,Янгиер,2026-12-23T13:50:24+05:00
+avtoelon_uz,7713360,https://avtoelon.uz/a/show/7713360,Chevrolet Cobalt,Cobalt,2021,101000,1500,gas,automatic,Седан,8210,USD,Ургенч,2026-12-23T13:45:22+05:00
+avtoelon_uz,7798522,https://avtoelon.uz/a/show/7798522,Chevrolet Lacetti,Lacetti,2020,140000,1600,petrol,automatic,Седан,9000,USD,Ташкент,2026-12-23T13:45:25+05:00
+avtoelon_uz,7770263,https://avtoelon.uz/a/show/7770263,Kia K5,K5,2023,67000,,petrol,,,21900,USD,Самарканд,2026-12-23T13:45:31+05:00
+avtoelon_uz,7788148,https://avtoelon.uz/a/show/7788148,Chevrolet Spark,Spark,2017,216000,1300,petrol,manual,Хэтчбек,5500,USD,Бухара,2026-12-23T13:45:24+05:00
+avtoelon_uz,7790978,https://avtoelon.uz/a/show/7790978,Chevrolet Nexia 3,Nexia 3,2019,74000,1500,petrol,manual,Седан,7879,USD,Джизак,2026-12-23T13:45:18+05:00
+avtoelon_uz,7574757,https://avtoelon.uz/a/show/7574757,Chevrolet Spark,Spark,2019,109000,1300,gas,automatic,Хэтчбек,7300,USD,Ташкент,2026-12-23T13:45:17+05:00
+avtoelon_uz,7790754,https://avtoelon.uz/a/show/7790754,Daewoo Nexia,Nexia,2008,250000,,gas,,Седан,2150,USD,Джизак,2026-12-23T13:45:20+05:00
+avtoelon_uz,7803606,https://avtoelon.uz/a/show/7803606,Chevrolet Onix,Onix,2026,15000,1200,petrol,,Седан,14500,USD,Ташкент,2026-12-23T13:45:25+05:00
+avtoelon_uz,7611413,https://avtoelon.uz/a/show/7611413,Chevrolet Matiz,Matiz,2009,178000,800,petrol,manual,Хэтчбек,1150,USD,Ташкент,2026-12-23T13:45:27+05:00
+avtoelon_uz,7805558,https://avtoelon.uz/a/show/7805558,Chevrolet Gentra,Gentra,2021,121000,1600,petrol,automatic,Седан,9200,USD,Ташкент,2026-12-23T13:45:19+05:00
+avtoelon_uz,7806733,https://avtoelon.uz/a/show/7806733,Chevrolet Damas,Damas,2009,420000,,gas,,Седан,2200,USD,Коканд,2026-12-23T13:45:29+05:00
+avtoelon_uz,7769663,https://avtoelon.uz/a/show/7769663,Chevrolet Onix,Onix,2024,26000,,gas,,Седан,10500,USD,Ташкент,2026-12-23T13:45:16+05:00
+avtoelon_uz,7801363,https://avtoelon.uz/a/show/7801363,Leapmotor C16,C16,2025,24000,,hybrid,,,27300,USD,Ташкент,2026-12-23T13:40:19+05:00
+avtoelon_uz,7530614,https://avtoelon.uz/a/show/7530614,Chevrolet Gentra,Gentra,2015,187000,1500,gas,manual,Седан,8708,USD,Денау,2026-12-23T13:40:21+05:00
+avtoelon_uz,7708315,https://avtoelon.uz/a/show/7708315,Kia Stinger,Stinger,2022,73000,,petrol,,,34800,USD,Самарканд,2026-12-23T10:40:18+05:00
+avtoelon_uz,7772819,https://avtoelon.uz/a/show/7772819,Chevrolet Gentra,Gentra,2017,148000,1600,petrol,automatic,Седан,7000,USD,Ташкент,2026-12-23T13:40:22+05:00
+avtoelon_uz,7793822,https://avtoelon.uz/a/show/7793822,Jetour X90 Plus,X90 Plus,2023,120000,,petrol,,,20000,USD,Ромитанский район,2026-12-23T13:40:23+05:00
+avtoelon_uz,7772799,https://avtoelon.uz/a/show/7772799,Chevrolet Lacetti,Lacetti,2023,4300,1500,petrol,automatic,Седан,14499,USD,Шахрисабз,2026-12-23T13:40:27+05:00
+avtoelon_uz,7806728,https://avtoelon.uz/a/show/7806728,Kia Sorento,Sorento,2022,,3500,gas,automatic,Кроссовер,28000,USD,Фергана,2026-12-23T13:45:23+05:00
+avtoelon_uz,7806730,https://avtoelon.uz/a/show/7806730,Chevrolet Nexia 3,Nexia 3,2022,76000,1500,petrol,automatic,Седан,6700,USD,Самарканд,2026-12-23T13:40:26+05:00
+avtoelon_uz,7796356,https://avtoelon.uz/a/show/7796356,Chevrolet Onix,Onix,2024,29000,,gas,,Седан,11700,USD,Фергана,2026-12-23T13:40:25+05:00
+avtoelon_uz,7806706,https://avtoelon.uz/a/show/7806706,Chevrolet Gentra,Gentra,2022,61000,1600,petrol,automatic,Седан,10000,USD,Ургенч,2026-12-23T13:40:24+05:00
+avtoelon_uz,7806705,https://avtoelon.uz/a/show/7806705,Chevrolet Spark,Spark,2020,260000,1300,petrol,manual,Хэтчбек,4900,USD,Ташкент,2026-12-23T13:40:17+05:00
+avtoelon_uz,7806696,https://avtoelon.uz/a/show/7806696,Hyundai Elantra,Elantra,2021,138000,,petrol,,,15500,USD,Андижан,2026-12-23T13:40:24+05:00
+avtoelon_uz,7762651,https://avtoelon.uz/a/show/7762651,Chevrolet Malibu 2,Malibu 2,2021,59000,,petrol,,Седан,25000,USD,Бухара,2026-12-23T13:40:21+05:00
+avtoelon_uz,7802513,https://avtoelon.uz/a/show/7802513,Deepal S05,S05,2026,11350,,ev,,,24700,USD,Ташкент,2026-12-23T10:36:03+05:00
+avtoelon_uz,7799407,https://avtoelon.uz/a/show/7799407,Chevrolet Nexia 3,Nexia 3,2020,217000,1500,gas,automatic,Седан,6900,USD,Карши,2026-12-23T12:35:18+05:00
+avtoelon_uz,7800582,https://avtoelon.uz/a/show/7800582,Chevrolet Tracker 2,Tracker 2,2024,23000,,petrol,,,15000,USD,Ташкент,2026-12-23T13:35:22+05:00
+avtoelon_uz,7676595,https://avtoelon.uz/a/show/7676595,Hyundai Santa Fe,Santa Fe,2022,89000,3500,petrol,,,30000,USD,Ташкент,2026-12-23T13:35:23+05:00
+avtoelon_uz,7790921,https://avtoelon.uz/a/show/7790921,Chevrolet Gentra,Gentra,2023,95000,1800,gas,manual,Седан,9300,USD,Самарканд,2026-12-23T13:35:22+05:00
+avtoelon_uz,7746633,https://avtoelon.uz/a/show/7746633,Chevrolet Nexia 2,Nexia 2,2009,260000,1600,gas,manual,Седан,2700,USD,Ташкент,2026-12-23T14:35:20+05:00
+avtoelon_uz,7770356,https://avtoelon.uz/a/show/7770356,FAW Bestune T55,Bestune T55,2022,70000,1500,petrol,automatic,Универсал,15200,USD,Ташкент,2026-12-23T13:35:19+05:00
+avtoelon_uz,7782178,https://avtoelon.uz/a/show/7782178,Chevrolet Cobalt,Cobalt,2026,7180,1500,petrol,automatic,Седан,12000,USD,Ташкент,2026-12-23T13:35:20+05:00
+avtoelon_uz,7788112,https://avtoelon.uz/a/show/7788112,Chevrolet Damas,Damas,2025,69,,petrol,,Седан,5971,USD,Хива,2026-12-23T13:35:20+05:00
+avtoelon_uz,7793755,https://avtoelon.uz/a/show/7793755,Daewoo Nexia II,Nexia II,2012,150000,1500,gas,manual,Седан,3000,USD,Бухара,2026-12-23T13:35:16+05:00
+avtoelon_uz,7771745,https://avtoelon.uz/a/show/7771745,Chevrolet Lacetti,Lacetti,2010,256000,1800,petrol,manual,Седан,6000,USD,Джаркурганский район,2026-12-23T13:35:17+05:00
+avtoelon_uz,7605936,https://avtoelon.uz/a/show/7605936,Hyundai Sonata,Sonata,2026,,2500,petrol,automatic,Седан,37237,USD,Ташкент,2026-12-23T13:35:15+05:00
+avtoelon_uz,7793809,https://avtoelon.uz/a/show/7793809,Chevrolet Gentra,Gentra,2019,149,1800,gas,manual,Седан,7500,USD,Джизак,2026-12-23T13:35:20+05:00
+avtoelon_uz,7798282,https://avtoelon.uz/a/show/7798282,Chevrolet Nexia 2,Nexia 2,2013,412000,1600,gas,manual,Седан,3000,USD,Джизак,2026-12-23T13:35:21+05:00
+avtoelon_uz,7739040,https://avtoelon.uz/a/show/7739040,Daewoo Matiz Best,Matiz Best,2009,35353,800,petrol,manual,Хэтчбек,2600,USD,Сарыасийский район,2026-12-23T13:30:18+05:00
+avtoelon_uz,7734709,https://avtoelon.uz/a/show/7734709,Chevrolet Gentra,Gentra,2018,151000,1600,petrol,automatic,Седан,7100,USD,Кумкурганский район,2026-12-23T13:30:18+05:00
+avtoelon_uz,7793795,https://avtoelon.uz/a/show/7793795,Voyah Free,Free,2025,33000,,hybrid,,,33000,USD,Андижан,2026-12-23T13:30:20+05:00
+avtoelon_uz,7796623,https://avtoelon.uz/a/show/7796623,Kia Carnival,Carnival,2020,104200,,petrol,,,20900,USD,Ташкент,2026-12-23T13:30:21+05:00
+avtoelon_uz,7680775,https://avtoelon.uz/a/show/7680775,BYD Chazor,Chazor,2025,19500,,hybrid,,,22500,USD,Навои,2026-12-23T13:30:24+05:00
+avtoelon_uz,7762406,https://avtoelon.uz/a/show/7762406,Chevrolet Nexia 3,Nexia 3,2016,416000,1500,gas,manual,Седан,4900,USD,Ташкент,2026-12-23T13:30:25+05:00
+avtoelon_uz,7790935,https://avtoelon.uz/a/show/7790935,Chevrolet Gentra,Gentra,2021,75000,1600,petrol,automatic,Седан,10000,USD,Ташкент,2026-12-23T13:30:24+05:00
+avtoelon_uz,7800465,https://avtoelon.uz/a/show/7800465,Chevrolet Nexia 2,Nexia 2,2015,245000,1600,gas,manual,Седан,4500,USD,Ташкент,2026-12-23T13:30:26+05:00
+avtoelon_uz,7784304,https://avtoelon.uz/a/show/7784304,BYD Han L,Han L,2025,16000,,ev,,,40500,USD,Ташкент,2026-12-23T13:40:21+05:00
+avtoelon_uz,7806690,https://avtoelon.uz/a/show/7806690,Chevrolet Lacetti,Lacetti,2013,182450,1600,petrol,automatic,Седан,4500,USD,Наманган,2026-12-23T13:30:24+05:00
+avtoelon_uz,7806685,https://avtoelon.uz/a/show/7806685,Toyota Land Cruiser Prado,Land Cruiser Prado,2025,10000,,petrol,,,68000,USD,Ташкент,2026-12-23T13:30:19+05:00
