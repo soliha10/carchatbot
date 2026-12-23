@@ -1,6 +1,6 @@
 import csv
-import re 
-import time 
+import re
+import time
 from pathlib import Path
 import httpx
 SEED_DIR = Path("data/seed")
@@ -61,4 +61,3 @@ def get_with_retry(client: httpx.Client, url: str, params:dict | None = None,
         print(f" ~ {reason}, {wait:.0f}s dan keyin qayta urinish({attempt + 1}/{tries})  ")
         time.sleep(wait)
     return None
-

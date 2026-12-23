@@ -20,14 +20,15 @@ ORDER BY l.price_usd
 LIMIT %(limit)s
 """
 
- 
-@tool
-def search_listings(model: str, make: str | None = None, year_from: int | None = None, year_to: int | None = None,
-                    max_price_usd: float | None = None, transmission: str | None = None,
-                    limit: int = 10) -> list[dict]:
-    """O'zbekistondagi faol e'lonlarni bazadan qidiradi (OLX.uz, Avtoelon.uz), eng arzonidan boshlab.
-    model: model nomi (masalan 'Gentra', 'Cobalt'); make: brend, ixtiyoriy (masalan 'Chevrolet').
-    transmission: 'automatic' yoki 'manual'."""
+
+@tool(description=(
+    "O'zbekistondagi faol e'lonlarni bazadan qidiradi (OLX.uz, Avtoelon.uz), eng arzonidan boshlab. "
+    "model: model nomi (masalan 'Gentra', 'Cobalt'); make: brend, ixtiyoriy (masalan 'Chevrolet'). "
+    "transmission: 'automatic' yoki 'manual'."
+))
+def search_listings(model: str, make: str | None = None, year_from: int | None = None,
+                    year_to: int | None = None, max_price_usd: float | None = None,
+                    transmission: str | None = None, limit: int = 10) -> list[dict]:
     params = dict(make=make, model=model, model_l=model.lower(), yf=year_from, yt=year_to,
                   maxp=max_price_usd, tr=transmission, limit=min(limit, 20))
     with get_pool().connection() as conn:

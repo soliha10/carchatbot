@@ -1,7 +1,3 @@
-"""data/seed/*.csv → Postgres. Barcha listings_*.csv fayllarini (har bir manba) yuklaydi.
-
-Ishga tushirish:  uv run python -m ingest.load_seed
-"""
 import csv
 from collections import Counter
 from datetime import date
@@ -11,7 +7,7 @@ from app.tools.fx import fetch_cbu_rate
 from ingest.common import SEED_DIR as SEED, SOURCES
 from ingest.normalize import build_alias_index, normalize_model
 
-MIN_USD, MAX_USD = 500, 300_000      # bundan tashqaridagi narxlar — xato e'lon
+MIN_USD, MAX_USD = 500, 300_000
 
 
 def none_if_empty(v):

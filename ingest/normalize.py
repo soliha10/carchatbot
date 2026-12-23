@@ -2,7 +2,6 @@ import re
 
 
 def build_alias_index(rows: list[dict]) -> dict[str, int]:
-    """car_models qatorlaridan {taxallus: model_id} lug'atini quradi."""
     index: dict[str, int] = {}
     for r in rows:
         for alias in [r["model"], *r["aliases"]]:
@@ -11,7 +10,6 @@ def build_alias_index(rows: list[dict]) -> dict[str, int]:
 
 
 def normalize_model(model_raw: str | None, title: str | None, alias_index: dict[str, int]) -> int | None:
-    """Avval OLX'ning model maydoni bo'yicha aniq moslik, keyin sarlavhadan qidiruv."""
     if model_raw:
         hit = alias_index.get(model_raw.lower().strip())
         if hit:

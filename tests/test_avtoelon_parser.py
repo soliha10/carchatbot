@@ -8,7 +8,6 @@ def test_full_specs():
 
 
 def test_free_text_is_ignored():
-    # "газ" tavsifda uchraydi, lekin yoqilg'i "Бензин"
     s = parse_specs("2020 г., Бензин, Кроссовер — газ балон йўқ, КПП Механика")
     assert s["fuel"] == "petrol"
     assert s["transmission"] is None

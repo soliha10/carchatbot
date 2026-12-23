@@ -11,7 +11,7 @@ from ingest.common import (USER_AGENT, clean_title, get_with_retry, norm_fuel, n
 
 BASE = "https://avtoelon.uz"
 LIST_URL = BASE + "/avto/"
-DELAY_SEC = 5.0          
+DELAY_SEC = 5.0
 
 ITEM_JSON_RE = re.compile(r"listing\.items\.push\((\{.*?\})\);")
 YEAR_RE = re.compile(r"(\d{4})\s*г\.")
@@ -23,8 +23,6 @@ FUEL_WORDS = ("бензин", "дизел", "газ", "гибрид", "элек�
 
 
 def parse_specs(desc: str) -> dict:
-    """Karta matnining strukturali boshini (birinchi ~8 ta vergul bilan ajratilgan qism) tahlil qiladi.
-    Erkin tavsif matniga tegilmaydi, chunki unda "газ" kabi so'zlar boshqa ma'noda uchraydi."""
     head = desc.split(" — ")[0]
     tokens = [t.strip() for t in head.split(",")][:8]
     specs = {"year": None, "engine_cc": None, "mileage_km": None,
@@ -57,7 +55,7 @@ def parse_page(html: str) -> list[dict]:
         ad_id = card.attributes["data-id"]
         info = meta.get(ad_id)
         if not info or not info.get("unitPrice"):
-            continue                                   # narxsiz yoki JSON'siz karta
+            continue
 
         def text(sel):
             node = card.css_first(sel)
@@ -74,7 +72,7 @@ def parse_page(html: str) -> list[dict]:
             "title": clean_title(f"{attrs.get('brand', '')} {attrs.get('model', '')}"),
             "model_raw": attrs.get("model"),
             **specs,
-            "price": info["unitPrice"],                 # sayt narxni y.e. (USD) da beradi
+            "price": info["unitPrice"],
             "currency": "USD",
             "city": text("a.a-info-text__region") or None,
             "posted_at": info.get("lastUpdate"),

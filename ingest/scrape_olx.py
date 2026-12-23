@@ -1,5 +1,5 @@
 import argparse
-import time 
+import time
 from collections import Counter
 import httpx
 from ingest.common import (USER_AGENT, clean_title, get_with_retry, norm_fuel, norm_transmission, to_int, write_csv)

@@ -1,7 +1,7 @@
-from functools import lru_cache 
+from functools import lru_cache
 from psycopg.rows import dict_row
 from psycopg_pool import ConnectionPool
-from app.config import settings 
+from app.config import settings
 
 @lru_cache
 def get_pool() -> ConnectionPool:

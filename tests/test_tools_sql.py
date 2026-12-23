@@ -12,7 +12,7 @@ def db_ready() -> bool:
     except Exception:
         return False
 
- 
+
 pytestmark = pytest.mark.skipif(not db_ready(), reason="DB ishlamayapti yoki seed yuklanmagan")
 
 
