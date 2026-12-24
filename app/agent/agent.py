@@ -12,6 +12,8 @@ from langgraph.checkpoint.memory import InMemorySaver
 
 from app.agent.cards import render_card
 from app.agent.guard import GUARD_TAG, GroundingGuard
+from app.agent.orchestrator import can_orchestrate
+from app.agent.orchestrator import run as orchestrate
 from app.agent.prompts import SYSTEM_PROMPT
 from app.context import CarContext
 from app.agent.rewriter import Request, apply_followup, apply_vin, parse_request
@@ -63,6 +65,16 @@ def stream_answer(user_text: str, thread_id: str, ui_language: str = "uz") -> It
             yield {"type": "card", "tool": "decode_vin", "markdown": card}
         request = apply_vin(request, vin_result)
     LAST_REQUEST[thread_id] = request
+    if can_orchestrate(request):
+        yield {"type": "request", "request": request.model_dump(exclude_none=True)}
+        try:
+            yield from orchestrate(request, user_text)
+        except Exception as e:
+            name = type(e).__name__
+            text = DB_DOWN_TEXT if name in DB_ERRORS else ERROR_TEXT
+            yield {"type": "token", "text": text[request.language].format(error=name)}
+        yield {"type": "done", "seconds": round(time.perf_counter() - started, 1)}
+        return
     yield {"type": "request", "request": request.model_dump(exclude_none=True)}
     config = {"configurable": {"thread_id": thread_id}, "recursion_limit": RECURSION_LIMIT}
     content = f"{request.hint()}\n{user_text}"
