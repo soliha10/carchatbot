@@ -46,15 +46,25 @@ def percent_numbers(text: str) -> set[str]:
     return found
 
 
+SOM_RE = re.compile(r"(\d{1,3}(?:[ ,.'\u00a0\u202f]\d{3})+|\d+)\s*(?:so['ʻ‘’`]?m|сум|sum\b|uzs)", re.I)
+MIN_SOM_AMOUNT = 100_000
+
+
+def wrong_currency(answer: str) -> list[str]:
+    return sorted({re.sub(r"\D", "", m.group(1)) for m in SOM_RE.finditer(answer)
+                   if int(re.sub(r"\D", "", m.group(1))) < MIN_SOM_AMOUNT})
+
+
 def unsupported_numbers(answer: str, allowed_text: str) -> list[str]:
     allowed = numbers_in(allowed_text)
-    bad = []
+    bad = [n for n in wrong_currency(answer)]
     for n in numbers_in(answer):
         if n.isdigit() and int(n) >= MIN_CHECKED and n not in allowed:
             bad.append(n)
     for n in percent_numbers(answer):
         if n not in allowed and n not in bad:
             bad.append(n)
+    bad = list(dict.fromkeys(bad))
     return sorted(bad)
 
 

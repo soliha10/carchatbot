@@ -75,3 +75,11 @@ def test_invented_car_names_are_flagged():
     answer = "Chevrolet Gentra yaxshi tanlov. Toyota Corolla ham bor."
     assert unsupported_cars(answer, tools) == ["corolla", "toyota"]
     assert redact(answer, [], ["toyota", "corolla"]) == "Chevrolet Gentra yaxshi tanlov."
+
+
+def test_usd_amount_written_as_som_is_flagged():
+    from app.agent.guard import unsupported_numbers
+    tools = '{"median": 7800.0}'
+    assert unsupported_numbers("O'rtacha narx 7800 so'm", tools) == ["7800"]
+    assert unsupported_numbers("O'rtacha narx 7800 USD", tools) == []
+    assert unsupported_numbers("Jami 577 242 000 so'm", '{"total_uzs": 577242000}') == []
