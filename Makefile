@@ -3,7 +3,7 @@ up:
 
 setup:
 	uv sync
-	ollama pull $${LLM_MODEL:-qwen3:4b-instruct-2507-q4_K_M}
+	ollama pull $${LLM_MODEL:-gemma4:e2b-it-qat}
 	ollama pull bge-m3
 	uv run python -m ingest.load_seed
 	uv run python -m ingest.embed_docs
