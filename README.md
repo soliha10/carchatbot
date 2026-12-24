@@ -8,6 +8,8 @@ O'zbekiston avtomobil bozori bo'yicha AI agent:
 
 Faqat open-source va bepul vositalar: Ollama (Qwen3 4B Instruct, bge-m3), PostgreSQL + pgvector, SearXNG, LangChain/LangGraph, Gradio.
 
+![CarBot UI](docs/screenshot.png)
+
 ## Talablar
 
 - Docker Desktop
