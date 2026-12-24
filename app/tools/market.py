@@ -122,6 +122,45 @@ def load_shipping(conn, from_country: str) -> dict | None:
     ).fetchone()
 
 
+DIST_SQL = """
+WITH f AS (
+  SELECT l.price_usd::float AS p
+  FROM listings l
+  JOIN car_models m ON m.id = l.model_id
+  WHERE l.is_active
+    AND (%(make)s::text IS NULL OR m.make ILIKE %(make)s::text)
+    AND (m.model ILIKE %(model)s OR %(model_l)s = ANY(m.aliases))
+    AND (%(yf)s::int IS NULL OR l.year >= %(yf)s::int)
+    AND (%(yt)s::int IS NULL OR l.year <= %(yt)s::int)
+    AND (%(tr)s::text IS NULL OR l.transmission = %(tr)s::text)
+    AND (%(city)s::text IS NULL OR l.city ILIKE %(city)s::text)
+), b AS (
+  SELECT percentile_cont(0.05) WITHIN GROUP (ORDER BY p) AS lo,
+         percentile_cont(0.95) WITHIN GROUP (ORDER BY p) AS hi
+  FROM f
+)
+SELECT width_bucket(least(greatest(p, lo), hi - 0.01), lo, hi, %(buckets)s) AS bucket, count(*) AS n,
+       min(lo) AS lo, min(hi) AS hi
+FROM f, b
+WHERE hi > lo
+GROUP BY 1
+ORDER BY 1
+"""
+BUCKETS = 6
+
+
+def price_distribution(params: dict) -> list[dict]:
+    with get_pool().connection() as conn:
+        rows = conn.execute(DIST_SQL, {**params, "buckets": BUCKETS}).fetchall()
+    if not rows:
+        return []
+    lo, hi = rows[0]["lo"], rows[0]["hi"]
+    step = (hi - lo) / BUCKETS
+    counts = {r["bucket"]: r["n"] for r in rows}
+    return [{"from_usd": round(lo + i * step, -2), "to_usd": round(lo + (i + 1) * step, -2),
+             "n": counts.get(i + 1, 0)} for i in range(BUCKETS)]
+
+
 def query_stats(make: str | None, model: str, year_from: int | None, year_to: int | None,
                 transmission: str | None, city: str | None = None) -> dict:
     params = dict(make=make, model=model, model_l=model.lower(), yf=year_from, yt=year_to,
@@ -145,6 +184,9 @@ def local_stats(model: str, make: str | None, year_from: int | None, year_to: in
         return {"n": 0, "model": model, "warning": "Bazada bu filtr bo'yicha e'lon topilmadi."}
     result = {k: round(v) if isinstance(v, float) else v for k, v in row.items()}
     result["years"] = f"{year_from or '...'}-{year_to or '...'}"
+    if row["n"] >= 10:
+        result["distribution"] = price_distribution(dict(
+            make=make, model=model, model_l=model.lower(), yf=year_from, yt=year_to, tr=transmission, city=city))
     if city:
         result["city"] = city
     if widened:
