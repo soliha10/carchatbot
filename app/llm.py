@@ -10,7 +10,7 @@ llm = ChatOllama(
     reasoning=False,
     repeat_penalty=1.1,
     num_predict=1024,
-    keep_alive="30m",
+    keep_alive="5m",
 )
 
 if __name__ == "__main__":
