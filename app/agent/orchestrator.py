@@ -12,10 +12,11 @@ from app.agent.guard import FALLBACK, redact, unsupported_cars, unsupported_numb
 from app.agent.prompts import WRITER_PROMPT
 from app.agent.rewriter import LANGUAGE_NAMES, Request
 from app.agent.summaries import summarize
-from app.llm import llm
+from app.agent.price_extract import extract_price
+from app.llm import fast_llm
 from app.tools.knowledge import hybrid_search
 from app.tools.listings import search_listings
-from app.tools.market import budget_options, landed_cost, market_stats
+from app.tools.market import budget_options, landed_cost, market_stats, to_usd
 from app.tools.web import web_search
 
 COUNTRY_NAMES = {"KR": "South Korea", "CN": "China", "AE": "UAE Dubai", "DE": "Germany", "US": "USA", "JP": "Japan"}
@@ -111,7 +112,7 @@ def find_price_in_results(results: list[dict], r: Request) -> dict | None:
               f"{COUNTRY_NAMES.get(r.from_country, r.from_country)} in these search results. "
               "Copy the number exactly as written. If there is no clear price for this car, return nulls.\n\n" + text)
     try:
-        found = llm.with_structured_output(ForeignPrice).invoke(prompt)
+        found = fast_llm.with_structured_output(ForeignPrice).invoke(prompt)
     except Exception:
         return None
     if not found.price or not found.currency or not found.url:
@@ -125,11 +126,18 @@ def find_price_in_results(results: list[dict], r: Request) -> dict | None:
 @agent_span("web")
 def web_agent(state: State) -> dict:
     r = Request(**state["request"])
-    query = " ".join(str(x) for x in (r.make, r.model, r.year_from, "price",
-                                       COUNTRY_SITES.get(r.from_country, ""),
-                                       COUNTRY_NAMES.get(r.from_country, "")) if x)
-    results = run_tool("web", web_search, {"query": query, "max_results": 6}, r.language)
-    found = find_price_in_results(results, r) if isinstance(results, list) and results else None
+    car = " ".join(str(x) for x in (r.make, r.model, r.year_from) if x)
+    queries = [f"{car} price {COUNTRY_NAMES.get(r.from_country, '')}",
+               f"{car} {COUNTRY_SITES.get(r.from_country, '')} used price"]
+    results: list[dict] = []
+    for query in queries:
+        batch = run_tool("web", web_search, {"query": query.strip(), "max_results": 8}, r.language)
+        if isinstance(batch, list):
+            results += [x for x in batch if x.get("url") not in {y.get("url") for y in results}]
+        found = extract_price(results, r.model, r.from_country, to_usd)
+        if found:
+            return {"results": {"web": found}}
+    found = find_price_in_results(results[:8], r) if results else None
     return {"results": {"web": found or {"error": "price_not_found"}}}
 
 
@@ -147,7 +155,10 @@ def compare_agent(state: State) -> dict:
     args = clean({"price": price, "currency": currency, "year": r.year_from, "price_source": source,
                   "engine_cc": r.engine_cc, "fuel": r.fuel or "petrol", "from_country": r.from_country,
                   "shipping_usd": r.shipping_usd, "model": r.model, "make": r.make})
-    return {"results": {"compare": run_tool("compare", landed_cost, args, r.language)}}
+    data = run_tool("compare", landed_cost, args, r.language)
+    if isinstance(data, dict) and "yetkazish" in str(data.get("error", "")):
+        data = {"error": "missing", "missing": ["shipping"]}
+    return {"results": {"compare": data}}
 
 
 def compact_facts(results: dict) -> dict:
@@ -169,7 +180,7 @@ def compact_facts(results: dict) -> dict:
     if w := results.get("web"):
         facts["foreign_price_search"] = w
     if hits := results.get("knowledge"):
-        facts["knowledge"] = [{"source": h["source"], "text": h["content"][:700]} for h in hits]
+        facts["knowledge"] = [{"source": h["source"], "text": h["content"][:550]} for h in hits[:2]]
     return facts
 
 
@@ -189,7 +200,7 @@ def writer_agent(state: State) -> dict:
     text = ""
     for attempt in range(2):
         try:
-            text = str(llm.invoke(messages).content).strip()
+            text = str(fast_llm.invoke(messages).content).strip()
         except Exception:
             text = ""
             break

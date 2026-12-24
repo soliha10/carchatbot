@@ -35,6 +35,8 @@ T = {
         "ask_price": "mashinaning xorijdagi narxi (masalan, 18 000 $ yoki 21 000 000 von)",
         "ask_year": "ishlab chiqarilgan yili",
         "ask_engine_cc": "dvigatel hajmi (masalan, 1.5 yoki 2.0 litr)",
+        "ask_shipping": "O'zbekistongacha yetkazib berish narxi (masalan, 2 000 $) — bu yo'nalish bo'yicha "
+                        "ishonchli ma'lumotim yo'q",
         "web_failed": "Xorijdagi narxni internetdan topa olmadim.",
         "and": "va",
     },
@@ -61,6 +63,8 @@ T = {
         "ask_price": "цена машины за рубежом (например, 18 000 $ или 21 000 000 вон)",
         "ask_year": "год выпуска",
         "ask_engine_cc": "объём двигателя (например, 1.5 или 2.0 л)",
+        "ask_shipping": "стоимость доставки до Узбекистана (например, 2 000 $) — надёжных данных по этому "
+                        "направлению у меня нет",
         "web_failed": "Не удалось найти цену за рубежом в интернете.",
         "and": "и",
     },
@@ -87,6 +91,8 @@ T = {
         "ask_price": "the car's price abroad (e.g. $18,000 or 21,000,000 won)",
         "ask_year": "the model year",
         "ask_engine_cc": "the engine size (e.g. 1.5 or 2.0 L)",
+        "ask_shipping": "the shipping cost to Uzbekistan (e.g. $2,000) — I don't have reliable data for this "
+                        "route",
         "web_failed": "I couldn't find the price abroad online.",
         "and": "and",
     },
