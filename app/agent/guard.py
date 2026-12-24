@@ -34,20 +34,52 @@ def current_turn(messages: list) -> tuple[HumanMessage | None, list]:
     return None, messages
 
 
+PERCENT_RE = re.compile(r"(\d+(?:[.,]\d+)?)(?:\s*[-–]\s*(\d+(?:[.,]\d+)?))?\s*(?:%|foiz|процент|percent)", re.I)
+
+
+def percent_numbers(text: str) -> set[str]:
+    found = set()
+    for m in PERCENT_RE.finditer(text):
+        for g in m.groups():
+            if g:
+                found.add(g.replace(",", ".").split(".")[0])
+    return found
+
+
 def unsupported_numbers(answer: str, allowed_text: str) -> list[str]:
     allowed = numbers_in(allowed_text)
     bad = []
     for n in numbers_in(answer):
         if n.isdigit() and int(n) >= MIN_CHECKED and n not in allowed:
             bad.append(n)
+    for n in percent_numbers(answer):
+        if n not in allowed and n not in bad:
+            bad.append(n)
     return sorted(bad)
 
 
-def redact(answer: str, bad: list[str]) -> str:
+CAR_NAMES = [
+    "toyota", "honda", "mazda", "nissan", "mitsubishi", "subaru", "lexus", "suzuki", "bmw", "mercedes",
+    "audi", "volkswagen", "skoda", "renault", "peugeot", "ford", "tesla", "kia", "hyundai", "chevrolet",
+    "daewoo", "lada", "byd", "chery", "haval", "geely", "changan", "jac", "zeekr", "li auto", "leapmotor",
+    "corolla", "camry", "rav4", "prius", "mazda3", "cx-5", "passat", "lancer", "outlander", "x-trail",
+    "qashqai",
+]
+CAR_RE = re.compile(r"(?<![\w-])(" + "|".join(re.escape(n) for n in CAR_NAMES) + r")(?![\w-])", re.I)
+
+
+def unsupported_cars(answer: str, allowed_text: str) -> list[str]:
+    allowed = allowed_text.lower()
+    return sorted({m.group(1).lower() for m in CAR_RE.finditer(answer) if m.group(1).lower() not in allowed})
+
+
+def redact(answer: str, bad: list[str], bad_cars: list[str] | None = None) -> str:
     bad_set = set(bad)
+    car_set = set(bad_cars or [])
 
     def clean(fragment: str) -> bool:
-        return not (numbers_in(fragment) & bad_set)
+        cars = {m.group(1).lower() for m in CAR_RE.finditer(fragment)}
+        return not (numbers_in(fragment) & bad_set) and not (cars & car_set)
 
     kept = []
     for line in answer.splitlines():
@@ -90,18 +122,20 @@ class GroundingGuard(AgentMiddleware):
             return None
         tool_text = " ".join(str(m.content) for m in turn if isinstance(m, ToolMessage))
         args_text = " ".join(json.dumps(c["args"]) for m in turn if isinstance(m, AIMessage) for c in m.tool_calls)
-        bad = unsupported_numbers(str(last.content), f"{user.content} {tool_text} {args_text}")
+        allowed = f"{user.content} {tool_text} {args_text}"
+        bad = unsupported_numbers(str(last.content), allowed)
+        bad_cars = unsupported_cars(str(last.content), allowed)
         called = {c["name"] for m in turn if isinstance(m, AIMessage) for c in m.tool_calls}
         invented_customs = ("foreign market:" in str(user.content) and "landed_cost" not in called
                             and bool(CUSTOMS_RE.search(str(last.content))))
-        if not bad and not invented_customs:
+        if not bad and not bad_cars and not invented_customs:
             return None
 
         retries = sum(1 for m in turn if isinstance(m, HumanMessage) and str(m.content).startswith(GUARD_TAG))
         if retries >= MAX_RETRIES:
             if invented_customs:
                 return {"messages": [AIMessage(id=last.id, content=FALLBACK[reply_language(str(user.content))])]}
-            text = redact(str(last.content), bad)
+            text = redact(str(last.content), bad, bad_cars)
             if len(text) < MIN_KEPT_CHARS:
                 text = FALLBACK[reply_language(str(user.content))]
             return {"messages": [AIMessage(id=last.id, content=text)]}
@@ -113,6 +147,9 @@ class GroundingGuard(AgentMiddleware):
             problems.append(f"These numbers are not in any tool result: {', '.join(bad)}. Remove them or get "
                             "them from a tool (for a foreign price use web_search; if no price is found, say "
                             "so and ask the user).")
+        if bad_cars:
+            problems.append(f"These car names are not in any tool result: {', '.join(bad_cars)}. Mention only "
+                            "cars returned by the tools.")
         note = (f"{GUARD_TAG} Your answer was not shown to the user. " + " ".join(problems) +
                 " Never estimate or compute numbers yourself. Then write the final answer again, "
                 "in the same language, without mentioning this check.")

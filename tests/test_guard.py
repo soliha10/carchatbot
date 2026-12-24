@@ -61,3 +61,17 @@ def test_customs_without_landed_cost_is_rejected():
     retry = HumanMessage(f"{GUARD_TAG} retry")
     out = run([user, search, found, answer, retry, answer])
     assert out["messages"][0].content == FALLBACK["uz"]
+
+
+def test_invented_percentages_are_flagged():
+    from app.agent.guard import unsupported_numbers
+    assert unsupported_numbers("15-20% arzonroq e'lonlarni qidiring", '{"median": 8550}') == ["15", "20"]
+    assert unsupported_numbers("QQS 12%", '{"vat_pct": 12}') == []
+
+
+def test_invented_car_names_are_flagged():
+    from app.agent.guard import redact, unsupported_cars
+    tools = '[{"make": "Chevrolet", "model": "Gentra", "median_usd": 9200}]'
+    answer = "Chevrolet Gentra yaxshi tanlov. Toyota Corolla ham bor."
+    assert unsupported_cars(answer, tools) == ["corolla", "toyota"]
+    assert redact(answer, [], ["toyota", "corolla"]) == "Chevrolet Gentra yaxshi tanlov."
