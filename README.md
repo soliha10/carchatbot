@@ -5,6 +5,7 @@ O'zbekiston avtomobil bozori bo'yicha AI agent:
 - lokal narxlar statistikasi va e'lonlar (OLX.uz, Avtoelon.uz, ~4 000 e'lon);
 - xorijdan olib kelishning to'liq narxi (boj, QQS, utilizatsiya yig'imi, yetkazish, ro'yxatga olish) va lokal bozor bilan solishtirish;
 - byudjet bo'yicha tavsiya, modellar haqida bilimlar bazasi (RAG), internetdan qidiruv;
+- 3 tilli oddiy interfeys (o'zbek, rus, ingliz): tez tugmalar, misollar, mobil ekranga moslashgan;
 - VIN bo'yicha mashina ma'lumoti (NHTSA vPIC), narx taqsimoti grafigi, suhbat xotirasi ("2021 yilgisi-chi?").
 
 Faqat open-source va bepul vositalar: Ollama (Qwen3 4B Instruct, bge-m3), PostgreSQL + pgvector, SearXNG, LangChain/LangGraph, Gradio.
