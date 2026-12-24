@@ -88,3 +88,21 @@ def test_finder_summary_mentions_hidden_suspicious_offers():
                       "city": "Ташкент"}], "total_matches": 466, "suspicious_hidden": 1}
     text = summaries.finder_summary(r, data, "uz")
     assert "466 ta e'lon" in text and "29% arzon" in text and "Toshkent" in text and "1 ta e'lon" in text
+
+
+@pytest.mark.parametrize("text", ["menga hozirgi cobalt narxalarining eng arzoni qaysi viloyatda ekanini topib ber",
+                                  "В каком городе дешевле всего Gentra?", "Where is the cheapest Malibu?"])
+def test_region_requests(text):
+    r = parse_request(text)
+    assert r.intent == "regions" and r.model and r.city is None
+
+
+def test_regions_summary_names_cheapest_city():
+    r = parse_request("Cobalt qaysi viloyatda arzon?")
+    data = {"make": "Chevrolet", "model": "Cobalt", "min_listings": 3,
+            "regions": [{"city": "Фергана", "n": 3, "median": 6200, "min": 6100},
+                        {"city": "Ташкент", "n": 121, "median": 9700, "min": 5400}],
+            "cheapest_listing": {"city": "Андижан", "price": 4700}}
+    text = summaries.regions_summary(r, data, "uz")
+    assert "**Farg'ona**" in text and "6 200 $" in text and "3 500 $" in text and "Andijon" in text
+    assert "yilni ham" in text

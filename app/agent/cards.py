@@ -7,17 +7,21 @@ CYR_TO_LAT = dict(zip("абвгдеёжзийклмнопрстуфхцчшщъ�
                        "t", "u", "f", "x", "ts", "ch", "sh", "sh", "", "i", "", "e", "yu", "ya", "o'", "q", "g'", "h"]))
 
 
+def capitalize(text: str) -> str:
+    return " ".join(w[:1].upper() + w[1:] for w in text.split())
+
+
 def local_city(city: str | None, language: str) -> str:
     if not city:
         return "—"
     aliases = CITY_ALIASES.get(city.lower(), [])
     if language == "uz" and aliases:
-        return aliases[0].title()
+        return capitalize(aliases[0])
     if language == "en" and len(aliases) > 1:
-        return aliases[1].title()
+        return capitalize(aliases[1])
     if language in ("uz", "en"):
-        return "".join(CYR_TO_LAT.get(ch.lower(), ch) for ch in city).title()
-    return city.title()
+        return capitalize("".join(CYR_TO_LAT.get(ch.lower(), ch) for ch in city))
+    return capitalize(city)
 
 LABELS = {
     "uz": {
@@ -219,6 +223,31 @@ FINDER = {
 }
 
 
+REGIONS = {
+    "uz": {"title": "Shaharlar bo'yicha narx", "city": "Shahar", "avg": "O'rtacha narx", "min": "Eng arzon e'lon",
+           "n": "E'lonlar", "years": "Yillar", "none": "Shaharlar bo'yicha solishtirish uchun e'lonlar yetarli emas."},
+    "ru": {"title": "Цены по городам", "city": "Город", "avg": "Средняя цена", "min": "Самое дешёвое",
+           "n": "Объявл.", "years": "Годы", "none": "Недостаточно объявлений для сравнения по городам."},
+    "en": {"title": "Prices by city", "city": "City", "avg": "Average price", "min": "Cheapest listing",
+           "n": "Listings", "years": "Years", "none": "Not enough listings to compare cities."},
+}
+
+
+def region_card(data: dict, language: str) -> str:
+    f = REGIONS[language]
+    head = f"#### {f['title']} · {data.get('make') or ''} {data.get('model') or ''}".rstrip()
+    regions = data.get("regions") or []
+    if not regions:
+        return f"{head}\n{f['none']}"
+    meta = f"<sub>{f['years']}: {data['years']}</sub>\n" if data.get("years") else ""
+    lines = [head, meta, f"| # | {f['city']} | {f['avg']} | {f['min']} | {f['n']} |", "|---:|---|---:|---:|---:|"]
+    for i, r in enumerate(regions, 1):
+        place = "🏆" if i == 1 else str(i)
+        avg = f"**{usd(r['median'])}**" if i == 1 else usd(r["median"])
+        lines.append(f"| {place} | {local_city(r['city'], language)} | {avg} | {usd(r['min'])} | {r['n']} |")
+    return "\n".join(lines)
+
+
 def deal_label(pct: int, f: dict) -> str:
     if pct >= 5:
         return f"🟢 {pct}% {f['below']}"
@@ -274,4 +303,6 @@ def render_card(tool: str, content: str, language: str) -> str | None:
         return vin_card(data, language)
     if tool == "car_finder" and isinstance(data, dict):
         return finder_card(data, language)
+    if tool == "region_prices" and isinstance(data, dict):
+        return region_card(data, language)
     return None

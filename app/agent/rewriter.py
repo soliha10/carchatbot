@@ -34,6 +34,10 @@ BUDGET_WORDS_RE = re.compile(
     r"|nima ol|qanday mashina ol|what can i buy|что купить|что взять",
     re.I,
 )
+REGION_RE = re.compile(
+    r"qaysi\s+(viloyat|shahar|hudud|joy|region)|qayer(da|dan|ga)\b|viloyatlar|shaharlar(da|ga|i)?\b"
+    r"|в\s+как(ом|ой|их)\s+(город|регион|област)|где\s+(дешевл|выгодн|дешев)|по\s+(городам|регионам|област)"
+    r"|which\s+(city|region|province|cities|regions)|where\b.*\b(cheap|buy|best)|by\s+(city|region)", re.I)
 LISTING_WORDS_RE = re.compile(
     r"e['ʻ‘’`]?lon|ko['ʻ‘’`]rsat|sotuvdagi|listing|offers?\b|show me|объявлен|покажи|предложени", re.I)
 PRICE_WORDS_RE = re.compile(
@@ -131,6 +135,7 @@ class Request(BaseModel):
             "listings": ["search_listings"],
             "price": ["market_stats"],
             "find": ["car_finder"],
+            "regions": ["region_prices"],
             "advice": ["knowledge_search"],
         }.get(self.intent or "", [])
 
@@ -258,6 +263,8 @@ def detect_intent(text: str, has_model: bool, budget: int | None, country: str |
         return "budget"
     if country:
         return "import"
+    if has_model and REGION_RE.search(text):
+        return "regions"
     if LISTING_WORDS_RE.search(text):
         return "listings"
     if ADVICE_WORDS_RE.search(text) and not (has_model and PRICE_WORDS_RE.search(text)):

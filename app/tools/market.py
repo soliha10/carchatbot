@@ -183,7 +183,8 @@ def local_stats(model: str, make: str | None, year_from: int | None, year_to: in
     if not row["n"]:
         return {"n": 0, "model": model, "warning": "Bazada bu filtr bo'yicha e'lon topilmadi."}
     result = {k: round(v) if isinstance(v, float) else v for k, v in row.items()}
-    result["years"] = f"{year_from or '...'}-{year_to or '...'}"
+    if year_from or year_to:
+        result["years"] = str(year_from) if year_from == year_to else f"{year_from or '…'}–{year_to or '…'}"
     if row["n"] >= 10:
         result["distribution"] = price_distribution(dict(
             make=make, model=model, model_l=model.lower(), yf=year_from, yt=year_to, tr=transmission, city=city))
@@ -259,6 +260,55 @@ def market_stats(model: str, make: str | None = None, year_from: int | None = No
                  year_to: int | None = None, transmission: str | None = None,
                  city: str | None = None) -> dict:
     return local_stats(model, make, year_from, year_to, transmission, city)
+
+
+MIN_REGION_LISTINGS = 3
+MAX_REGIONS = 10
+
+REGION_SQL = """
+SELECT l.city, count(*) AS n,
+       percentile_cont(0.5) WITHIN GROUP (ORDER BY l.price_usd) AS median,
+       min(l.price_usd)::float AS min,
+       min(m.make) AS make,
+       min(m.model) AS model
+FROM listings l
+JOIN car_models m ON m.id = l.model_id
+WHERE l.is_active AND coalesce(l.city, '') <> ''
+  AND (%(make)s::text IS NULL OR m.make ILIKE %(make)s::text)
+  AND (m.model ILIKE %(model)s OR %(model_l)s = ANY(m.aliases))
+  AND (%(yf)s::int IS NULL OR l.year >= %(yf)s::int)
+  AND (%(yt)s::int IS NULL OR l.year <= %(yt)s::int)
+  AND (%(tr)s::text IS NULL OR l.transmission = %(tr)s::text)
+GROUP BY l.city
+"""
+
+
+def regional_prices(model: str, make: str | None = None, year_from: int | None = None, year_to: int | None = None,
+                    transmission: str | None = None) -> dict:
+    make, model = resolve_model(model, make)
+    params = dict(make=make, model=model, model_l=model.lower(), yf=year_from, yt=year_to, tr=transmission)
+    with get_pool().connection() as conn:
+        rows = conn.execute(REGION_SQL, params).fetchall()
+    enough = sorted((r for r in rows if r["n"] >= MIN_REGION_LISTINGS), key=lambda r: r["median"])
+    regions = [{"city": r["city"], "n": r["n"], "median": round(r["median"]), "min": round(r["min"])}
+               for r in enough[:MAX_REGIONS]]
+    cheapest = min(rows, key=lambda r: r["min"]) if rows else None
+    result = {"make": rows[0]["make"] if rows else make, "model": rows[0]["model"] if rows else model,
+              "regions": regions, "total": sum(r["n"] for r in rows), "cities": len(rows),
+              "skipped": len(rows) - len(enough), "min_listings": MIN_REGION_LISTINGS}
+    if cheapest:
+        result["cheapest_listing"] = {"city": cheapest["city"], "price": round(cheapest["min"])}
+    if year_from or year_to:
+        result["years"] = str(year_from) if year_from == year_to else f"{year_from or '…'}–{year_to or '…'}"
+    return result
+
+
+@tool(description=(
+    "Shaharlar/viloyatlar bo'yicha model narxini solishtiradi: har bir shahar uchun o'rtacha narx, eng arzon e'lon "
+    "va e'lonlar soni, arzondan qimmatga tartiblangan. 'Qaysi viloyatda arzon' kabi savollar uchun."))
+def region_prices(model: str, make: str | None = None, year_from: int | None = None, year_to: int | None = None,
+                  transmission: str | None = None) -> dict:
+    return regional_prices(model, make, year_from, year_to, transmission)
 
 
 BUDGET_SQL = """

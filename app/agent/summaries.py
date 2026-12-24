@@ -46,6 +46,13 @@ T = {
         "find_suspicious": "Yana {n} ta e'lon bozordan juda arzon bo'lgani uchun ko'rsatilmadi — bunday "
                            "e'lonlarda aldov yoki xato bo'lishi mumkin.",
         "find_tip": "Maslahat: tanlaganingizni ustaga ko'rsating va hujjatlarini tekshiring.",
+        "regions": "**{car}** o'rtacha narxi eng past shahar — **{city}**: o'rtacha **{price}** ({n} ta e'lon).",
+        "regions_top": "Eng qimmati — {city} ({price}), farq {diff}.",
+        "regions_one": "Yetarli e'lon faqat bitta shaharda bor — **{city}**: o'rtacha **{price}** ({n} ta e'lon).",
+        "regions_none": "{car} bo'yicha shaharlarni solishtirish uchun e'lonlar yetarli emas.",
+        "regions_cheapest": "Eng arzon bitta e'lon: {price} ({city}).",
+        "regions_note": "Kamida {min} ta e'lon bor shaharlar solishtirildi.",
+        "regions_years": "Narx yil va holatga qarab ko'p farq qiladi — yilni ham yozsangiz, solishtirish aniqroq bo'ladi.",
         "and": "va",
     },
     "ru": {
@@ -82,6 +89,13 @@ T = {
         "find_suspicious": "Ещё {n} объявл. не показаны: они слишком дешевле рынка, это может быть обман или "
                            "ошибка.",
         "find_tip": "Совет: покажите выбранную машину мастеру и проверьте документы.",
+        "regions": "Дешевле всего **{car}** в городе **{city}**: в среднем **{price}** ({n} объявл.).",
+        "regions_top": "Дороже всего — {city} ({price}), разница {diff}.",
+        "regions_one": "Достаточно объявлений только в одном городе — **{city}**: в среднем **{price}** ({n} объявл.).",
+        "regions_none": "Недостаточно объявлений {car}, чтобы сравнить города.",
+        "regions_cheapest": "Самое дешёвое объявление: {price} ({city}).",
+        "regions_note": "Сравнивались города, где не меньше {min} объявлений.",
+        "regions_years": "Цена сильно зависит от года и состояния — укажите год, и сравнение будет точнее.",
         "and": "и",
     },
     "en": {
@@ -118,6 +132,13 @@ T = {
         "find_suspicious": "{n} more listings were hidden because they are far below market — these are often "
                            "scams or mistakes.",
         "find_tip": "Tip: have a mechanic check the car and verify the documents.",
+        "regions": "The **{car}** is cheapest in **{city}**: **{price}** on average ({n} listings).",
+        "regions_top": "Most expensive: {city} ({price}), a difference of {diff}.",
+        "regions_one": "Only one city has enough listings — **{city}**: **{price}** on average ({n} listings).",
+        "regions_none": "There aren't enough {car} listings to compare cities.",
+        "regions_cheapest": "Cheapest single listing: {price} ({city}).",
+        "regions_note": "Only cities with at least {min} listings were compared.",
+        "regions_years": "Prices depend a lot on year and condition — add a year for a fairer comparison.",
         "and": "and",
     },
 }
@@ -153,15 +174,19 @@ def transliterate(text: str) -> str:
                    for ch in text)
 
 
+def capitalize(text: str) -> str:
+    return " ".join(w[:1].upper() + w[1:] for w in text.split())
+
+
 def city_name(city: str, language: str) -> str:
     aliases = CITY_ALIASES.get(city.lower(), [])
     if language == "uz" and aliases:
-        return aliases[0].title()
+        return capitalize(aliases[0])
     if language == "en" and len(aliases) > 1:
-        return aliases[1].title()
+        return capitalize(aliases[1])
     if language in ("uz", "en"):
-        return transliterate(city).title()
-    return city.title()
+        return capitalize(transliterate(city))
+    return city
 
 
 def car_name(request, language: str, data: dict | None = None) -> str:
@@ -261,7 +286,35 @@ def finder_summary(request, data: dict, language: str) -> str:
     return " ".join(parts)
 
 
+def regions_summary(request, data: dict, language: str, derived: list | None = None) -> str:
+    t = T[language]
+    car = " ".join(x for x in (data.get("make"), data.get("model")) if x) or car_name(request, language)
+    regions = data.get("regions") or []
+    if not regions:
+        return t["regions_none"].format(car=car)
+    low = regions[0]
+    if len(regions) == 1:
+        parts = [t["regions_one"].format(city=city_name(low["city"], language), price=money(low["median"]), n=low["n"])]
+    else:
+        high = regions[-1]
+        diff = money(high["median"] - low["median"])
+        if derived is not None:
+            derived.append(diff)
+        parts = [t["regions"].format(car=car, city=city_name(low["city"], language), price=money(low["median"]),
+                                     n=low["n"]),
+                 t["regions_top"].format(city=city_name(high["city"], language), price=money(high["median"]),
+                                         diff=diff)]
+    if cheap := data.get("cheapest_listing"):
+        parts.append(t["regions_cheapest"].format(price=money(cheap["price"]), city=city_name(cheap["city"], language)))
+    parts.append(t["regions_note"].format(min=data.get("min_listings", 3)))
+    if not data.get("years"):
+        parts.append(t["regions_years"])
+    return " ".join(parts)
+
+
 def summarize(request, results: dict, language: str, derived: list | None = None) -> str | None:
+    if request.intent == "regions" and isinstance(results.get("regions"), dict):
+        return regions_summary(request, results["regions"], language, derived)
     if request.intent == "find" and "finder" in results:
         return finder_summary(request, results["finder"], language)
     if request.intent == "price" and "market" in results:

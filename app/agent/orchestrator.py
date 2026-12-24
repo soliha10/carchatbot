@@ -16,14 +16,14 @@ from app.agent.price_extract import extract_price
 from app.llm import fast_llm
 from app.tools.knowledge import hybrid_search
 from app.tools.listings import search_listings
-from app.tools.market import budget_options, landed_cost, market_stats, to_usd
+from app.tools.market import budget_options, landed_cost, market_stats, region_prices, to_usd
 from app.tools.finder import car_finder
 from app.tools.images import car_image
 from app.tools.web import web_search
 
 COUNTRY_NAMES = {"KR": "South Korea", "CN": "China", "AE": "UAE Dubai", "DE": "Germany", "US": "USA", "JP": "Japan"}
 COUNTRY_SITES = {"KR": "encar", "CN": "dongchedi", "AE": "dubizzle", "DE": "mobile.de", "US": "cars.com", "JP": ""}
-ORCHESTRATED = {"price", "listings", "budget", "import", "advice", "find"}
+ORCHESTRATED = {"price", "listings", "budget", "import", "advice", "find", "regions"}
 
 
 def merge(a: dict, b: dict) -> dict:
@@ -88,6 +88,9 @@ def local_agent(state: State) -> dict:
         return {"results": {"budget": data}}
     base = clean({"model": r.model, "make": r.make, "year_from": r.year_from, "year_to": r.year_to,
                   "transmission": r.transmission, "city": r.city})
+    if r.intent == "regions":
+        args = clean({k: v for k, v in base.items() if k != "city"})
+        return {"results": {"regions": run_tool("local", region_prices, args, r.language)}}
     if r.intent == "listings":
         data = run_tool("local", search_listings, {**base, "max_price_usd": r.budget_usd, "limit": 8}
                         if r.budget_usd else {**base, "limit": 8}, r.language)
@@ -277,7 +280,7 @@ def can_orchestrate(request: Request) -> bool:
 def run(request: Request, user_text: str, past: list | None = None, previous_question: str | None = None):
     state = {"request": request.model_dump(), "user_text": user_text, "history": past or [],
              "previous_question": previous_question, "results": {}}
-    if request.model and request.intent in ("price", "listings", "import", "advice"):
+    if request.model and request.intent in ("price", "listings", "import", "advice", "regions"):
         if image := car_image(request.make, request.model):
             yield {"type": "card", "tool": "image", "markdown": image_card(image, request.language), "position": "top"}
     for event in GRAPH.stream(state, stream_mode="custom"):
