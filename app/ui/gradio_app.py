@@ -232,7 +232,7 @@ def switch_language(lang: str, session: str | None, request: gr.Request):
         lang,
         problems_html(lang),
         gr.update(placeholder=empty_state(lang), examples=suggestions(lang)),
-        gr.update(placeholder=t["placeholder"]),
+        gr.update(placeholder=t["placeholder"], label=t["ask_label"]),
         gr.update(value=f"＋  {t['new_chat']}"),
         f"<sub>{t['disclaimer']}</sub>",
         gr.update(label=t["details"]),
@@ -300,12 +300,12 @@ with gr.Blocks(title="CarBot", fill_height=True, fill_width=True) as demo:
         alert = gr.HTML(elem_id="alert")
 
         chatbot = gr.Chatbot(
-            value=[], elem_id="chat", show_label=False, layout="bubble", buttons=[],
+            value=[], label="CarBot", elem_id="chat", show_label=False, layout="bubble", buttons=[],
             avatar_images=(None, str(BOT_AVATAR)), feedback_options=("Like", "Dislike"),
             placeholder=empty_state("uz"), examples=suggestions("uz"), scale=1, height="100%",
         )
 
-        ask = gr.Textbox(placeholder=TEXT["uz"]["placeholder"], show_label=False, container=False, lines=1,
+        ask = gr.Textbox(placeholder=TEXT["uz"]["placeholder"], label=TEXT["uz"]["ask_label"], show_label=False, container=False, lines=1,
                          max_lines=6, autofocus=True, submit_btn=True, stop_btn=False, elem_id="ask")
         disclaimer = gr.Markdown(f"<sub>{TEXT['uz']['disclaimer']}</sub>", elem_id="disclaimer")
 
