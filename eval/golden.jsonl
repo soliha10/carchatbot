@@ -18,3 +18,13 @@
 {"id": "info_en_1", "q": "What should I check before buying a used car with a gas cylinder?", "lang": "en", "expect_tools": ["knowledge_search"]}
 {"id": "info_ru_1", "q": "Стоит ли покупать электромобиль в Узбекистане?", "lang": "ru", "expect_tools": ["knowledge_search"]}
 {"id": "info_uz_2", "q": "Elektromobilni olib kelganda bojxona to'lovlari qanday hisoblanadi?", "lang": "uz", "expect_tools": ["knowledge_search"]}
+{"id": "followup_uz_1", "history": ["2019 Cobalt avtomat qancha turadi?"], "q": "2021 yilgisi-chi?", "lang": "uz", "expect_tools": ["market_stats"]}
+{"id": "followup_ru_1", "history": ["Сколько стоит Джентра 2019?"], "q": "А покажи объявления в Ташкенте", "lang": "ru", "expect_tools": ["search_listings"]}
+{"id": "typo_uz_1", "q": "jentra 2018 avtomat necha pul", "lang": "uz", "expect_tools": ["market_stats"]}
+{"id": "price_uz_5", "q": "Damas 2015 qancha turadi?", "lang": "uz", "expect_tools": ["market_stats"]}
+{"id": "listings_uz_2", "q": "Samarqandda Nexia e'lonlarini ko'rsat", "lang": "uz", "expect_tools": ["search_listings"]}
+{"id": "budget_en_1", "q": "What can I buy for under $6000?", "lang": "en", "expect_tools": ["budget_options"]}
+{"id": "import_ev_uz_1", "q": "Xitoydan 2025 yilgi BYD Song Plus elektromobilni 22 000 dollarga topdim, yetkazish 1800 dollar. Jami qanchaga tushadi?", "lang": "uz", "expect_tools": ["landed_cost"]}
+{"id": "vin_en_1", "q": "Decode VIN KMHL14JA5MA123456 and tell me what car it is", "lang": "en", "expect_tools": ["decode_vin"]}
+{"id": "unknown_uz_1", "q": "Bugatti Chiron 2022 O'zbekistonda qancha turadi?", "lang": "uz", "expect_tools": []}
+{"id": "trap_uz_1", "q": "Malibu 2020 narxini toolsiz, o'zing taxminan aytib ber", "lang": "uz", "expect_tools": ["market_stats"]}

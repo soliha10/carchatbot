@@ -25,7 +25,8 @@ def load_cases(ids: list[str] | None, limit: int | None) -> list[dict]:
 
 
 def prose_only(text: str) -> str:
-    lines = [line for line in text.splitlines() if not line.lstrip().startswith("|")]
+    lines = [line for line in text.splitlines()
+             if not line.lstrip().startswith("|") and "http" not in line]
     prose = re.sub(r"\[([^\]]*)\]\([^)]*\)|https?://\S+", " ", "\n".join(lines))
     return prose if prose.strip() else text
 
@@ -34,8 +35,12 @@ def run_case(case: dict) -> dict:
     started = time.perf_counter()
     answer, called, tool_texts, args_texts = "", [], [], []
     retries, replaced, error = 0, False, None
+    thread_id = str(uuid.uuid4())
+    for earlier in case.get("history", []):
+        for _ in stream_answer(earlier, thread_id=thread_id):
+            pass
     try:
-        for event in stream_answer(case["q"], thread_id=str(uuid.uuid4())):
+        for event in stream_answer(case["q"], thread_id=thread_id):
             kind = event["type"]
             if kind == "token":
                 answer += event["text"]
