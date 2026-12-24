@@ -9,6 +9,7 @@ from pathlib import Path
 import gradio as gr
 
 from app.agent.agent import stream_answer
+from app.agent.memory import forget
 from app.health import snapshot
 from app.llm import warm_up
 from app.ui.style import CSS, THEME
@@ -200,7 +201,8 @@ def switch_language(lang: str):
     )
 
 
-def new_chat():
+def new_chat(session: str):
+    forget(session)
     return [], str(uuid.uuid4()), ""
 
 
@@ -247,7 +249,7 @@ with gr.Blocks(title="CarBot", fill_height=True, fill_width=True) as demo:
     ask.stop(lambda: idle, outputs=ask, cancels=[submit_event, example_event], show_progress="hidden")
 
     free = {"concurrency_limit": None, "show_progress": "hidden"}
-    new.click(new_chat, outputs=[chatbot, session_id, ask], cancels=[submit_event, example_event], **free).then(
+    new.click(new_chat, inputs=session_id, outputs=[chatbot, session_id, ask], cancels=[submit_event, example_event], **free).then(
         lambda: idle, outputs=ask, **free)
     chatbot.like(save_feedback, inputs=[session_id, lang], **free)
     language.change(switch_language, inputs=language,

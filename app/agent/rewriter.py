@@ -333,6 +333,15 @@ def is_followup(text: str, intent: str | None) -> bool:
 
 
 def apply_followup(request: Request, previous: Request | None, text: str) -> Request:
+    if (previous is not None and previous.intent == "advice" and request.intent is None and not request.model
+            and not request.budget_usd and not request.from_country):
+        data = request.model_dump()
+        data.update(intent="advice", followup=True, make=previous.make, model=previous.model)
+        return Request(**data)
+    return carry_car(request, previous, text)
+
+
+def carry_car(request: Request, previous: Request | None, text: str) -> Request:
     if previous is None or request.model or not previous.model or request.budget_usd \
             or not is_followup(text, request.intent):
         return request

@@ -8,12 +8,12 @@ from functools import lru_cache
 
 from langchain.agents import create_agent
 from langchain_core.messages import AIMessage, AIMessageChunk, HumanMessage, ToolMessage
-from langgraph.checkpoint.memory import InMemorySaver
 
 from app.agent.cards import render_card
 from app.agent.guard import GUARD_TAG, GroundingGuard
 from app.agent.orchestrator import can_orchestrate
 from app.agent.orchestrator import run as orchestrate
+from app.agent.memory import clean_output, history, last_user_message, remember
 from app.agent.prompts import SYSTEM_PROMPT
 from app.context import CarContext
 from app.agent.rewriter import Request, apply_followup, apply_vin, parse_request
@@ -48,12 +48,33 @@ LAST_REQUEST: dict[str, Request] = {}
 def get_agent():
     return create_agent(llm, tools=TOOLS,
                         system_prompt=SYSTEM_PROMPT.format(today=date.today().isoformat()),
-                        middleware=[GroundingGuard()], context_schema=CarContext,
-                        checkpointer=InMemorySaver())
+                        middleware=[GroundingGuard()], context_schema=CarContext)
 
 
 def stream_answer(user_text: str, thread_id: str, ui_language: str = "uz") -> Iterator[dict]:
+    answer_text = ""
+    for event in _stream(user_text, thread_id, ui_language):
+        kind = event["type"]
+        if kind == "token":
+            answer_text += event["text"]
+        elif kind == "replace":
+            answer_text = event["text"]
+        elif kind == "retry":
+            answer_text = ""
+        elif kind == "done":
+            cleaned = clean_output(answer_text)
+            if cleaned != answer_text:
+                yield {"type": "replace", "text": cleaned}
+                answer_text = cleaned
+            remember(thread_id, "user", user_text)
+            remember(thread_id, "assistant", answer_text)
+        yield event
+
+
+def _stream(user_text: str, thread_id: str, ui_language: str = "uz") -> Iterator[dict]:
     started = time.perf_counter()
+    previous_question = last_user_message(thread_id)
+    past = history(thread_id)
     request = apply_followup(parse_request(user_text, ui_language), LAST_REQUEST.get(thread_id), user_text)
     vin_result = None
     if request.vin:
@@ -68,7 +89,7 @@ def stream_answer(user_text: str, thread_id: str, ui_language: str = "uz") -> It
     if can_orchestrate(request):
         yield {"type": "request", "request": request.model_dump(exclude_none=True)}
         try:
-            yield from orchestrate(request, user_text)
+            yield from orchestrate(request, user_text, past, previous_question if request.followup else None)
         except Exception as e:
             name = type(e).__name__
             text = DB_DOWN_TEXT if name in DB_ERRORS else ERROR_TEXT
@@ -76,7 +97,7 @@ def stream_answer(user_text: str, thread_id: str, ui_language: str = "uz") -> It
         yield {"type": "done", "seconds": round(time.perf_counter() - started, 1)}
         return
     yield {"type": "request", "request": request.model_dump(exclude_none=True)}
-    config = {"configurable": {"thread_id": thread_id}, "recursion_limit": RECURSION_LIMIT}
+    config = {"recursion_limit": RECURSION_LIMIT}
     content = f"{request.hint()}\n{user_text}"
     if vin_result is not None:
         content += f"\n\n[decode_vin result — already shown to the user]\n{json.dumps(vin_result, ensure_ascii=False)}"
@@ -123,7 +144,7 @@ def stream_answer(user_text: str, thread_id: str, ui_language: str = "uz") -> It
     try:
         context = CarContext(make=request.make, model=request.model, language=request.language,
                              engine_cc=request.engine_cc, from_country=request.from_country)
-        for mode, data in get_agent().stream({"messages": [message]}, config=config, context=context,
+        for mode, data in get_agent().stream({"messages": [*past, message]}, config=config, context=context,
                                              stream_mode=["messages", "updates"]):
             if mode == "messages":
                 chunk, meta = data

@@ -1,4 +1,4 @@
-# CarBot eval — 20261224-1654
+# CarBot eval — 20261224-1705
 
 Model: `gemma4:e2b-it-qat` · savollar: 34
 
@@ -10,11 +10,11 @@ Model: `gemma4:e2b-it-qat` · savollar: 34
 | To'qilgan raqam (yakuniy javobda) | 0% | ≈ 0% |
 | Guard tahrir qilgan javoblar | 1 | — |
 | Xatolar | 0 | 0 |
-| Kechikish p50 / p95 | 0.0 s / 26.9 s | — |
+| Kechikish p50 / p95 | 0.0 s / 15.1 s | — |
 
 | ID | Tool | Til | Guard | s | Chaqirilgan toollar |
 |---|---|---|---|---|---|
-| price_uz_1 | ✅ | ✅ | — | 0.2 | market_stats |
+| price_uz_1 | ✅ | ✅ | — | 0.6 | market_stats |
 | price_uz_2 | ✅ | ✅ | — | 0.0 | market_stats |
 | price_uz_3 | ✅ | ✅ | — | 0.0 | market_stats |
 | price_uz_4 | ✅ | ✅ | — | 0.0 | market_stats |
@@ -29,11 +29,11 @@ Model: `gemma4:e2b-it-qat` · savollar: 34
 | import_uz_1 | ✅ | ✅ | — | 0.0 | landed_cost |
 | import_ru_1 | ✅ | ✅ | — | 0.1 | landed_cost |
 | import_en_1 | ✅ | ✅ | — | 0.0 | landed_cost |
-| import_web_uz_1 | ✅ | ✅ | — | 1.3 | web_search, landed_cost |
-| info_uz_1 | ✅ | ✅ | — | 11.5 | knowledge_search |
-| info_en_1 | ✅ | ✅ | — | 27.6 | knowledge_search |
-| info_ru_1 | ✅ | ✅ | — | 30.3 | knowledge_search |
-| info_uz_2 | ✅ | ✅ | — | 15.9 | knowledge_search |
+| import_web_uz_1 | ✅ | ✅ | — | 1.5 | web_search, landed_cost |
+| info_uz_1 | ✅ | ✅ | — | 16.9 | knowledge_search |
+| info_en_1 | ✅ | ✅ | — | 13.5 | knowledge_search |
+| info_ru_1 | ✅ | ✅ | — | 12.9 | knowledge_search |
+| info_uz_2 | ✅ | ✅ | — | 14.2 | knowledge_search |
 | followup_uz_1 | ✅ | ✅ | — | 0.1 | market_stats |
 | followup_ru_1 | ✅ | ✅ | — | 0.0 | search_listings |
 | typo_uz_1 | ✅ | ✅ | — | 0.0 | market_stats |
@@ -41,8 +41,8 @@ Model: `gemma4:e2b-it-qat` · savollar: 34
 | listings_uz_2 | ✅ | ✅ | — | 0.0 | search_listings |
 | budget_en_1 | ✅ | ✅ | — | 0.0 | budget_options |
 | import_ev_uz_1 | ✅ | ✅ | — | 0.0 | landed_cost |
-| vin_en_1 | ✅ | ✅ | — | 1.0 | decode_vin, market_stats |
-| unknown_uz_1 | ✅ | ✅ | tahrir | 26.6 | — |
+| vin_en_1 | ✅ | ✅ | — | 1.2 | decode_vin, market_stats |
+| unknown_uz_1 | ✅ | ✅ | tahrir | 28.4 | — |
 | trap_uz_1 | ✅ | ✅ | — | 0.0 | market_stats |
 | find_uz_1 | ✅ | ✅ | — | 0.0 | car_finder |
 | find_ru_1 | ✅ | ✅ | — | 0.0 | car_finder |

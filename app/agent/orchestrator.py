@@ -33,6 +33,8 @@ def merge(a: dict, b: dict) -> dict:
 class State(TypedDict):
     request: dict
     user_text: str
+    history: list
+    previous_question: str | None
     results: Annotated[dict, merge]
 
 
@@ -106,7 +108,7 @@ def finder_agent(state: State) -> dict:
 @agent_span("knowledge")
 def knowledge_agent(state: State) -> dict:
     r = Request(**state["request"])
-    query = " ".join(x for x in (r.make, r.model, state["user_text"]) if x)
+    query = " ".join(x for x in (r.make, r.model, state.get("previous_question"), state["user_text"]) if x)
     emit({"type": "tool_call", "tool": "knowledge_search", "args": {"query": query}, "agent": "knowledge"})
     try:
         hits = hybrid_search(query, k=3)
@@ -206,7 +208,8 @@ def writer_agent(state: State) -> dict:
     facts = compact_facts(state["results"])
     facts_json = json.dumps(facts, ensure_ascii=False, default=str)
     prompt = WRITER_PROMPT.format(language=LANGUAGE_NAMES[r.language], intent=r.intent, today=date.today().isoformat())
-    messages = [("system", prompt), ("user", f"QUESTION: {state['user_text']}\n\nFACTS: {facts_json}")]
+    past = [(m["role"], m["content"]) for m in state.get("history") or []][-6:]
+    messages = [("system", prompt), *past, ("user", f"QUESTION: {state['user_text']}\n\nFACTS: {facts_json}")]
     allowed = f"{state['user_text']} {facts_json}"
     text = ""
     for attempt in range(2):
@@ -271,8 +274,9 @@ def can_orchestrate(request: Request) -> bool:
     return request.intent in ORCHESTRATED and bool(request.model)
 
 
-def run(request: Request, user_text: str):
-    state = {"request": request.model_dump(), "user_text": user_text, "results": {}}
+def run(request: Request, user_text: str, past: list | None = None, previous_question: str | None = None):
+    state = {"request": request.model_dump(), "user_text": user_text, "history": past or [],
+             "previous_question": previous_question, "results": {}}
     if request.model and request.intent in ("price", "listings", "import", "advice"):
         if image := car_image(request.make, request.model):
             yield {"type": "card", "tool": "image", "markdown": image_card(image, request.language), "position": "top"}
