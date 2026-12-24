@@ -1,6 +1,6 @@
+import html
 import json
 import re
-import threading
 import time
 import uuid
 from datetime import datetime
@@ -9,10 +9,9 @@ from pathlib import Path
 import gradio as gr
 
 from app.agent.agent import stream_answer
-from app.agent.memory import forget, transcript
+from app.agent.memory import claim, forget, latest_session, owner_of, transcript
 from app.config import settings
 from app.health import snapshot
-from app.llm import warm_up
 from app.ui.style import CSS, THEME
 from app.ui.texts import LANGUAGES, TEXT
 
@@ -32,6 +31,22 @@ TOOL_ICONS = {
     "market_stats": "📊", "search_listings": "🔎", "budget_options": "💰", "landed_cost": "🚢",
     "fx_rate": "💱", "knowledge_search": "📚", "decode_vin": "🔑", "web_search": "🌐", "fetch_page": "📄",
 }
+
+
+def account_html(username: str | None, lang: str) -> str:
+    if not username:
+        return ""
+    t, name = TEXT[lang], html.escape(username)
+    return (f'<div class="cb-account"><span class="cb-avatar">{name[:1].upper()}</span>'
+            f'<span class="cb-who"><small>{t["signed_in"]}</small><b>@{name}</b></span>'
+            f'<a class="cb-logout" href="/auth/logout">{t["logout"]}</a></div>')
+
+
+def user_chip(username: str | None) -> str:
+    if not username:
+        return ""
+    name = html.escape(username)
+    return f'<span class="cb-chip" title="@{name}"><span class="cb-avatar">{name[:1].upper()}</span>@{name}</span>'
 
 
 def brand_html() -> str:
@@ -86,11 +101,13 @@ def short_result(content: str) -> str:
     return "✓"
 
 
-def respond(message: str, history: list, session_id: str, lang: str, details: bool):
+def respond(message: str, history: list, session_id: str, lang: str, details: bool, request: gr.Request):
     message = (message or "").strip()
     if not message:
         yield history, ""
         return
+    if request.username and not claim(session_id, request.username):
+        raise gr.Error("Session belongs to another account. Refresh the page.")
     t = TEXT[lang]
     history = [*history, {"role": "user", "content": message}]
     steps: list[dict] = []
@@ -188,9 +205,10 @@ def save_feedback(data: gr.LikeData, session_id: str, lang: str):
         f.write(json.dumps(record, ensure_ascii=False) + "\n")
 
 
-def switch_language(lang: str):
+def switch_language(lang: str, request: gr.Request):
     t = TEXT[lang]
     return (
+        account_html(request.username, lang),
         lang,
         problems_html(lang),
         gr.update(placeholder=empty_state(lang), examples=suggestions(lang)),
@@ -203,16 +221,19 @@ def switch_language(lang: str):
     )
 
 
-def new_chat(session: str | None):
-    if session:
+def new_chat(session: str | None, request: gr.Request):
+    if session and owner_of(session) == request.username:
         forget(session)
     return [], str(uuid.uuid4()), ""
 
 
-def restore(session: str | None, lang: str | None):
-    session = session or str(uuid.uuid4())
+def restore(session: str | None, lang: str | None, request: gr.Request):
     lang = lang if lang in LANGUAGES else "uz"
-    return session, transcript(session), gr.update(value=lang)
+    if not session or owner_of(session) != request.username:
+        session = latest_session(request.username) if request.username else None
+        session = session or str(uuid.uuid4())
+    return (session, transcript(session), gr.update(value=lang), account_html(request.username, lang),
+            user_chip(request.username))
 
 
 with gr.Blocks(title="CarBot", fill_height=True, fill_width=True) as demo:
@@ -221,6 +242,7 @@ with gr.Blocks(title="CarBot", fill_height=True, fill_width=True) as demo:
 
     with gr.Sidebar(open=False, position="right", width=320, elem_id="settings"):
         settings_title = gr.Markdown(f"### {TEXT['uz']['settings']}", elem_id="settings-title")
+        account = gr.HTML(elem_id="account")
         details = gr.Checkbox(label=TEXT["uz"]["details"], value=False, elem_id="details")
         about = gr.Markdown(elem_id="about")
 
@@ -231,6 +253,7 @@ with gr.Blocks(title="CarBot", fill_height=True, fill_width=True) as demo:
                             min_width=0, scale=0)
             language = gr.Radio(LANGUAGE_CHOICES, value="uz", show_label=False, container=False,
                                 elem_id="lang", min_width=0, scale=0)
+            chip = gr.HTML(elem_id="userchip", min_width=0)
         alert = gr.HTML(elem_id="alert")
 
         chatbot = gr.Chatbot(
@@ -262,13 +285,8 @@ with gr.Blocks(title="CarBot", fill_height=True, fill_width=True) as demo:
         lambda: idle, outputs=ask, **free)
     chatbot.like(save_feedback, inputs=[session_id, lang], **free)
     language.change(switch_language, inputs=language,
-                    outputs=[lang, alert, chatbot, ask, new, disclaimer, details, about, settings_title], **free)
-    demo.load(restore, inputs=[session_id, lang], outputs=[session_id, chatbot, language], **free)
+                    outputs=[account, lang, alert, chatbot, ask, new, disclaimer, details, about, settings_title], **free)
+    demo.load(restore, inputs=[session_id, lang], outputs=[session_id, chatbot, language, account, chip], **free)
     demo.load(problems_html, inputs=lang, outputs=alert, **free)
     demo.load(about_md, inputs=lang, outputs=about, **free)
 
-
-if __name__ == "__main__":
-    threading.Thread(target=warm_up, daemon=True).start()
-    demo.queue(default_concurrency_limit=1).launch(server_name="127.0.0.1", server_port=7860, theme=THEME, css=CSS,
-                                                   allowed_paths=[str(BOT_AVATAR.parent)])

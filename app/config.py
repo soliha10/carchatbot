@@ -7,4 +7,8 @@ class Settings(BaseSettings):
     embed_model: str = "bge-m3"
     searxng_url: str = "http://localhost:8080"
     session_secret: str = "carbot-local-session"
+    google_client_id: str = ""
+    google_client_secret: str = ""
+    google_redirect_uri: str = ""
+    secure_cookies: bool = False
 settings = Settings()

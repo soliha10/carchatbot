@@ -95,3 +95,19 @@ CREATE TABLE chat_messages (
     created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 CREATE INDEX ON chat_messages (session_id, id);
+
+CREATE TABLE users (
+    id BIGSERIAL PRIMARY KEY,
+    email TEXT UNIQUE,
+    username TEXT UNIQUE,
+    password_hash TEXT,
+    google_sub TEXT UNIQUE,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE TABLE chat_sessions (
+    session_id TEXT PRIMARY KEY,
+    owner TEXT NOT NULL,
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX ON chat_sessions (owner, updated_at DESC);

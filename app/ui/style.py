@@ -92,6 +92,25 @@ footer { display: none !important; }
   box-shadow: inset 0 0 0 1.5px var(--cb-accent) !important; }
 #lang input[type=radio] { position: absolute !important; opacity: 0 !important; width: 0 !important; height: 0 !important; }
 #lang label span { margin: 0 !important; }
+#userchip { flex: 0 0 auto !important; width: auto !important; min-width: 0 !important; padding: 0 !important;
+  border: 0 !important; background: none !important; }
+.cb-chip { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px 0 4px; border-radius: 999px;
+  background: var(--block-background-fill); border: 1px solid var(--block-border-color); font-size: .86rem;
+  font-weight: 600; white-space: nowrap; max-width: 180px; overflow: hidden; text-overflow: ellipsis; }
+.cb-avatar { flex: 0 0 auto; width: 28px; height: 28px; border-radius: 50%; display: inline-flex; align-items: center;
+  justify-content: center; background: linear-gradient(135deg, #8b5cf6, #6d28d9); color: #fff; font-weight: 700;
+  font-size: .85rem; }
+#account { padding: 0 !important; border: 0 !important; background: none !important; }
+.cb-account { display: flex; align-items: center; gap: 10px; padding: 12px; border-radius: 14px;
+  border: 1px solid var(--block-border-color); background: var(--block-background-fill); }
+.cb-account .cb-avatar { width: 36px; height: 36px; font-size: 1rem; }
+.cb-who { display: flex; flex-direction: column; min-width: 0; flex: 1; line-height: 1.25; }
+.cb-who small { color: var(--body-text-color-subdued); font-size: .75rem; }
+.cb-who b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cb-logout { flex: 0 0 auto; font-size: .82rem; font-weight: 600; color: #dc2626 !important; text-decoration: none !important;
+  padding: 6px 10px; border-radius: 10px; border: 1px solid rgba(220, 38, 38, .25); }
+.cb-logout:hover { background: rgba(220, 38, 38, .08); }
+@media (max-width: 700px) { #userchip { display: none !important; } }
 
 #alert { flex: 0 0 auto !important; }
 #alert:empty, #alert .prose:empty { display: none !important; }

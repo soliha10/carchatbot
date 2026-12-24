@@ -78,7 +78,7 @@ uv run pytest -q
 9. Chat UI:
 
 ```bash
-uv run python -m app.ui.gradio_app
+uv run python -m app.web
 ```
 
 Brauzerda: http://127.0.0.1:7860
@@ -165,6 +165,23 @@ uv run python -m ingest.load_seed
 ```
 
 Avtoelon scraper sekin ishlaydi (sahifalar orasida 5 soniya pauza), aks holda sayt IP'ni vaqtincha bloklaydi.
+
+## Kirish va ro'yxatdan o'tish
+
+Chatdan foydalanish uchun hisob kerak. Ochilgan sahifa `/auth/login` ga yo'naltiradi.
+
+- **Email va parol:** `/auth/register` da email, username va parol bilan ro'yxatdan o'tiladi. Parollar `scrypt` bilan xeshlanib `users` jadvalida saqlanadi. 10 daqiqada 5 ta noto'g'ri urinishdan keyin kirish vaqtincha bloklanadi.
+- **Google:** `.env` ga `GOOGLE_CLIENT_ID` va `GOOGLE_CLIENT_SECRET` yozilsa, "Google bilan davom etish" tugmasi paydo bo'ladi. Birinchi kirishda foydalanuvchi username tanlaydi.
+- Har bir foydalanuvchi faqat o'z suhbatlarini ko'radi. Chiqish ⚙ sozlamalar panelida.
+
+Google kalitlarini olish (bepul):
+
+1. https://console.cloud.google.com → yangi loyiha → **APIs & Services → OAuth consent screen**, turi **External**.
+2. **Credentials → Create credentials → OAuth client ID**, turi **Web application**.
+3. **Authorized redirect URIs** ga `http://127.0.0.1:7860/auth/google/callback` qo'shing.
+4. Client ID va Client secret'ni `.env` ga yozib, serverni qayta ishga tushiring.
+
+Serverga joylashtirilganda `GOOGLE_REDIRECT_URI` ga haqiqiy manzilni va `SECURE_COOKIES=true` ni yozing (HTTPS bilan).
 
 ## Suhbat xotirasi
 

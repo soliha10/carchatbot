@@ -28,6 +28,12 @@ CREATE TABLE IF NOT EXISTS chat_messages (
     created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 CREATE INDEX IF NOT EXISTS chat_messages_session_idx ON chat_messages (session_id, id);
+CREATE TABLE IF NOT EXISTS chat_sessions (
+    session_id TEXT PRIMARY KEY,
+    owner TEXT NOT NULL,
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS chat_sessions_owner_idx ON chat_sessions (owner, updated_at DESC);
 """
 
 _fallback: dict[str, deque] = defaultdict(lambda: deque(maxlen=MAX_DISPLAY))
@@ -107,5 +113,34 @@ def forget(session_id: str) -> None:
         try:
             with get_pool().connection() as conn:
                 conn.execute("DELETE FROM chat_messages WHERE session_id = %s", (session_id,))
+                conn.execute("DELETE FROM chat_sessions WHERE session_id = %s", (session_id,))
         except Exception:
             pass
+
+
+def claim(session_id: str, owner: str) -> bool:
+    if not ensure_schema():
+        return True
+    with get_pool().connection() as conn:
+        row = conn.execute("INSERT INTO chat_sessions (session_id, owner) VALUES (%s, %s) "
+                           "ON CONFLICT (session_id) DO UPDATE SET updated_at = now() "
+                           "WHERE chat_sessions.owner = EXCLUDED.owner RETURNING owner",
+                           (session_id, owner)).fetchone()
+    return row is not None
+
+
+def owner_of(session_id: str) -> str | None:
+    if not ensure_schema():
+        return None
+    with get_pool().connection() as conn:
+        row = conn.execute("SELECT owner FROM chat_sessions WHERE session_id = %s", (session_id,)).fetchone()
+    return row["owner"] if row else None
+
+
+def latest_session(owner: str) -> str | None:
+    if not ensure_schema():
+        return None
+    with get_pool().connection() as conn:
+        row = conn.execute("SELECT session_id FROM chat_sessions WHERE owner = %s ORDER BY updated_at DESC LIMIT 1",
+                           (owner,)).fetchone()
+    return row["session_id"] if row else None

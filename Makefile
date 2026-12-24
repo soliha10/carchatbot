@@ -9,7 +9,7 @@ setup:
 	uv run python -m ingest.embed_docs
 
 run:
-	uv run python -m app.ui.gradio_app
+	uv run python -m app.web
 
 ask:
 	uv run python -m app.agent.agent
