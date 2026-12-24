@@ -8,6 +8,7 @@ from datetime import datetime
 from pathlib import Path
 
 from app.agent.agent import stream_answer
+from app.agent.memory import forget
 from app.agent.guard import unsupported_numbers
 from app.agent.rewriter import detect_language
 from app.config import settings
@@ -58,6 +59,7 @@ def run_case(case: dict) -> dict:
     except Exception as e:
         error = f"{type(e).__name__}: {e}"
 
+    forget(thread_id)
     seconds = round(time.perf_counter() - started, 1)
     allowed = " ".join([case["q"], *tool_texts, *args_texts])
     bad_numbers = unsupported_numbers(answer, allowed)

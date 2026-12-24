@@ -85,3 +85,13 @@ CREATE INDEX ON chunks USING gin(tsv);
 
 INSERT INTO sources (code, country, market, base_url, default_currency) VALUES
  ('olx_uz', 'UZ', 'local', 'https://www.olx.uz', 'UZS');
+CREATE TABLE chat_messages (
+    id BIGSERIAL PRIMARY KEY,
+    session_id TEXT NOT NULL,
+    role TEXT NOT NULL,
+    content TEXT NOT NULL,
+    display TEXT,
+    meta JSONB,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX ON chat_messages (session_id, id);

@@ -9,13 +9,15 @@ from pathlib import Path
 import gradio as gr
 
 from app.agent.agent import stream_answer
-from app.agent.memory import forget
+from app.agent.memory import forget, transcript
+from app.config import settings
 from app.health import snapshot
 from app.llm import warm_up
 from app.ui.style import CSS, THEME
 from app.ui.texts import LANGUAGES, TEXT
 
 FEEDBACK_FILE = Path("eval/feedback.jsonl")
+SESSION_SECRET = settings.session_secret or "carbot-local-session"
 BOT_AVATAR = Path(__file__).parent / "assets" / "bot.svg"
 LOGO_SVG = BOT_AVATAR.read_text(encoding="utf-8").replace("<svg ", '<svg class="cb-logo" ', 1)
 LOADER = ('<span class="cb-loader" aria-label="loading"><span class="cb-road"></span>'
@@ -201,14 +203,21 @@ def switch_language(lang: str):
     )
 
 
-def new_chat(session: str):
-    forget(session)
+def new_chat(session: str | None):
+    if session:
+        forget(session)
     return [], str(uuid.uuid4()), ""
 
 
+def restore(session: str | None, lang: str | None):
+    session = session or str(uuid.uuid4())
+    lang = lang if lang in LANGUAGES else "uz"
+    return session, transcript(session), gr.update(value=lang)
+
+
 with gr.Blocks(title="CarBot", fill_height=True, fill_width=True) as demo:
-    lang = gr.State("uz")
-    session_id = gr.State(lambda: str(uuid.uuid4()))
+    lang = gr.BrowserState("uz", storage_key="carbot_lang", secret=SESSION_SECRET)
+    session_id = gr.BrowserState(None, storage_key="carbot_session", secret=SESSION_SECRET)
 
     with gr.Sidebar(open=False, position="right", width=320, elem_id="settings"):
         settings_title = gr.Markdown(f"### {TEXT['uz']['settings']}", elem_id="settings-title")
@@ -254,6 +263,7 @@ with gr.Blocks(title="CarBot", fill_height=True, fill_width=True) as demo:
     chatbot.like(save_feedback, inputs=[session_id, lang], **free)
     language.change(switch_language, inputs=language,
                     outputs=[lang, alert, chatbot, ask, new, disclaimer, details, about, settings_title], **free)
+    demo.load(restore, inputs=[session_id, lang], outputs=[session_id, chatbot, language], **free)
     demo.load(problems_html, inputs=lang, outputs=alert, **free)
     demo.load(about_md, inputs=lang, outputs=about, **free)
 

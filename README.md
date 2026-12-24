@@ -36,7 +36,7 @@ cd carchatbot
 cp .env.example .env
 ```
 
-Ixtiyoriy: `.env` dagi `SEARXNG_SECRET` ga tasodifiy qiymat yozing (`openssl rand -hex 32`).
+Ixtiyoriy: `.env` dagi `SEARXNG_SECRET` va `SESSION_SECRET` ga tasodifiy qiymat yozing (`openssl rand -hex 32`). `SESSION_SECRET` brauzerda saqlanadigan suhbat ID'sini himoyalaydi.
 
 3. Postgres va SearXNG'ni ishga tushirish:
 
@@ -165,6 +165,10 @@ uv run python -m ingest.load_seed
 ```
 
 Avtoelon scraper sekin ishlaydi (sahifalar orasida 5 soniya pauza), aks holda sayt IP'ni vaqtincha bloklaydi.
+
+## Suhbat xotirasi
+
+Suhbatlar Postgres'dagi `chat_messages` jadvalida saqlanadi, brauzer esa faqat suhbat ID'si va tanlangan tilni `localStorage` da eslaydi. Sahifa yangilansa yoki server qayta ishga tushsa ham suhbat jadvallari bilan tiklanadi va bot davom savollarini tushunadi. "Yangi suhbat" joriy suhbatni o'chiradi.
 
 ## Mashina rasmlari
 

@@ -13,7 +13,7 @@ from app.agent.cards import render_card
 from app.agent.guard import GUARD_TAG, GroundingGuard
 from app.agent.orchestrator import can_orchestrate
 from app.agent.orchestrator import run as orchestrate
-from app.agent.memory import clean_output, history, last_user_message, remember
+from app.agent.memory import clean_output, history, last_request, last_user_message, remember
 from app.agent.prompts import SYSTEM_PROMPT
 from app.context import CarContext
 from app.agent.rewriter import Request, apply_followup, apply_vin, parse_request
@@ -51,11 +51,30 @@ def get_agent():
                         middleware=[GroundingGuard()], context_schema=CarContext)
 
 
+def previous_request(thread_id: str) -> Request | None:
+    if thread_id in LAST_REQUEST:
+        return LAST_REQUEST[thread_id]
+    saved = last_request(thread_id)
+    try:
+        return Request(**saved) if saved else None
+    except Exception:
+        return None
+
+
 def stream_answer(user_text: str, thread_id: str, ui_language: str = "uz") -> Iterator[dict]:
     answer_text = ""
+    cards: list[str] = []
+    request_meta: dict | None = None
     for event in _stream(user_text, thread_id, ui_language):
         kind = event["type"]
-        if kind == "token":
+        if kind == "request":
+            request_meta = event["request"]
+        elif kind == "card":
+            if event.get("position") == "top":
+                cards.insert(0, event["markdown"])
+            else:
+                cards.append(event["markdown"])
+        elif kind == "token":
             answer_text += event["text"]
         elif kind == "replace":
             answer_text = event["text"]
@@ -67,7 +86,8 @@ def stream_answer(user_text: str, thread_id: str, ui_language: str = "uz") -> It
                 yield {"type": "replace", "text": cleaned}
                 answer_text = cleaned
             remember(thread_id, "user", user_text)
-            remember(thread_id, "assistant", answer_text)
+            display = "\n\n".join([answer_text.strip(), *cards]) if answer_text.strip() else "\n\n".join(cards)
+            remember(thread_id, "assistant", answer_text, display=display, meta=request_meta)
         yield event
 
 
@@ -75,7 +95,7 @@ def _stream(user_text: str, thread_id: str, ui_language: str = "uz") -> Iterator
     started = time.perf_counter()
     previous_question = last_user_message(thread_id)
     past = history(thread_id)
-    request = apply_followup(parse_request(user_text, ui_language), LAST_REQUEST.get(thread_id), user_text)
+    request = apply_followup(parse_request(user_text, ui_language), previous_request(thread_id), user_text)
     vin_result = None
     if request.vin:
         yield {"type": "tool_call", "tool": "decode_vin", "args": {"vin": request.vin}}

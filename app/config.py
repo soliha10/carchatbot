@@ -6,4 +6,5 @@ class Settings(BaseSettings):
     llm_model: str = "gemma4:e2b-it-qat"
     embed_model: str = "bge-m3"
     searxng_url: str = "http://localhost:8080"
+    session_secret: str = "carbot-local-session"
 settings = Settings()
