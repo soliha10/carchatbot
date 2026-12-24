@@ -1,6 +1,9 @@
 import csv
+import json
 from collections import Counter
 from datetime import date
+
+from psycopg.types.json import Jsonb
 
 from app.db import get_pool
 from app.tools.fx import fetch_cbu_rate
@@ -49,6 +52,33 @@ def load_fx(conn) -> dict[str, float]:
             (date.today(), cur, fx["uzs_per_unit"]),
         )
     return rates
+
+
+def load_import_rules(conn) -> int:
+    rules = json.loads((SEED / "import_rules.json").read_text(encoding="utf-8"))
+    conn.execute("DELETE FROM import_rules")
+    for r in rules:
+        conn.execute(
+            """INSERT INTO import_rules (country, rule, source_url, effective_from, effective_to)
+               VALUES (%s, %s, %s, %s, %s)""",
+            (r["country"], Jsonb(r["rule"]), r["source_url"], r["effective_from"],
+             r.get("effective_to")),
+        )
+    return len(rules)
+
+
+def load_shipping(conn) -> int:
+    with (SEED / "shipping_routes.csv").open(encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    conn.execute("DELETE FROM shipping_routes")
+    for r in rows:
+        conn.execute(
+            """INSERT INTO shipping_routes (from_country, to_country, cost_usd, days, source_note, updated_at)
+               VALUES (%(from_country)s, %(to_country)s, %(cost_usd)s, %(days)s, %(source_note)s,
+                       %(updated_at)s)""",
+            r,
+        )
+    return len(rows)
 
 
 def load_listings(conn, rates: dict[str, float], source_ids: dict[str, int]) -> None:
@@ -125,6 +155,8 @@ def main():
         print(f"Modellar: {load_models(conn)}")
         rates = load_fx(conn)
         print(f"Kurs: 1 USD = {rates['USD']:.2f} so'm")
+        print(f"Bojxona qoidalari: {load_import_rules(conn)}")
+        print(f"Yetkazish yo'nalishlari: {load_shipping(conn)}")
         load_listings(conn, rates, source_ids)
 
 

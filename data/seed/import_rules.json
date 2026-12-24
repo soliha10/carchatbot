@@ -1,0 +1,30 @@
+[
+  {
+    "country": "UZ",
+    "effective_from": "2026-09-01",
+    "source_url": "https://hbr.uz/maqola/avtomobil-rasmiylashtirish-narxi",
+    "rule": {
+      "bhm_uzs": 440000,
+      "vat_pct": 12,
+      "duty": [
+        {"max_cc": 1000,  "new": [15, 0.4],  "mid": [30, 1.8], "used": [40, 3.0]},
+        {"max_cc": 1500,  "new": [15, 0.6],  "mid": [30, 2.0], "used": [40, 3.0]},
+        {"max_cc": 1800,  "new": [15, 0.8],  "mid": [30, 2.5], "used": [40, 3.0]},
+        {"max_cc": 3000,  "new": [15, 1.0],  "mid": [30, 2.5], "used": [40, 3.0]},
+        {"max_cc": 99999, "new": [15, 1.25], "mid": [30, 3.0], "used": [40, 3.0]}
+      ],
+      "ev_duty_exempt": true,
+      "util_fee_bhm": [
+        {"max_cc": 1000,  "le3": 30,  "gt3": 90},
+        {"max_cc": 2000,  "le3": 120, "gt3": 210},
+        {"max_cc": 3000,  "le3": 180, "gt3": 330},
+        {"max_cc": 3500,  "le3": 180, "gt3": 390},
+        {"max_cc": 99999, "le3": 300, "gt3": 480}
+      ],
+      "util_fee_ev_bhm": {"le3": 120, "gt3": 210},
+      "util_fee_exempt_age": 30,
+      "clearance_fee_bhm": 2.5,
+      "registration_bhm": {"ice": 19.34, "ev": 14.0}
+    }
+  }
+]
