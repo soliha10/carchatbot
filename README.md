@@ -4,7 +4,8 @@ O'zbekiston avtomobil bozori bo'yicha AI agent:
 
 - lokal narxlar statistikasi va e'lonlar (OLX.uz, Avtoelon.uz, ~4 000 e'lon);
 - xorijdan olib kelishning to'liq narxi (boj, QQS, utilizatsiya yig'imi, yetkazish, ro'yxatga olish) va lokal bozor bilan solishtirish;
-- byudjet bo'yicha tavsiya, modellar haqida bilimlar bazasi (RAG), internetdan qidiruv.
+- byudjet bo'yicha tavsiya, modellar haqida bilimlar bazasi (RAG), internetdan qidiruv;
+- VIN bo'yicha mashina ma'lumoti (NHTSA vPIC), narx taqsimoti grafigi, suhbat xotirasi ("2021 yilgisi-chi?").
 
 Faqat open-source va bepul vositalar: Ollama (Qwen3 4B Instruct, bge-m3), PostgreSQL + pgvector, SearXNG, LangChain/LangGraph, Gradio.
 
@@ -98,23 +99,27 @@ Toza clone'da 1–8-qadamlar modellarni yuklab olishdan tashqari ~1 daqiqa oladi
 - Сколько стоит Кобальт 2021 в Самарканде?
 - 15 000$ gacha oilaviy mashina tavsiya qil
 - What should I check before buying a used car with a gas cylinder?
+- Decode VIN KMHL14JA5MA123456 and tell me what car it is
 
 ## Qanday ishlaydi
 
 | Qatlam | Vazifasi |
 |---|---|
 | `app/agent/rewriter.py` | So'rovdan til, model (taxalluslar bo'yicha: jentra → Gentra), yil, shahar, dvigatel hajmi, byudjet va xorijiy bozorni deterministik ajratadi |
-| `app/agent/agent.py` | LangChain `create_agent`: 8 ta tool, suhbat xotirasi, streaming |
-| `app/agent/guard.py` | Javobdagi har bir raqam tool natijalarida borligini tekshiradi; bo'lmasa modelga qayta yozdiradi yoki tasdiqlanmagan gaplarni olib tashlaydi |
+| `app/agent/agent.py` | LangChain `create_agent`: 9 ta tool, suhbat xotirasi, streaming |
+| `app/agent/cards.py` | Tool natijalarini jadval-kartaga aylantiradi (raqamlarni model emas, kod yozadi) |
+| `app/agent/guard.py` | Javobdagi har bir raqam, foiz va mashina nomi tool natijalarida borligini tekshiradi; bo'lmasa modelga qayta yozdiradi yoki tasdiqlanmagan gaplarni olib tashlaydi |
 | `app/tools/market.py` | Lokal statistika (median, p25, p75), byudjet bo'yicha modellar, olib kelish narxi — barcha hisob Python'da |
 | `app/tools/knowledge.py` | Gibrid qidiruv: pgvector + full-text, RRF bilan birlashtiriladi |
+| `app/tools/vin.py` | VIN dekodlash, NHTSA vPIC (bepul, kalitsiz) |
+| `app/cache.py` | Kurs, internet qidiruvi va VIN natijalari uchun TTL kesh |
 | `data/seed/import_rules.json` | Bojxona qoidalari manba havolasi va sanasi bilan; kodda raqam yo'q |
 
 Bojxona qoidalari manbasi: [hbr.uz](https://hbr.uz/maqola/avtomobil-rasmiylashtirish-narxi) (2026-yil holatiga). Hisob taxminiy, aniq summa uchun bojxona brokeriga murojaat qiling.
 
 ## Baholash
 
-`eval/golden.jsonl` da 20 ta savol (o'zbek, rus, ingliz): narx, e'lonlar, byudjet, olib kelish, maslahat.
+`eval/golden.jsonl` da 30 ta savol (o'zbek, rus, ingliz): narx, e'lonlar, byudjet, olib kelish, maslahat, VIN, ketma-ket savollar, xato yozilgan nomlar, bazada yo'q mashina va "toolsiz ayt" kabi tuzoq savollar. UI'dagi 👎 javoblar `eval/feedback.jsonl` ga yoziladi — ulardan yangi savollar qo'shing.
 
 ```bash
 uv run python -m eval.run_eval
@@ -154,12 +159,12 @@ Avtoelon scraper sekin ishlaydi (sahifalar orasida 5 soniya pauza), aks holda sa
 | `make ask` | Terminalda savol berish |
 | `make scrape` | OLX va Avtoelon'dan yangi e'lonlar yig'adi |
 | `make test` | Testlar |
-| `make eval` | 20 ta savollik baholash |
+| `make eval` | 30 ta savollik baholash |
 | `make reset` | Bazani o'chirib, qaytadan yaratadi |
 
 ## Cheklovlar
 
-- 8 GB RAM'da bitta javob 20–90 soniya oladi.
+- 8 GB RAM'da bitta javob 10–90 soniya oladi. Docker Desktop oynasi, brauzer va IDE yopiq bo'lsa tezroq.
 - 4B model o'zbek tilida ba'zan noaniq so'zlar ishlatadi; raqamlar esa guard tufayli faqat tool natijalaridan olinadi.
 - Xorijiy narxlar internetdan topilmasa, agent narxni foydalanuvchidan so'raydi. Topilgan narx sifati
   qidiruv natijasiga bog'liq (diler, auksion, depozit narxi bo'lishi mumkin) — javobda manba havolasi ko'rsatiladi.
