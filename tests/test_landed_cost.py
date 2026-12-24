@@ -61,5 +61,5 @@ def test_foreign_price_needs_a_source():
 
 def test_verdict_text():
     from app.tools.market import verdict
-    assert verdict("local", 24698, "uz") == "O'zbekistonda sotib olish arzonroq: olib kelish 24 698 USD qimmatga tushadi."
+    assert verdict("local", 24698, "uz") == "O'zbekistonda sotib olish arzonroq: olib kelish 24 698 $ qimmatga tushadi."
     assert verdict("import", 500, "en").startswith("Importing is cheaper")

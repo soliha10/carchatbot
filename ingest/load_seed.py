@@ -11,6 +11,28 @@ from ingest.common import SEED_DIR as SEED, SOURCES
 from ingest.normalize import build_alias_index, normalize_model
 
 MIN_USD, MAX_USD = 500, 300_000
+INSTALLMENT_RE = r"(vznos|взнос|рассроч|kredit|кредит|nasiya|bo.lib to|boshlang.ich|первонач|oylik|ежемесяч|lizing|лизинг)"
+OUTLIER_LOW, OUTLIER_HIGH = 0.45, 2.5
+
+CLEAN_SQL = """
+WITH med AS (
+  SELECT model_id, year, count(*) AS n, percentile_cont(0.5) WITHIN GROUP (ORDER BY price_usd) AS m
+  FROM listings
+  WHERE is_active AND model_id IS NOT NULL AND year IS NOT NULL
+  GROUP BY model_id, year
+)
+UPDATE listings l SET is_active = FALSE
+FROM med
+WHERE l.model_id = med.model_id AND l.year = med.year AND med.n >= 5
+  AND (l.price_usd < %(low)s * med.m OR l.price_usd > %(high)s * med.m)
+"""
+
+
+def clean_listings(conn) -> tuple[int, int]:
+    installments = conn.execute("UPDATE listings SET is_active = FALSE WHERE title ~* %s",
+                                (INSTALLMENT_RE,)).rowcount
+    outliers = conn.execute(CLEAN_SQL, {"low": OUTLIER_LOW, "high": OUTLIER_HIGH}).rowcount
+    return installments, outliers
 
 
 def none_if_empty(v):
@@ -158,6 +180,8 @@ def main():
         print(f"Bojxona qoidalari: {load_import_rules(conn)}")
         print(f"Yetkazish yo'nalishlari: {load_shipping(conn)}")
         load_listings(conn, rates, source_ids)
+        installments, outliers = clean_listings(conn)
+        print(f"Tozalandi: bo'lib to'lash e'lonlari {installments}, g'ayrioddiy narxlar {outliers}")
 
 
 if __name__ == "__main__":

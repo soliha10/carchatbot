@@ -212,7 +212,8 @@ VERDICTS = {
 
 
 def verdict(cheaper: str, diff: int, language: str) -> str:
-    return VERDICTS.get(language, VERDICTS["uz"])[cheaper].format(diff=f"{diff:,}".replace(",", " "))
+    return VERDICTS.get(language, VERDICTS["uz"])[cheaper].format(diff=f"{diff:,}".replace(",", " ")).replace(
+        " USD", " $")
 
 
 def check_price_source(price_source: str) -> str | None:
