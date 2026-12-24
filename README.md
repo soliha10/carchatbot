@@ -1,13 +1,19 @@
 # CarBot
 
-O'zbekiston avtomobil bozori bo'yicha AI agent. Lokal e'lonlarni (OLX.uz, Avtoelon.uz) global bozor bilan solishtiradi, internetdan qidiradi. Faqat open-source va bepul vositalar: Ollama (Qwen3), PostgreSQL + pgvector, SearXNG, LangChain.
+O'zbekiston avtomobil bozori bo'yicha AI agent:
+
+- lokal narxlar statistikasi va e'lonlar (OLX.uz, Avtoelon.uz, ~4 000 e'lon);
+- xorijdan olib kelishning to'liq narxi (boj, QQS, utilizatsiya yig'imi, yetkazish, ro'yxatga olish) va lokal bozor bilan solishtirish;
+- byudjet bo'yicha tavsiya, modellar haqida bilimlar bazasi (RAG), internetdan qidiruv.
+
+Faqat open-source va bepul vositalar: Ollama (Qwen3 4B Instruct, bge-m3), PostgreSQL + pgvector, SearXNG, LangChain/LangGraph, Gradio.
 
 ## Talablar
 
 - Docker Desktop
 - [uv](https://docs.astral.sh/uv/)
 - [Ollama](https://ollama.com)
-- 8 GB+ RAM
+- 8 GB+ RAM (16 GB bo'lsa `qwen3:8b` sifatliroq javob beradi)
 
 ## Ishga tushirish
 
@@ -38,31 +44,87 @@ docker compose up -d --wait
 uv sync
 ```
 
-5. LLM modelini yuklab olish:
+5. LLM va embedding modellarini yuklab olish:
 
 ```bash
-ollama pull qwen3:4b
+ollama pull qwen3:4b-instruct-2507-q4_K_M
+ollama pull bge-m3
 ```
 
-6. Seed ma'lumotlarni bazaga yuklash (manbalar, modellar, valyuta kursi, ~4 000 e'lon):
+6. Seed ma'lumotlarni bazaga yuklash (manbalar, modellar, valyuta kursi, bojxona qoidalari, e'lonlar):
 
 ```bash
 uv run python -m ingest.load_seed
 ```
 
-7. Testlar:
+7. Bilimlar bazasini embedding qilish:
+
+```bash
+uv run python -m ingest.embed_docs
+```
+
+8. Testlar:
 
 ```bash
 uv run pytest -q
 ```
 
-8. LLM ishlayotganini tekshirish:
+9. Chat UI:
 
 ```bash
-uv run python -m app.llm
+uv run python -m app.ui.gradio_app
 ```
 
-3–6-qadamlarni qisqacha `make up` va `make setup` bilan ham bajarish mumkin.
+Brauzerda: http://127.0.0.1:7860
+
+Terminalda savol berish:
+
+```bash
+uv run python -m app.agent.agent "2018-2020 Gentra avtomat o'rtacha qancha turadi?"
+```
+
+3–7-qadamlarni qisqacha `make up` va `make setup`, UI'ni `make run` bilan ishga tushirish mumkin.
+
+## Savollar namunasi
+
+- 2018–2020 Chevrolet Gentra avtomat o'rtacha qancha turadi?
+- Koreyadan 2023 yilgi Malibu 25 000 dollarga olib kelsam, 1.5 turbo, shu yerdan olgandan arzonroqmi?
+- Сколько стоит Кобальт 2021 в Самарканде?
+- 15 000$ gacha oilaviy mashina tavsiya qil
+- What should I check before buying a used car with a gas cylinder?
+
+## Qanday ishlaydi
+
+| Qatlam | Vazifasi |
+|---|---|
+| `app/agent/rewriter.py` | So'rovdan til, model (taxalluslar bo'yicha: jentra → Gentra), yil, shahar, dvigatel hajmi, byudjet va xorijiy bozorni deterministik ajratadi |
+| `app/agent/agent.py` | LangChain `create_agent`: 8 ta tool, suhbat xotirasi, streaming |
+| `app/agent/guard.py` | Javobdagi har bir raqam tool natijalarida borligini tekshiradi; bo'lmasa modelga qayta yozdiradi yoki tasdiqlanmagan gaplarni olib tashlaydi |
+| `app/tools/market.py` | Lokal statistika (median, p25, p75), byudjet bo'yicha modellar, olib kelish narxi — barcha hisob Python'da |
+| `app/tools/knowledge.py` | Gibrid qidiruv: pgvector + full-text, RRF bilan birlashtiriladi |
+| `data/seed/import_rules.json` | Bojxona qoidalari manba havolasi va sanasi bilan; kodda raqam yo'q |
+
+Bojxona qoidalari manbasi: [hbr.uz](https://hbr.uz/maqola/avtomobil-rasmiylashtirish-narxi) (2026-yil holatiga). Hisob taxminiy, aniq summa uchun bojxona brokeriga murojaat qiling.
+
+## Baholash
+
+`eval/golden.jsonl` da 20 ta savol (o'zbek, rus, ingliz): narx, e'lonlar, byudjet, olib kelish, maslahat.
+
+```bash
+uv run python -m eval.run_eval
+```
+
+Faqat ayrim savollar uchun: `uv run python -m eval.run_eval --ids price_uz_1 import_uz_1`.
+
+| Metrika | Qanday o'lchanadi |
+|---|---|
+| Tool tanlash aniqligi | Kutilgan tool chaqirildimi |
+| Javob tili | Javob matni savol tilida yozilganmi (jadval va havolalarsiz) |
+| To'qilgan raqam (guard'gacha) | Model tool'da yo'q raqam yozib, guard uni rad etgan holatlar |
+| To'qilgan raqam (yakuniy) | Foydalanuvchiga yetgan javobda tool'da yo'q raqam |
+| Kechikish p50 / p95 | Bitta savolga javob vaqti |
+
+Oxirgi natija: [`eval/results/latest.md`](eval/results/latest.md).
 
 ## Ma'lumotlarni yangilash (ixtiyoriy)
 
@@ -81,10 +143,21 @@ Avtoelon scraper sekin ishlaydi (sahifalar orasida 5 soniya pauza), aks holda sa
 | Buyruq | Vazifasi |
 |---|---|
 | `make up` | Docker servislarini ishga tushiradi |
-| `make setup` | Kutubxonalar, LLM modeli va seed ma'lumotlar |
+| `make setup` | Kutubxonalar, modellar, seed ma'lumotlar va embedding |
+| `make run` | Gradio UI |
+| `make ask` | Terminalda savol berish |
 | `make scrape` | OLX va Avtoelon'dan yangi e'lonlar yig'adi |
 | `make test` | Testlar |
+| `make eval` | 20 ta savollik baholash |
 | `make reset` | Bazani o'chirib, qaytadan yaratadi |
+
+## Cheklovlar
+
+- 8 GB RAM'da bitta javob 20–90 soniya oladi.
+- 4B model o'zbek tilida ba'zan noaniq so'zlar ishlatadi; raqamlar esa guard tufayli faqat tool natijalaridan olinadi.
+- Xorijiy narxlar internetdan topilmasa, agent narxni foydalanuvchidan so'raydi. Topilgan narx sifati
+  qidiruv natijasiga bog'liq (diler, auksion, depozit narxi bo'lishi mumkin) — javobda manba havolasi ko'rsatiladi.
+- Yetkazish narxi bazada faqat Koreya uchun bor; boshqa yo'nalishlar uchun agent internetdan qidiradi.
 
 ## Muammolar
 
@@ -94,7 +167,8 @@ Avtoelon scraper sekin ishlaydi (sahifalar orasida 5 soniya pauza), aks holda sa
 | `container ... postgres-1 exited` | `docker compose logs postgres`, `db/init.sql` ni tuzatib, `make reset` |
 | `ModuleNotFoundError: app` | Buyruqni loyiha papkasidan `python -m ...` ko'rinishida ishga tushiring |
 | SearXNG 403 | `searxng/settings.yml` da `formats` ichida `json` borligini tekshiring |
+| Javob juda sekin yoki `<think>` chiqadi | `.env` da `LLM_MODEL=qwen3:4b-instruct-2507-q4_K_M` ekanini tekshiring; `qwen3:4b` — fikrlaydigan versiya |
 
 ## Litsenziyalar
 
-SearXNG — AGPL-3.0 (alohida servis sifatida ishlatiladi), Qwen3 — Apache-2.0, bge-m3 — MIT, PostgreSQL / pgvector — PostgreSQL License.
+SearXNG — AGPL-3.0 (alohida servis sifatida ishlatiladi), Qwen3 — Apache-2.0, bge-m3 — MIT, PostgreSQL / pgvector — PostgreSQL License, Gradio — Apache-2.0.
