@@ -8,7 +8,7 @@ from app.config import settings
 @lru_cache
 def get_embedder() -> OllamaEmbeddings:
     return OllamaEmbeddings(model=settings.embed_model, base_url=settings.ollama_base_url,
-                            keep_alive=300)
+                            keep_alive=30)
 
 
 def to_pgvector(vec: list[float]) -> str:
