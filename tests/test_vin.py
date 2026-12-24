@@ -36,4 +36,4 @@ def test_vin_card_and_histogram():
     from app.agent.cards import LABELS
     bars = histogram([{"from_usd": 7000, "to_usd": 8000, "n": 10}, {"from_usd": 8000, "to_usd": 9000, "n": 5}],
                      LABELS["uz"])
-    assert bars[2].count("█") == 14 and bars[3].count("█") == 7
+    assert bars[4].count("█") == 14 and bars[5].count("█") == 7

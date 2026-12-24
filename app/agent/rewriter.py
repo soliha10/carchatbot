@@ -50,6 +50,30 @@ TRANSMISSION_RE = {
     "automatic": re.compile(r"avtomat|automatic|\bauto\b|автомат", re.I),
     "manual": re.compile(r"mexanik|mexanika|mehanika|manual|механик|механ", re.I),
 }
+CURRENCY_WORDS = {
+    "USD": r"\$|usd|dollar\w*|долл\w*|у\.?\s?е\.?",
+    "KRW": r"krw|von\w*|won|вон\w*",
+    "CNY": r"cny|rmb|yuan\w*|юан\w*",
+    "AED": r"aed|dirham\w*|дирхам\w*",
+    "EUR": r"eur|euro\w*|evro\w*|евро|€",
+    "JPY": r"jpy|yen|иен\w*|йен\w*",
+}
+MULTIPLIERS = {"mln": 1_000_000, "млн": 1_000_000, "million": 1_000_000, "ming": 1000, "тыс": 1000, "k": 1000}
+FOREIGN_PRICE_RE = re.compile(
+    r"(?:(\$)\s*(\d[\d\s,.]*\d|\d))|(?:(\d[\d\s,.]*\d|\d)\s*(mln|млн|million|ming|тыс\w*|k\b)?\s*("
+    + "|".join(f"(?:{v})" for v in CURRENCY_WORDS.values()) + r"))",
+    re.I,
+)
+FUEL_RE = {
+    "ev": re.compile(r"\bev\b|elektromobil|elektr\b|электромоб|электрич|electric|\bbev\b", re.I),
+    "hybrid": re.compile(r"gibrid|hybrid|гибрид|phev|dm-?i\b|\bhev\b", re.I),
+    "diesel": re.compile(r"dizel|diesel|дизел", re.I),
+}
+SHIPPING_RE = re.compile(
+    r"(?:yetkaz\w*|dostavka|shipping|delivery|доставк\w*|transport\w*)\D{0,25}?(\d[\d\s,.]*\d|\d)\s*"
+    r"(?:\$|usd|dollar\w*|долл\w*)",
+    re.I,
+)
 COUNTRIES = {
     "KR": r"kore|корея|кореи|south korea",
     "CN": r"xitoy|china|chinese|китай|китая",
@@ -75,6 +99,9 @@ class Request(BaseModel):
     followup: bool = False
     vin: str | None = None
     fuel: str | None = None
+    foreign_price: float | None = None
+    foreign_currency: str | None = None
+    shipping_usd: float | None = None
     transmission: str | None = None
 
     def suggested_tools(self) -> list[str]:
@@ -148,6 +175,35 @@ def detect_engine_cc(text: str) -> int | None:
     return None
 
 
+def currency_of(word: str) -> str | None:
+    return next((code for code, rx in CURRENCY_WORDS.items() if re.fullmatch(rx, word, re.I)), None)
+
+
+def to_amount(raw: str) -> float | None:
+    cleaned = raw.strip().replace(" ", "").replace("\u00a0", "")
+    if re.fullmatch(r"\d{1,3}([,.]\d{3})+", cleaned):
+        cleaned = re.sub(r"[,.]", "", cleaned)
+    else:
+        cleaned = cleaned.replace(",", ".")
+    try:
+        return float(cleaned)
+    except ValueError:
+        return None
+
+
+def detect_foreign_price(text: str) -> tuple[float, str] | None:
+    for m in FOREIGN_PRICE_RE.finditer(text):
+        if m.group(1):
+            amount, currency = to_amount(m.group(2)), "USD"
+        else:
+            amount, currency = to_amount(m.group(3)), currency_of(m.group(5).strip())
+            mult = next((v for k, v in MULTIPLIERS.items() if m.group(4) and m.group(4).lower().startswith(k)), 1)
+            amount = amount * mult if amount else amount
+        if amount and currency and amount >= 500:
+            return amount, currency
+    return None
+
+
 def detect_budget(text: str) -> int | None:
     if not BUDGET_WORDS_RE.search(text):
         return None
@@ -178,7 +234,7 @@ def parse_request(text: str, default_language: Literal["uz", "ru", "en"] = "uz")
     budget = detect_budget(text)
     found = detect_model(text)
     country = detect_country(text)
-    return Request(
+    request = Request(
         language=detect_language(text, default_language),
         make=found[0] if found else None,
         model=found[1] if found else None,
@@ -192,6 +248,15 @@ def parse_request(text: str, default_language: Literal["uz", "ru", "en"] = "uz")
         vin=find_vin(text),
         transmission=next((k for k, rx in TRANSMISSION_RE.items() if rx.search(text)), None),
     )
+    request.fuel = next((fuel for fuel, rx in FUEL_RE.items() if rx.search(text)), None)
+    if request.from_country:
+        shipping = SHIPPING_RE.search(text)
+        if shipping:
+            request.shipping_usd = to_amount(shipping.group(1))
+        price_text = text[:shipping.start()] + text[shipping.end():] if shipping else text
+        if found_price := detect_foreign_price(price_text):
+            request.foreign_price, request.foreign_currency = found_price
+    return request
 
 
 def apply_vin(request: Request, decoded: dict) -> Request:

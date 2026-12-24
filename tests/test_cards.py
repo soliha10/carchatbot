@@ -19,8 +19,8 @@ def test_number_format():
 def test_market_card_languages():
     uz = render_card("market_stats", json.dumps(STATS), "uz")
     ru = render_card("market_stats", json.dumps(STATS), "ru")
-    assert "8 246 $" in uz and "Median narx" in uz and "OLX.uz" in uz
-    assert "Медианная цена" in ru
+    assert "8 246 $" in uz and "O'rtacha narx" in uz and "OLX.uz" in uz
+    assert "Средняя цена" in ru
 
 
 def test_import_card_has_verdict_and_total():

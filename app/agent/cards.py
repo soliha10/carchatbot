@@ -7,12 +7,14 @@ LABELS = {
         "p75": "Qimmat chorak (p75)", "range": "Oraliq", "years": "Yillar", "sources": "Manbalar",
         "date": "Ma'lumot sanasi", "model": "Model", "year": "Yil", "mileage": "Probeg", "price": "Narx",
         "city": "Shahar", "link": "Havola", "open": "ochish", "item": "Xarajat", "total": "Jami",
-        "local_median": "O'zbekistondagi median", "rules": "Bojxona qoidalari", "shipping_src": "Yetkazish manbasi",
+        "local_median": "O'zbekistonda o'rtacha narx", "listings_word": "ta e'lon", "rules": "Bojxona qoidalari", "shipping_src": "Yetkazish manbasi",
         "car_price": "Mashina narxi", "shipping": "Yetkazib berish", "customs_duty": "Bojxona boji", "vat": "QQS",
         "utilization_fee": "Utilizatsiya yig'imi", "clearance_fee": "Rasmiylashtirish yig'imi",
         "registration": "Ro'yxatga olish", "km": "km", "count": "E'lon", "years_span": "Yillar",
         "no_data": "Bazada mos e'lon topilmadi.", "estimate": "Taxminiy hisob.",
-        "metric": "Ko'rsatkich", "value": "Qiymat", "price_band": "Narx oralig'i", "spread": "Taqsimot",
+        "metric": "Ko'rsatkich", "value": "Qiymat", "price_band": "Narx", "spread": "Qancha e'lon",
+        "avg": "O'rtacha narx", "typical": "Ko'pchilik e'lonlar", "extremes": "Eng arzon / eng qimmat",
+        "count_all": "E'lonlar soni", "dist_title": "Narxlar bo'yicha e'lonlar",
         "widened": "E'lonlar kam bo'lgani uchun yillar oralig'i ±1 yilga kengaytirildi.",
         "small_sample": "E'lonlar kam ({n} ta) — narx taxminiy, ehtiyot bo'ling.",
     },
@@ -22,12 +24,14 @@ LABELS = {
         "p75": "Верхний квартиль (p75)", "range": "Диапазон", "years": "Годы", "sources": "Источники",
         "date": "Дата данных", "model": "Модель", "year": "Год", "mileage": "Пробег", "price": "Цена",
         "city": "Город", "link": "Ссылка", "open": "открыть", "item": "Статья", "total": "Итого",
-        "local_median": "Медиана в Узбекистане", "rules": "Таможенные правила", "shipping_src": "Источник доставки",
+        "local_median": "Средняя цена в Узбекистане", "listings_word": "объявл.", "rules": "Таможенные правила", "shipping_src": "Источник доставки",
         "car_price": "Цена авто", "shipping": "Доставка", "customs_duty": "Таможенная пошлина", "vat": "НДС",
         "utilization_fee": "Утилизационный сбор", "clearance_fee": "Сбор за оформление",
         "registration": "Регистрация", "km": "км", "count": "Объявл.", "years_span": "Годы",
         "no_data": "Подходящих объявлений в базе нет.", "estimate": "Оценочный расчёт.",
-        "metric": "Показатель", "value": "Значение", "price_band": "Диапазон цены", "spread": "Распределение",
+        "metric": "Показатель", "value": "Значение", "price_band": "Цена", "spread": "Сколько объявлений",
+        "avg": "Средняя цена", "typical": "Большинство объявлений", "extremes": "Самая низкая / высокая",
+        "count_all": "Объявлений", "dist_title": "Объявления по ценам",
         "widened": "Объявлений мало, поэтому диапазон лет расширен на ±1 год.",
         "small_sample": "Объявлений мало ({n}) — цена ориентировочная.",
     },
@@ -37,12 +41,14 @@ LABELS = {
         "p75": "Upper quartile (p75)", "range": "Range", "years": "Years", "sources": "Sources",
         "date": "Data date", "model": "Model", "year": "Year", "mileage": "Mileage", "price": "Price",
         "city": "City", "link": "Link", "open": "open", "item": "Item", "total": "Total",
-        "local_median": "Uzbekistan median", "rules": "Customs rules", "shipping_src": "Shipping source",
+        "local_median": "Average price in Uzbekistan", "listings_word": "listings", "rules": "Customs rules", "shipping_src": "Shipping source",
         "car_price": "Car price", "shipping": "Shipping", "customs_duty": "Customs duty", "vat": "VAT",
         "utilization_fee": "Utilization fee", "clearance_fee": "Clearance fee",
         "registration": "Registration", "km": "km", "count": "Listings", "years_span": "Years",
         "no_data": "No matching listings in the database.", "estimate": "Estimate.",
-        "metric": "Metric", "value": "Value", "price_band": "Price band", "spread": "Distribution",
+        "metric": "Metric", "value": "Value", "price_band": "Price", "spread": "How many listings",
+        "avg": "Average price", "typical": "Most listings", "extremes": "Cheapest / most expensive",
+        "count_all": "Listings", "dist_title": "Listings by price",
         "widened": "Few listings, so the year range was widened by ±1 year.",
         "small_sample": "Only {n} listings — treat the price as a rough guide.",
     },
@@ -76,7 +82,7 @@ def histogram(dist: list[dict], t: dict, width: int = 14) -> list[str]:
     peak = max((b["n"] for b in dist), default=0)
     if not peak:
         return []
-    lines = [f"| {t['price_band']} | {t['spread']} | {t['n']} |", "|---|:---|---:|"]
+    lines = [f"**{t['dist_title']}**", "", f"| {t['price_band']} | {t['spread']} | |", "|---|:---|---:|"]
     for b in dist:
         bar = "█" * max(1, round(width * b["n"] / peak)) if b["n"] else "·"
         lines.append(f"| {num(b['from_usd'])} – {num(b['to_usd'])} $ | {bar} | {b['n']} |")
@@ -91,10 +97,10 @@ def market_card(d: dict, t: dict) -> str | None:
             d.get("city", "").title() or None,
             f"{t['n']}: {d['n']}"]
     rows = [
-        f"| **{t['median']}** | **{usd(d.get('median'))}** |",
-        f"| {t['p25']} | {usd(d.get('p25'))} |",
-        f"| {t['p75']} | {usd(d.get('p75'))} |",
-        f"| {t['range']} | {usd(d.get('min'))} – {usd(d.get('max'))} |",
+        f"| **{t['avg']}** | **{usd(d.get('median'))}** |",
+        f"| {t['typical']} | {usd(d.get('p25'))} – {usd(d.get('p75'))} |",
+        f"| {t['extremes']} | {usd(d.get('min'))} / {usd(d.get('max'))} |",
+        f"| {t['count_all']} | {d.get('n')} |",
     ]
     sources = ", ".join(SOURCE_NAMES.get(s, s) for s in d.get("sources") or [])
     foot = f"<sub>{t['sources']}: {sources} · {t['date']}: {d.get('data_date', '—')}</sub>"
@@ -140,7 +146,10 @@ def import_card(d: dict, t: dict) -> str | None:
     lines.append(f"| **{t['total']}** | **{usd(d['total_usd'])}** | **{uzs(d['total_uzs'])}** |")
     local = d.get("local_uzbekistan") or {}
     if local.get("median"):
-        lines.append(f"| {t['local_median']} ({local.get('years', '')}, n={local.get('n')}) "
+        years = local.get("years", "")
+        first, _, last = years.partition("-")
+        years = first if first == last else years.replace("-", "–")
+        lines.append(f"| {t['local_median']} ({years}, {local.get('n')} {t['listings_word']}) "
                      f"| {usd(local['median'])} | {uzs(d.get('local_median_uzs'))} |")
     lines.append("")
     if d.get("verdict"):
