@@ -171,6 +171,19 @@ footer { display: none !important; }
 #ask button svg { width: 18px; height: 18px; }
 
 #chat .message .cb-agents { font-size: .85rem; color: var(--cb-muted); }
+#chat .cb-loader { position: relative; display: inline-block; width: 96px; height: 30px; vertical-align: middle; }
+#chat .cb-road { position: absolute; display: block; left: 0; width: 96px; bottom: 2px; height: 3px; opacity: .6;
+  background-image: linear-gradient(90deg, #8b5cf6 55%, transparent 55%); background-size: 18px 3px;
+  background-repeat: repeat-x; animation: cb-road .45s linear infinite; }
+#chat .cb-car { position: absolute; left: 34px; bottom: 5px; font-size: 22px; line-height: 1; display: inline-block;
+  transform: scaleX(-1); animation: cb-bounce .3s ease-in-out infinite alternate; }
+#chat .cb-dust { position: absolute; display: block; left: 22px; bottom: 7px; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--cb-muted); opacity: 0; animation: cb-dust .6s ease-out infinite; }
+@keyframes cb-road { from { background-position: 0 0; } to { background-position: -18px 0; } }
+@keyframes cb-bounce { from { transform: scaleX(-1) translateY(0); } to { transform: scaleX(-1) translateY(-2px); } }
+@keyframes cb-dust { 0% { opacity: .45; transform: translateX(0) scale(.6); }
+  100% { opacity: 0; transform: translateX(-18px) scale(1.4); } }
+@media (prefers-reduced-motion: reduce) { #chat .cb-road, #chat .cb-car, #chat .cb-dust { animation: none; } }
 #disclaimer { flex: 0 0 auto !important; padding: 6px 0 12px; min-height: 0 !important; }
 #disclaimer p { text-align: center; margin: 0; }
 #disclaimer sub { font-size: .75rem; color: var(--cb-muted); }

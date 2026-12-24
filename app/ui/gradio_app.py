@@ -1,4 +1,6 @@
 import json
+import re
+import threading
 import time
 import uuid
 from datetime import datetime
@@ -8,12 +10,18 @@ import gradio as gr
 
 from app.agent.agent import stream_answer
 from app.health import snapshot
+from app.llm import warm_up
 from app.ui.style import CSS, THEME
 from app.ui.texts import LANGUAGES, TEXT
 
 FEEDBACK_FILE = Path("eval/feedback.jsonl")
 BOT_AVATAR = Path(__file__).parent / "assets" / "bot.svg"
 LOGO_SVG = BOT_AVATAR.read_text(encoding="utf-8").replace("<svg ", '<svg class="cb-logo" ', 1)
+LOADER = ('<span class="cb-loader" aria-label="loading"><span class="cb-road"></span>'
+          '<span class="cb-car">🚗</span><span class="cb-dust"></span></span>')
+TOKEN_RE = re.compile(r"\*\*.+?\*\*|\[[^\]]+\]\([^)]+\)|<sub>.*?</sub>|\S+|\s+")
+TYPE_STEP = 3
+TYPE_DELAY = 0.025
 FLAGS = {"uz": "🇺🇿", "ru": "🇷🇺", "en": "🇬🇧"}
 LANGUAGE_CHOICES = [(f"{FLAGS[code]}  {name}", code) for code, name in LANGUAGES.items()]
 
@@ -91,14 +99,23 @@ def respond(message: str, history: list, session_id: str, lang: str, details: bo
     draft = ""
     status = t["thinking"]
 
-    def render() -> list[dict]:
-        if text.strip():
-            body = "\n\n".join([text.strip(), *cards])
+    def render(shown: str | None = None, with_cards: bool = False) -> list[dict]:
+        if shown is None:
+            body = LOADER
         else:
-            working = " · ".join(t["agents"][a] for a in active if a in t["agents"])
-            line = f"_{working} {t['agents']['working']}_" if working else f"_{status}_"
-            body = "\n\n".join([line, *cards])
+            body = "\n\n".join([shown, *cards] if with_cards else [shown])
         return [*history, *(steps if details else []), {"role": "assistant", "content": body}]
+
+    def typewriter():
+        tokens = TOKEN_RE.findall(text.strip())
+        for i in range(0, len(tokens), TYPE_STEP):
+            yield render("".join(tokens[:i + TYPE_STEP]) + " ▍"), ""
+            time.sleep(TYPE_DELAY)
+        yield render(text.strip()), ""
+        for n in range(1, len(cards) + 1):
+            yield [*history, *(steps if details else []),
+                   {"role": "assistant", "content": "\n\n".join([text.strip(), *cards[:n]])}], ""
+            time.sleep(0.12)
 
     yield render(), ""
     for event in stream_answer(message, thread_id=session_id, ui_language=lang):
@@ -148,6 +165,8 @@ def respond(message: str, history: list, session_id: str, lang: str, details: bo
             status = t["checking"]
         elif kind == "done":
             text = draft + (f"\n\n<sub>⏱ {event['seconds']} s</sub>" if details else "")
+            yield from typewriter()
+            return
         yield render(), ""
 
 
@@ -235,5 +254,6 @@ with gr.Blocks(title="CarBot", fill_height=True, fill_width=True) as demo:
 
 
 if __name__ == "__main__":
+    threading.Thread(target=warm_up, daemon=True).start()
     demo.queue(default_concurrency_limit=1).launch(server_name="127.0.0.1", server_port=7860, theme=THEME, css=CSS,
                                                    allowed_paths=[str(BOT_AVATAR.parent)])
