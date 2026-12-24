@@ -283,10 +283,11 @@ with gr.Blocks(title="CarBot", fill_height=True, fill_width=True) as demo:
         gr.HTML(brand_html(), elem_id="nav-brand")
         new = gr.Button(f"＋  {TEXT['uz']['new_chat']}", variant="secondary", elem_id="newchat")
         chats_label = gr.HTML(section(TEXT["uz"]["chats"]), elem_id="chats-label")
-        history = gr.Radio([], show_label=False, container=False, elem_id="history")
+        history = gr.Radio([], label=TEXT["uz"]["chats"], show_label=False, container=False, elem_id="history")
         with gr.Column(elem_id="nav-bottom"):
             settings_label = gr.HTML(section(TEXT["uz"]["settings"]), elem_id="settings-label")
-            language = gr.Radio(LANGUAGE_CHOICES, value="uz", show_label=False, container=False, elem_id="lang")
+            language = gr.Radio(LANGUAGE_CHOICES, value="uz", label=TEXT["uz"]["language"], show_label=False,
+                                container=False, elem_id="lang")
             details = gr.Checkbox(label=TEXT["uz"]["details"], value=False, elem_id="details")
             delete = gr.Button(TEXT["uz"]["delete_chat"], size="sm", variant="secondary", elem_id="delete-chat")
             with gr.Accordion(TEXT["uz"]["about"], open=False, elem_id="about-box") as about_box:

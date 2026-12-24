@@ -32,3 +32,5 @@
 {"id": "find_ru_1", "q": "Подбери кроссовер до 25 тыс долларов, автомат", "lang": "ru", "expect_tools": ["car_finder"]}
 {"id": "find_en_1", "q": "Find me an electric car under $30,000", "lang": "en", "expect_tools": ["car_finder"]}
 {"id": "typo_uz_2", "history": ["2019 Cobalt avtomat qancha turadi?"], "q": "2024-yilgi treker narxi qancha", "lang": "uz", "expect_tools": ["market_stats"]}
+{"id": "regions_uz_1", "q": "menga hozirgi cobalt narxalarining eng arzoni qaysi viloyatda ekanini topib ber", "lang": "uz", "expect_tools": ["region_prices"]}
+{"id": "regions_ru_1", "q": "В каком городе дешевле всего Gentra?", "lang": "ru", "expect_tools": ["region_prices"]}
