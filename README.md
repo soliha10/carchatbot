@@ -102,19 +102,35 @@ Toza clone'da 1–8-qadamlar modellarni yuklab olishdan tashqari ~1 daqiqa oladi
 - What should I check before buying a used car with a gas cylinder?
 - Decode VIN KMHL14JA5MA123456 and tell me what car it is
 
-## Qanday ishlaydi
+## Qanday ishlaydi: multi-agent arxitektura
 
-| Qatlam | Vazifasi |
-|---|---|
-| `app/agent/rewriter.py` | So'rovdan til, model (taxalluslar bo'yicha: jentra → Gentra), yil, shahar, dvigatel hajmi, byudjet va xorijiy bozorni deterministik ajratadi |
-| `app/agent/agent.py` | LangChain `create_agent`: 9 ta tool, suhbat xotirasi, streaming |
-| `app/agent/cards.py` | Tool natijalarini jadval-kartaga aylantiradi (raqamlarni model emas, kod yozadi) |
-| `app/agent/guard.py` | Javobdagi har bir raqam, foiz va mashina nomi tool natijalarida borligini tekshiradi; bo'lmasa modelga qayta yozdiradi yoki tasdiqlanmagan gaplarni olib tashlaydi |
-| `app/tools/market.py` | Lokal statistika (median, p25, p75), byudjet bo'yicha modellar, olib kelish narxi — barcha hisob Python'da |
-| `app/tools/knowledge.py` | Gibrid qidiruv: pgvector + full-text, RRF bilan birlashtiriladi |
-| `app/tools/vin.py` | VIN dekodlash, NHTSA vPIC (bepul, kalitsiz) |
-| `app/cache.py` | Kurs, internet qidiruvi va VIN natijalari uchun TTL kesh |
-| `data/seed/import_rules.json` | Bojxona qoidalari manba havolasi va sanasi bilan; kodda raqam yo'q |
+Har bir ishni alohida agent bajaradi. Orkestrator (LangGraph) savolga qarab kerakli agentlarni tanlaydi, mustaqil agentlar parallel ishlaydi.
+
+```
+                 ┌──────────────────────── Orkestrator (rewriter + LangGraph) ────────────────────────┐
+ savol ──► til, model, yil, shahar, byudjet, VIN, xorijiy narx aniqlanadi ──► kerakli agentlar tanlanadi
+                 │                 │                    │                          │
+          📊 Lokal bozor     🌐 Internet agenti   📚 Maslahat agenti        🔑 VIN (NHTSA vPIC)
+          (SQL: narx,        (SearXNG + LLM:      (pgvector + full-text)
+          e'lon, byudjet)     xorijiy narx)
+                 │                 │                    │
+                 │           ⚖️ Solishtirish agenti (bojxona, QQS, yig'imlar, lokal narx bilan solishtirish)
+                 │                 │                    │
+                 └────────────► ✍️ Javob agenti ◄───────┘
+                                (oddiy tildagi xulosa; raqamlar guard bilan tekshiriladi)
+```
+
+| Agent | Fayl | LLM |
+|---|---|---|
+| Orkestrator | `app/agent/orchestrator.py`, `app/agent/rewriter.py` | Yo'q |
+| Lokal bozor | `app/tools/market.py`, `app/tools/listings.py` | Yo'q |
+| Internet | `app/tools/web.py` + narxni ajratib olish | Ha (bitta qisqa chaqiruv) |
+| Solishtirish | `app/tools/market.py` (`landed_cost`) | Yo'q |
+| Maslahat | `app/tools/knowledge.py` | Yo'q |
+| Javob | `app/agent/summaries.py` (narx/e'lon/byudjet/import — 3 tilda shablon), maslahat uchun LLM | Faqat maslahatda |
+| Umumiy (boshqa savollar) | `app/agent/agent.py` — ReAct agent | Ha |
+
+Natija: narx, e'lon, byudjet va olib kelish savollariga javob 1 soniya atrofida; raqamlarni model emas, kod chiqaradi. Jadvallar (`app/agent/cards.py`) va xulosalar oddiy foydalanuvchi tushunadigan tilda. Bazadagi bo'lib to'lash e'lonlari va g'ayrioddiy narxlar yuklashda chiqarib tashlanadi.
 
 Bojxona qoidalari manbasi: [hbr.uz](https://hbr.uz/maqola/avtomobil-rasmiylashtirish-narxi) (2026-yil holatiga). Hisob taxminiy, aniq summa uchun bojxona brokeriga murojaat qiling.
 
