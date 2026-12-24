@@ -106,3 +106,13 @@ def test_regions_summary_names_cheapest_city():
     text = summaries.regions_summary(r, data, "uz")
     assert "**Farg'ona**" in text and "6 200 $" in text and "3 500 $" in text and "Andijon" in text
     assert "yilni ham" in text
+
+
+@pytest.mark.parametrize("language, expected", [("uz", "Toshkentda Chevrolet Cobalt"), ("ru", "В городе Ташкент"),
+                                                ("en", "In Tashkent, a Chevrolet Cobalt")])
+def test_price_summary_names_the_city(language, expected, monkeypatch):
+    monkeypatch.setattr(summaries, "som", lambda *a, **k: "≈ 117 mln")
+    r = parse_request("Toshkentda Cobalt narxi qancha?")
+    data = {"n": 121, "make": "Chevrolet", "model": "Cobalt", "median": 9700, "p25": 8900, "p75": 10775,
+            "city": "ташкент"}
+    assert summaries.price_summary(r, data, language).startswith(expected)

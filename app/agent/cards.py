@@ -112,12 +112,12 @@ def histogram(dist: list[dict], t: dict, width: int = 14) -> list[str]:
     return lines
 
 
-def market_card(d: dict, t: dict) -> str | None:
+def market_card(d: dict, t: dict, language: str = "uz") -> str | None:
     if not d.get("n"):
         return f"#### {t['market']}\n{t['no_data']}"
     head = f"#### {t['market']} · {d.get('make', '')} {d.get('model', '')}"
     meta = [f"{t['years']}: {d['years']}" if d.get("years") else None,
-            d.get("city", "").title() or None,
+            local_city(d["city"], language) if d.get("city") else None,
             f"{t['n']}: {d['n']}"]
     rows = [
         f"| **{t['avg']}** | **{usd(d.get('median'))}** |",
@@ -292,7 +292,7 @@ def render_card(tool: str, content: str, language: str) -> str | None:
     if isinstance(data, dict) and data.get("error"):
         return None
     if tool == "market_stats" and isinstance(data, dict):
-        return market_card(data, t)
+        return market_card(data, t, language)
     if tool == "search_listings" and isinstance(data, list):
         return listings_card(data, t, language)
     if tool == "budget_options" and isinstance(data, list):

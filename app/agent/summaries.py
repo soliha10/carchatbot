@@ -11,7 +11,7 @@ TRANSMISSION = {
 
 T = {
     "uz": {
-        "price": "{car} bozorda o'rtacha **{median}** ({median_som}) turadi. Ko'pchilik e'lonlar **{low} – {high}** "
+        "price": "{where}{car} bozorda o'rtacha **{median}** ({median_som}) turadi. Ko'pchilik e'lonlar **{low} – {high}** "
                  "oralig'ida.",
         "price_none": "{car} bo'yicha bazada mos e'lon topilmadi. Yilni yoki modelni boshqacha yozib ko'ring.",
         "widened": "E'lonlar kam bo'lgani uchun {years} yillar ham hisobga olindi.",
@@ -56,7 +56,7 @@ T = {
         "and": "va",
     },
     "ru": {
-        "price": "{car} на рынке стоит в среднем **{median}** ({median_som}). Большинство объявлений — "
+        "price": "{where}{car} на рынке стоит в среднем **{median}** ({median_som}). Большинство объявлений — "
                  "**{low} – {high}**.",
         "price_none": "По {car} подходящих объявлений в базе нет. Попробуйте указать другой год или модель.",
         "widened": "Объявлений мало, поэтому учтены также {years} годы.",
@@ -99,7 +99,7 @@ T = {
         "and": "и",
     },
     "en": {
-        "price": "A {car} sells for **{median}** on average ({median_som}). Most listings are between "
+        "price": "{where}a {car} sells for **{median}** on average ({median_som}). Most listings are between "
                  "**{low} and {high}**.",
         "price_none": "No matching listings for the {car}. Try a different year or model.",
         "widened": "There were few listings, so {years} were included too.",
@@ -186,7 +186,7 @@ def city_name(city: str, language: str) -> str:
         return capitalize(aliases[1])
     if language in ("uz", "en"):
         return capitalize(transliterate(city))
-    return city
+    return capitalize(city)
 
 
 def car_name(request, language: str, data: dict | None = None) -> str:
@@ -213,8 +213,12 @@ def price_summary(request, data: dict, language: str, derived: list | None = Non
     car = car_name(request, language, data)
     if not data or not data.get("n"):
         return t["price_none"].format(car=car)
-    lines = [t["price"].format(car=car, median=money(data["median"]), median_som=som(data["median"], language, derived),
-                               low=money(data["p25"]), high=money(data["p75"]))]
+    city = data.get("city") or request.city
+    where = CITY_PREFIX[language].format(city=city_name(city, language)) if city else ""
+    text = t["price"].format(where=where, car=car, median=money(data["median"]),
+                             median_som=som(data["median"], language, derived), low=money(data["p25"]),
+                             high=money(data["p75"]))
+    lines = [text[0].upper() + text[1:]]
     if data.get("note_code") == "widened":
         lines.append(t["widened"].format(years=data.get("years", "").replace("-", "–")))
     elif data.get("warning_code") == "small_sample":
