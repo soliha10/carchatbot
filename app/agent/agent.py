@@ -24,6 +24,12 @@ from app.tools.web import fetch_page, web_search
 TOOLS = [market_stats, search_listings, budget_options, landed_cost, fx_rate,
          knowledge_search, web_search, fetch_page]
 RECURSION_LIMIT = 14
+DB_DOWN_TEXT = {
+    "uz": "Ma'lumotlar bazasi ishlamayapti. Docker Desktop'ni yoqing va `docker compose up -d --wait` ni ishga tushiring.",
+    "ru": "База данных недоступна. Запустите Docker Desktop и выполните `docker compose up -d --wait`.",
+    "en": "The database is not running. Start Docker Desktop and run `docker compose up -d --wait`.",
+}
+DB_ERRORS = {"PoolTimeout", "OperationalError"}
 ERROR_TEXT = {
     "uz": "Kechirasiz, javob tayyorlashda xatolik bo'ldi ({error}). Savolni aniqroq qilib qayta bering.",
     "ru": "Извините, произошла ошибка ({error}). Попробуйте переформулировать вопрос.",
@@ -80,7 +86,9 @@ def stream_answer(user_text: str, thread_id: str) -> Iterator[dict]:
                     elif isinstance(m, ToolMessage):
                         yield {"type": "tool_result", "tool": m.name, "content": str(m.content)}
     except Exception as e:
-        yield {"type": "token", "text": ERROR_TEXT[request.language].format(error=type(e).__name__)}
+        name = type(e).__name__
+        text = DB_DOWN_TEXT if name in DB_ERRORS else ERROR_TEXT
+        yield {"type": "token", "text": text[request.language].format(error=name)}
     yield {"type": "done", "seconds": round(time.perf_counter() - started, 1)}
 
 
