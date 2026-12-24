@@ -7,3 +7,4 @@ data/raw/
 .DS_Store
 eval/results/*
 !eval/results/latest.md
+eval/feedback.jsonl
