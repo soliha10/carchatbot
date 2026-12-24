@@ -68,3 +68,9 @@ def test_budget(text, budget):
 ])
 def test_intent_routing(text, intent):
     assert parse_request(text).intent == intent
+
+
+def test_transmission():
+    assert parse_request("Gentra 2019 avtomat").transmission == "automatic"
+    assert parse_request("Spark mexanika qancha").transmission == "manual"
+    assert parse_request("Cobalt 2020").transmission is None

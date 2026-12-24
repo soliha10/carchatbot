@@ -63,6 +63,18 @@ def parse(content: str):
         return None
 
 
+def histogram(dist: list[dict], width: int = 18) -> list[str]:
+    peak = max((b["n"] for b in dist), default=0)
+    if not peak:
+        return []
+    lines = ["```"]
+    for b in dist:
+        bar = "█" * max(1, round(width * b["n"] / peak)) if b["n"] else ""
+        lines.append(f"{num(b['from_usd']):>8} – {num(b['to_usd']):<8} $ {bar} {b['n']}")
+    lines.append("```")
+    return lines
+
+
 def market_card(d: dict, t: dict) -> str | None:
     if not d.get("n"):
         return f"**{t['market']}** · {t['no_data']}"
@@ -79,7 +91,9 @@ def market_card(d: dict, t: dict) -> str | None:
     sources = ", ".join(SOURCE_NAMES.get(s, s) for s in d.get("sources") or [])
     foot = f"<sub>{t['sources']}: {sources} · {t['date']}: {d.get('data_date', '—')}</sub>"
     notes = [f"> ⚠️ {d[k]}" for k in ("note", "warning") if d.get(k)]
-    return "\n".join([head, " · ".join(m for m in meta if m), "", "| | |", "|---|---|", *rows, "", *notes, foot])
+    chart = histogram(d.get("distribution") or [])
+    return "\n".join([head, " · ".join(m for m in meta if m), "", "| | |", "|---|---|", *rows, "", *chart,
+                      *notes, foot])
 
 
 def listings_card(rows: list, t: dict) -> str | None:
@@ -133,6 +147,26 @@ def import_card(d: dict, t: dict) -> str | None:
     return "\n".join(lines)
 
 
+VIN_LABELS = {
+    "uz": ("VIN ma'lumoti", "Marka va model", "Yil", "Dvigatel", "Yoqilg'i", "Kuzov", "Uzatma", "Zavod davlati"),
+    "ru": ("Данные по VIN", "Марка и модель", "Год", "Двигатель", "Топливо", "Кузов", "КПП", "Страна завода"),
+    "en": ("VIN data", "Make and model", "Year", "Engine", "Fuel", "Body", "Transmission", "Plant country"),
+}
+
+
+def vin_card(d: dict, language: str) -> str | None:
+    if not d.get("make"):
+        return None
+    title, *names = VIN_LABELS.get(language, VIN_LABELS["uz"])
+    values = [f"{d.get('make')} {d.get('model') or ''} {d.get('trim') or ''}".strip(), d.get("year"),
+              f"{num(d['engine_cc'])} sm³" if d.get("engine_cc") else None, d.get("fuel"), d.get("body"),
+              d.get("transmission"), d.get("plant_country")]
+    rows = [f"| {n} | {v} |" for n, v in zip(names, values) if v]
+    notes = [f"> ⚠️ {d['warning']}"] if d.get("warning") else []
+    return "\n".join([f"**{title}: `{d['vin']}`**", "", "| | |", "|---|---|", *rows, "", *notes,
+                      "<sub>NHTSA vPIC · https://vpic.nhtsa.dot.gov</sub>"])
+
+
 def render_card(tool: str, content: str, language: str) -> str | None:
     data = parse(content)
     if data is None:
@@ -148,4 +182,6 @@ def render_card(tool: str, content: str, language: str) -> str | None:
         return budget_card(data, t)
     if tool == "landed_cost" and isinstance(data, dict):
         return import_card(data, t)
+    if tool == "decode_vin" and isinstance(data, dict):
+        return vin_card(data, language)
     return None

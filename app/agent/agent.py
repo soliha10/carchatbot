@@ -14,16 +14,17 @@ from app.agent.cards import render_card
 from app.agent.guard import GUARD_TAG, GroundingGuard
 from app.agent.prompts import SYSTEM_PROMPT
 from app.context import CarContext
-from app.agent.rewriter import Request, apply_followup, parse_request
+from app.agent.rewriter import Request, apply_followup, apply_vin, parse_request
 from app.llm import llm
 from app.tools.fx import fx_rate
 from app.tools.knowledge import hybrid_search, knowledge_search
 from app.tools.listings import search_listings
 from app.tools.market import budget_options, landed_cost, market_stats
+from app.tools.vin import decode_vin
 from app.tools.web import fetch_page, web_search
 
 TOOLS = [market_stats, search_listings, budget_options, landed_cost, fx_rate,
-         knowledge_search, web_search, fetch_page]
+         knowledge_search, decode_vin, web_search, fetch_page]
 RECURSION_LIMIT = 14
 DB_DOWN_TEXT = {
     "uz": "Ma'lumotlar bazasi ishlamayapti. Docker Desktop'ni yoqing va `docker compose up -d --wait` ni ishga tushiring.",
@@ -52,10 +53,21 @@ def get_agent():
 def stream_answer(user_text: str, thread_id: str) -> Iterator[dict]:
     started = time.perf_counter()
     request = apply_followup(parse_request(user_text), LAST_REQUEST.get(thread_id), user_text)
+    vin_result = None
+    if request.vin:
+        yield {"type": "tool_call", "tool": "decode_vin", "args": {"vin": request.vin}}
+        vin_result = decode_vin.invoke({"vin": request.vin})
+        vin_json = json.dumps(vin_result, ensure_ascii=False)
+        yield {"type": "tool_result", "tool": "decode_vin", "content": vin_json}
+        if card := render_card("decode_vin", vin_json, request.language):
+            yield {"type": "card", "tool": "decode_vin", "markdown": card}
+        request = apply_vin(request, vin_result)
     LAST_REQUEST[thread_id] = request
     yield {"type": "request", "request": request.model_dump(exclude_none=True)}
     config = {"configurable": {"thread_id": thread_id}, "recursion_limit": RECURSION_LIMIT}
     content = f"{request.hint()}\n{user_text}"
+    if vin_result is not None:
+        content += f"\n\n[decode_vin result — already shown to the user]\n{json.dumps(vin_result, ensure_ascii=False)}"
     if request.intent == "advice":
         query = f"{request.make or ''} {request.model or ''} {user_text}".strip()
         yield {"type": "tool_call", "tool": "knowledge_search", "args": {"query": query}}
@@ -69,6 +81,20 @@ def stream_answer(user_text: str, thread_id: str) -> Iterator[dict]:
             context = "\n\n".join(f"Source: {h['source']}\n{h['content']}" for h in hits)
             content += ("\n\n[knowledge base results — answer from these, cite the source names]\n"
                         f"{context}")
+    if request.intent == "price" and request.model and not request.from_country:
+        args = {k: v for k, v in {"model": request.model, "make": request.make, "year_from": request.year_from,
+                                  "year_to": request.year_to, "transmission": request.transmission,
+                                  "city": request.city}.items() if v}
+        yield {"type": "tool_call", "tool": "market_stats", "args": args}
+        try:
+            result = json.dumps(market_stats.invoke(args), ensure_ascii=False)
+        except Exception as e:
+            result = json.dumps({"error": type(e).__name__})
+        yield {"type": "tool_result", "tool": "market_stats", "content": result}
+        if card := render_card("market_stats", result, request.language):
+            yield {"type": "card", "tool": "market_stats", "markdown": card}
+        content += ("\n\n[market_stats result — already shown to the user as a table; do not call it again, "
+                    f"write the short conclusion]\n{result}")
     if request.intent == "budget":
         args = {"max_price_usd": request.budget_usd}
         yield {"type": "tool_call", "tool": "budget_options", "args": args}

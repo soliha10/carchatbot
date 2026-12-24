@@ -18,6 +18,7 @@ TOOLS
 - landed_cost: full cost of importing a foreign car. Pass model too, to compare with the local median
   (returns difference_usd, difference_uzs and cheaper = "local" or "import").
 - fx_rate: official CBU exchange rate.
+- decode_vin: make, model, year, engine size and fuel from a 17-character VIN (NHTSA vPIC).
 - knowledge_search: model strengths/weaknesses, buying checklists, EVs, gas cylinders, customs explanation.
 - web_search / fetch_page: foreign market prices, news, models not in the database.
 

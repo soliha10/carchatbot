@@ -5,6 +5,7 @@ from pydantic import BaseModel
 
 from app.catalog import find_model
 from app.cities import find_city
+from app.tools.vin import find_vin
 
 UZ_CYRILLIC_RE = re.compile(r"[ўқғҳ]", re.I)
 CYRILLIC_RE = re.compile(r"[а-яё]", re.I)
@@ -44,6 +45,10 @@ ADVICE_WORDS_RE = re.compile(
     r"|проблем|недостат|плюс|минус|совет|проверить|стоит ли|таможн|электромобил|газ",
     re.I,
 )
+TRANSMISSION_RE = {
+    "automatic": re.compile(r"avtomat|automatic|\bauto\b|автомат", re.I),
+    "manual": re.compile(r"mexanik|mexanika|mehanika|manual|механик|механ", re.I),
+}
 COUNTRIES = {
     "KR": r"kore|корея|кореи|south korea",
     "CN": r"xitoy|china|chinese|китай|китая",
@@ -67,6 +72,9 @@ class Request(BaseModel):
 
     intent: str | None = None
     followup: bool = False
+    vin: str | None = None
+    fuel: str | None = None
+    transmission: str | None = None
 
     def suggested_tools(self) -> list[str]:
         return {
@@ -91,6 +99,8 @@ class Request(BaseModel):
             parts.append(f"engine_cc: {self.engine_cc}")
         if self.budget_usd:
             parts.append(f"budget: up to {self.budget_usd} USD")
+        if self.vin:
+            parts.append(f"VIN {self.vin} already decoded (see decode_vin result)")
         if self.followup:
             parts.append("car and years carried over from the previous question")
         if tools := self.suggested_tools():
@@ -174,7 +184,24 @@ def parse_request(text: str) -> Request:
         engine_cc=detect_engine_cc(text),
         budget_usd=budget,
         intent=detect_intent(text, bool(found), budget, country),
+        vin=find_vin(text),
+        transmission=next((k for k, rx in TRANSMISSION_RE.items() if rx.search(text)), None),
     )
+
+
+def apply_vin(request: Request, decoded: dict) -> Request:
+    if not decoded.get("model"):
+        return request
+    found = detect_model(f"{decoded.get('make', '')} {decoded['model']}")
+    make, model = found if found else (decoded.get("make"), decoded["model"])
+    data = request.model_dump()
+    data.update(make=make, model=model, engine_cc=request.engine_cc or decoded.get("engine_cc"),
+                fuel=decoded.get("fuel"))
+    if decoded.get("year") and not request.year_from:
+        data.update(year_from=decoded["year"], year_to=decoded["year"])
+    if request.intent is None:
+        data["intent"] = "price"
+    return Request(**data)
 
 
 def apply_followup(request: Request, previous: Request | None, text: str) -> Request:

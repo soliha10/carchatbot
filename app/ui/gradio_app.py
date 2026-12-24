@@ -18,6 +18,7 @@ TOOLS = {
     "budget_options": ("💰", "Byudjet bo'yicha modellar"),
     "landed_cost": ("🚢", "Olib kelish narxi"),
     "fx_rate": ("💱", "Valyuta kursi (CBU)"),
+    "decode_vin": ("🔑", "VIN dekodlash"),
     "knowledge_search": ("📚", "Bilimlar bazasi"),
     "web_search": ("🌐", "Internetdan qidirish"),
     "fetch_page": ("📄", "Sahifani o'qish"),
@@ -27,7 +28,7 @@ ARG_NAMES = {
     "model": "model", "make": "brend", "year_from": "yildan", "year_to": "yilgacha", "city": "shahar",
     "transmission": "uzatma", "max_price_usd": "narx ≤ $", "min_price_usd": "narx ≥ $", "price": "narx",
     "currency": "valyuta", "year": "yil", "engine_cc": "dvigatel, sm³", "fuel": "yoqilg'i",
-    "from_country": "davlat", "query": "so'rov", "url": "sahifa", "limit": "soni",
+    "from_country": "davlat", "query": "so'rov", "url": "sahifa", "limit": "soni", "vin": "VIN",
 }
 
 EXAMPLES = [
@@ -79,6 +80,8 @@ def summarize_result(tool: str, content: str) -> str:
         return "\n".join(f"- [{r.get('title') or r.get('url')}]({r.get('url')})" for r in data[:5]) or "—"
     if tool == "knowledge_search" and isinstance(data, list):
         return "\n".join(f"- {r.get('source')}" for r in data) or "—"
+    if tool == "decode_vin" and isinstance(data, dict):
+        return "Natija jadval sifatida quyida ko'rsatildi."
     if tool == "fx_rate" and isinstance(data, dict):
         return f"1 {data.get('currency')} = **{data.get('uzs_per_unit')}** so'm ({data.get('date')})"
     if isinstance(data, list):
