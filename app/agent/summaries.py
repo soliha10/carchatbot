@@ -38,6 +38,14 @@ T = {
         "ask_shipping": "O'zbekistongacha yetkazib berish narxi (masalan, 2 000 $) — bu yo'nalish bo'yicha "
                         "ishonchli ma'lumotim yo'q",
         "web_failed": "Xorijdagi narxni internetdan topa olmadim.",
+        "find": "Shartlaringizga mos **{total} ta e'lon** topildi. Eng foydalisi — **{car}**, {year} yil, "
+                "**{price}** ({deal}, {city}).",
+        "find_none": "Shartlaringizga mos e'lon topilmadi. Byudjetni oshirib yoki talablarni yumshatib ko'ring.",
+        "find_deal_below": "bozor narxidan {pct}% arzon",
+        "find_deal_fair": "bozor narxida",
+        "find_suspicious": "Yana {n} ta e'lon bozordan juda arzon bo'lgani uchun ko'rsatilmadi — bunday "
+                           "e'lonlarda aldov yoki xato bo'lishi mumkin.",
+        "find_tip": "Maslahat: tanlaganingizni ustaga ko'rsating va hujjatlarini tekshiring.",
         "and": "va",
     },
     "ru": {
@@ -66,6 +74,14 @@ T = {
         "ask_shipping": "стоимость доставки до Узбекистана (например, 2 000 $) — надёжных данных по этому "
                         "направлению у меня нет",
         "web_failed": "Не удалось найти цену за рубежом в интернете.",
+        "find": "Под ваши условия найдено **{total} объявл.** Самое выгодное — **{car}**, {year} г., "
+                "**{price}** ({deal}, {city}).",
+        "find_none": "Подходящих объявлений нет. Попробуйте увеличить бюджет или смягчить требования.",
+        "find_deal_below": "на {pct}% дешевле рынка",
+        "find_deal_fair": "по рыночной цене",
+        "find_suspicious": "Ещё {n} объявл. не показаны: они слишком дешевле рынка, это может быть обман или "
+                           "ошибка.",
+        "find_tip": "Совет: покажите выбранную машину мастеру и проверьте документы.",
         "and": "и",
     },
     "en": {
@@ -94,6 +110,14 @@ T = {
         "ask_shipping": "the shipping cost to Uzbekistan (e.g. $2,000) — I don't have reliable data for this "
                         "route",
         "web_failed": "I couldn't find the price abroad online.",
+        "find": "Found **{total} listings** that match. The best deal is a **{year} {car}** for **{price}** "
+                "({deal}, {city}).",
+        "find_none": "No listings match. Try a higher budget or fewer requirements.",
+        "find_deal_below": "{pct}% below market",
+        "find_deal_fair": "at market price",
+        "find_suspicious": "{n} more listings were hidden because they are far below market — these are often "
+                           "scams or mistakes.",
+        "find_tip": "Tip: have a mechanic check the car and verify the documents.",
         "and": "and",
     },
 }
@@ -220,7 +244,26 @@ def import_summary(request, data: dict, web: dict | None, language: str, derived
     return " ".join(parts)
 
 
+def finder_summary(request, data: dict, language: str) -> str:
+    t = T[language]
+    cars = data.get("cars") or []
+    if not cars:
+        return t["find_none"]
+    best = cars[0]
+    pct = best["below_market_pct"]
+    deal = t["find_deal_below"].format(pct=pct) if pct >= 5 else t["find_deal_fair"]
+    city = city_name(best["city"], language) if best.get("city") else "—"
+    parts = [t["find"].format(total=data.get("total_matches", len(cars)), car=f"{best['make']} {best['model']}",
+                              year=best["year"], price=money(best["price_usd"]), deal=deal, city=city)]
+    if data.get("suspicious_hidden"):
+        parts.append(t["find_suspicious"].format(n=data["suspicious_hidden"]))
+    parts.append(t["find_tip"])
+    return " ".join(parts)
+
+
 def summarize(request, results: dict, language: str, derived: list | None = None) -> str | None:
+    if request.intent == "find" and "finder" in results:
+        return finder_summary(request, results["finder"], language)
     if request.intent == "price" and "market" in results:
         return price_summary(request, results["market"], language, derived)
     if request.intent == "listings" and isinstance(results.get("listings"), list):

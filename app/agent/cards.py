@@ -1,5 +1,24 @@
 import json
 
+from app.cities import CITY_ALIASES
+
+CYR_TO_LAT = dict(zip("абвгдеёжзийклмнопрстуфхцчшщъыьэюяўқғҳ",
+                      ["a", "b", "v", "g", "d", "e", "yo", "j", "z", "i", "y", "k", "l", "m", "n", "o", "p", "r", "s",
+                       "t", "u", "f", "x", "ts", "ch", "sh", "sh", "", "i", "", "e", "yu", "ya", "o'", "q", "g'", "h"]))
+
+
+def local_city(city: str | None, language: str) -> str:
+    if not city:
+        return "—"
+    aliases = CITY_ALIASES.get(city.lower(), [])
+    if language == "uz" and aliases:
+        return aliases[0].title()
+    if language == "en" and len(aliases) > 1:
+        return aliases[1].title()
+    if language in ("uz", "en"):
+        return "".join(CYR_TO_LAT.get(ch.lower(), ch) for ch in city).title()
+    return city.title()
+
 LABELS = {
     "uz": {
         "market": "Lokal bozor narxi", "listings": "E'lonlar", "budget": "Byudjet bo'yicha modellar",
@@ -112,7 +131,7 @@ def market_card(d: dict, t: dict) -> str | None:
                       *chart, "" if chart else "", *notes, "" if notes else "", foot])
 
 
-def listings_card(rows: list, t: dict) -> str | None:
+def listings_card(rows: list, t: dict, language: str = "uz") -> str | None:
     if not rows:
         return f"**{t['listings']}** · {t['no_data']}"
     lines = [f"#### {t['listings']} · {len(rows)}", "",
@@ -122,7 +141,7 @@ def listings_card(rows: list, t: dict) -> str | None:
         mileage = f"{num(r.get('mileage_km'))} {t['km']}" if r.get("mileage_km") else "—"
         src = SOURCE_NAMES.get(r.get("source"), r.get("source"))
         lines.append(f"| {r.get('make', '')} {r.get('model', '')} | {r.get('year') or '—'} | {mileage} "
-                     f"| **{usd(r.get('price_usd'))}** | {r.get('city') or '—'} | [{src}]({r.get('url')}) |")
+                     f"| **{usd(r.get('price_usd'))}** | {local_city(r.get('city'), language)} | [{src}]({r.get('url')}) |")
     return "\n".join(lines)
 
 
@@ -187,6 +206,44 @@ def vin_card(d: dict, language: str) -> str | None:
                       "<sub>NHTSA vPIC · https://vpic.nhtsa.dot.gov</sub>"])
 
 
+FINDER = {
+    "uz": {"title": "Siz uchun topilgan mashinalar", "car": "Mashina", "year": "Yil", "km": "Probeg",
+           "price": "Narx", "deal": "Bozorga nisbatan", "city": "Shahar", "link": "E'lon", "below": "arzon",
+           "fair": "bozor narxida", "above": "qimmat", "none": "Shartlarga mos e'lon topilmadi."},
+    "ru": {"title": "Подобранные машины", "car": "Машина", "year": "Год", "km": "Пробег", "price": "Цена",
+           "deal": "К рынку", "city": "Город", "link": "Объявл.", "below": "дешевле", "fair": "по рынку",
+           "above": "дороже", "none": "Подходящих объявлений не найдено."},
+    "en": {"title": "Cars found for you", "car": "Car", "year": "Year", "km": "Mileage", "price": "Price",
+           "deal": "vs market", "city": "City", "link": "Listing", "below": "below", "fair": "at market",
+           "above": "above", "none": "No matching listings found."},
+}
+
+
+def deal_label(pct: int, f: dict) -> str:
+    if pct >= 5:
+        return f"🟢 {pct}% {f['below']}"
+    if pct <= -5:
+        return f"🔴 {-pct}% {f['above']}"
+    return f"⚪ {f['fair']}"
+
+
+def finder_card(data: dict, language: str) -> str:
+    f = FINDER.get(language, FINDER["uz"])
+    cars = data.get("cars") or []
+    if not cars:
+        return f"#### {f['title']}\n{f['none']}"
+    lines = [f"#### {f['title']}", "",
+             f"| {f['car']} | {f['year']} | {f['km']} | {f['price']} | {f['deal']} | {f['city']} | {f['link']} |",
+             "|---|---:|---:|---:|---|---|---|"]
+    for c in cars:
+        km = f"{num(c['mileage_km'])} km" if c.get("mileage_km") else "—"
+        src = SOURCE_NAMES.get(c.get("source"), c.get("source"))
+        lines.append(f"| {c['make']} {c['model']} | {c['year']} | {km} | **{usd(c['price_usd'])}** "
+                     f"| {deal_label(c['below_market_pct'], f)} | {local_city(c.get('city'), language)} "
+                     f"| [{src}]({c['url']}) |")
+    return "\n".join(lines)
+
+
 IMAGE_LABEL = {"uz": "Namuna rasm", "ru": "Иллюстрация", "en": "Illustrative photo"}
 
 
@@ -208,11 +265,13 @@ def render_card(tool: str, content: str, language: str) -> str | None:
     if tool == "market_stats" and isinstance(data, dict):
         return market_card(data, t)
     if tool == "search_listings" and isinstance(data, list):
-        return listings_card(data, t)
+        return listings_card(data, t, language)
     if tool == "budget_options" and isinstance(data, list):
         return budget_card(data, t)
     if tool == "landed_cost" and isinstance(data, dict):
         return import_card(data, t)
     if tool == "decode_vin" and isinstance(data, dict):
         return vin_card(data, language)
+    if tool == "car_finder" and isinstance(data, dict):
+        return finder_card(data, language)
     return None

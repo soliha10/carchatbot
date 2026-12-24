@@ -62,3 +62,29 @@ def test_listings_summary_uses_local_city_name():
     rows = [{"price_usd": 6100, "year": 2019, "city": "Ташкент"}]
     assert "Toshkentda" in summaries.listings_summary(r, rows, "uz")
     assert "(2019, Toshkent)" in summaries.listings_summary(r, rows, "uz")
+
+
+@pytest.mark.parametrize("text, body, transmission, fuel, mileage", [
+    ("12 000$ gacha avtomat mashina topib bering", None, "automatic", None, None),
+    ("20 000 dollargacha 2018 yildan yangi krossover kerak", "suv", None, None, None),
+    ("Toshkentda 8000$ gacha 150 ming km dan kam yurgan sedan qidiryapman", "sedan", None, None, 150000),
+    ("Find me an electric car under $30,000", None, None, "ev", None),
+])
+def test_finder_requests(text, body, transmission, fuel, mileage):
+    r = parse_request(text)
+    assert r.intent == "find" and (r.body_type, r.transmission, r.fuel, r.max_mileage_km) == (body, transmission,
+                                                                                              fuel, mileage)
+    assert route(text) == ["finder"]
+
+
+def test_year_from_is_open_ended():
+    r = parse_request("20 000 dollargacha 2018 yildan yangi krossover kerak")
+    assert (r.year_from, r.year_to) == (2018, None)
+
+
+def test_finder_summary_mentions_hidden_suspicious_offers():
+    r = parse_request("12 000$ gacha avtomat mashina topib bering")
+    data = {"cars": [{"make": "BYD", "model": "Seagull", "year": 2024, "price_usd": 10500, "below_market_pct": 29,
+                      "city": "Ташкент"}], "total_matches": 466, "suspicious_hidden": 1}
+    text = summaries.finder_summary(r, data, "uz")
+    assert "466 ta e'lon" in text and "29% arzon" in text and "Toshkent" in text and "1 ta e'lon" in text

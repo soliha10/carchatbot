@@ -17,12 +17,13 @@ from app.llm import fast_llm
 from app.tools.knowledge import hybrid_search
 from app.tools.listings import search_listings
 from app.tools.market import budget_options, landed_cost, market_stats, to_usd
+from app.tools.finder import car_finder
 from app.tools.images import car_image
 from app.tools.web import web_search
 
 COUNTRY_NAMES = {"KR": "South Korea", "CN": "China", "AE": "UAE Dubai", "DE": "Germany", "US": "USA", "JP": "Japan"}
 COUNTRY_SITES = {"KR": "encar", "CN": "dongchedi", "AE": "dubizzle", "DE": "mobile.de", "US": "cars.com", "JP": ""}
-ORCHESTRATED = {"price", "listings", "budget", "import", "advice"}
+ORCHESTRATED = {"price", "listings", "budget", "import", "advice", "find"}
 
 
 def merge(a: dict, b: dict) -> dict:
@@ -91,6 +92,15 @@ def local_agent(state: State) -> dict:
         return {"results": {"listings": data}}
     data = run_tool("local", market_stats, base, r.language)
     return {"results": {"market": data}}
+
+
+@agent_span("finder")
+def finder_agent(state: State) -> dict:
+    r = Request(**state["request"])
+    args = clean({"max_price_usd": r.budget_usd, "year_from": r.year_from, "year_to": r.year_to,
+                  "transmission": r.transmission, "fuel": r.fuel, "body_type": r.body_type, "city": r.city,
+                  "max_mileage_km": r.max_mileage_km})
+    return {"results": {"finder": run_tool("finder", car_finder, args, r.language)}}
 
 
 @agent_span("knowledge")
@@ -227,17 +237,21 @@ def dispatch(state: State) -> list[str]:
         return ["compare"] if r.foreign_price else ["web"]
     if r.intent == "advice":
         return ["knowledge"]
+    if r.intent == "find":
+        return ["finder"]
     return ["local"]
 
 
 def build_graph():
     graph = StateGraph(State)
     graph.add_node("local", local_agent)
+    graph.add_node("finder", finder_agent)
     graph.add_node("knowledge", knowledge_agent)
     graph.add_node("web", web_agent)
     graph.add_node("compare", compare_agent)
     graph.add_node("writer", writer_agent)
-    graph.add_conditional_edges(START, dispatch, ["local", "knowledge", "web", "compare"])
+    graph.add_conditional_edges(START, dispatch, ["local", "finder", "knowledge", "web", "compare"])
+    graph.add_edge("finder", "writer")
     graph.add_edge("web", "compare")
     graph.add_edge("compare", "writer")
     graph.add_edge("local", "writer")
@@ -252,7 +266,7 @@ GRAPH = build_graph()
 def can_orchestrate(request: Request) -> bool:
     if request.intent == "budget":
         return bool(request.budget_usd)
-    if request.intent == "advice":
+    if request.intent in ("advice", "find"):
         return True
     return request.intent in ORCHESTRATED and bool(request.model)
 

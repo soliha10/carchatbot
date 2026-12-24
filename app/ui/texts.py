@@ -3,7 +3,7 @@ LANGUAGE_SHORT = {"uz": "UZ", "ru": "RU", "en": "EN"}
 
 TEXT = {
     "uz": {
-        "agents": {'local': '📊 Lokal bozor agenti', 'web': '🌐 Internet agenti', 'compare': '⚖️ Solishtirish agenti', 'knowledge': '📚 Maslahat agenti', 'writer': '✍️ Javob agenti', 'working': 'ishlamoqda…'},
+        "agents": {'local': '📊 Lokal bozor agenti', 'web': '🌐 Internet agenti', 'compare': '⚖️ Solishtirish agenti', 'knowledge': '📚 Maslahat agenti', 'writer': '✍️ Javob agenti', 'finder': '🔎 Mashina topuvchi agent', 'working': 'ishlamoqda…'},
         "greeting": "Qanday yordam bera olaman?",
         "greeting_sub": "Narx, e'lonlar, byudjet yoki chet eldan olib kelish haqida so'rang",
         "settings": "Sozlamalar",
@@ -70,7 +70,7 @@ TEXT = {
         ],
     },
     "ru": {
-        "agents": {'local': '📊 Агент местного рынка', 'web': '🌐 Веб-агент', 'compare': '⚖️ Агент сравнения', 'knowledge': '📚 Агент советов', 'writer': '✍️ Агент ответа', 'working': 'работают…'},
+        "agents": {'local': '📊 Агент местного рынка', 'web': '🌐 Веб-агент', 'compare': '⚖️ Агент сравнения', 'knowledge': '📚 Агент советов', 'writer': '✍️ Агент ответа', 'finder': '🔎 Агент подбора авто', 'working': 'работают…'},
         "greeting": "Чем могу помочь?",
         "greeting_sub": "Спросите о цене, объявлениях, бюджете или ввозе авто",
         "settings": "Настройки",
@@ -137,7 +137,7 @@ TEXT = {
         ],
     },
     "en": {
-        "agents": {'local': '📊 Local market agent', 'web': '🌐 Web agent', 'compare': '⚖️ Comparison agent', 'knowledge': '📚 Advice agent', 'writer': '✍️ Answer agent', 'working': 'working…'},
+        "agents": {'local': '📊 Local market agent', 'web': '🌐 Web agent', 'compare': '⚖️ Comparison agent', 'knowledge': '📚 Advice agent', 'writer': '✍️ Answer agent', 'finder': '🔎 Car finder agent', 'working': 'working…'},
         "greeting": "How can I help?",
         "greeting_sub": "Ask about prices, listings, budget or importing a car",
         "settings": "Settings",

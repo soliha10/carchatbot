@@ -11,7 +11,8 @@ UZ_CYRILLIC_RE = re.compile(r"[ўқғҳ]", re.I)
 CYRILLIC_RE = re.compile(r"[а-яё]", re.I)
 EN_WORDS_RE = re.compile(
     r"\b(the|what|which|how|is|are|should|price|prices|cost|costs|much|best|cheap\w*|buy|import|for|of"
-    r"|from|with|my|i|car|cars|used|recommend|problems?|worth|can|do|does)\b",
+    r"|from|with|my|i|car|cars|used|recommend|problems?|worth|can|do|does|find|me|an|under|show|need|want"
+    r"|looking|please|electric|family|cheap|good|any|get|this|that|there|listings?|around|below|less|than)\b",
     re.I,
 )
 UZ_WORDS_RE = re.compile(
@@ -64,10 +65,27 @@ FOREIGN_PRICE_RE = re.compile(
     + "|".join(f"(?:{v})" for v in CURRENCY_WORDS.values()) + r"))",
     re.I,
 )
+FIND_WORDS_RE = re.compile(
+    r"topib ber|topib bering|topgin|qidir|izla|qidiryapman|kerak\b|find\b|search|looking for|recommend.*car"
+    r"|подбери|подобрать|найди|ищу|нужн[аоы]|посоветуй.*машин",
+    re.I,
+)
+BODY_RE = {
+    "sedan": re.compile(r"sedan|седан", re.I),
+    "suv": re.compile(r"krossover|crossover|кроссовер|vnedorojnik|внедорожник|\bsuv\b|jeep|джип|\bjip\b", re.I),
+    "hatchback": re.compile(r"xetchbek|hetchbek|hatchback|хэтчбек|хетчбек", re.I),
+    "wagon": re.compile(r"universal|универсал|\bwagon\b|estate", re.I),
+    "minivan": re.compile(r"miniven|minivan|минивэн|минивен|oilaviy katta", re.I),
+    "pickup": re.compile(r"pikap|pickup|пикап", re.I),
+}
+YEAR_FROM_RE = re.compile(r"(?:19|20)\d\d\s*-?\s*(?:yil\w*)?dan\b|(?:from|since|after|newer than|с|от)\s+(?:19|20)\d\d"
+                          r"|(?:19|20)\d\d\s*(?:г\.?|года)?\s*и\s*новее|(?:19|20)\d\d\s*(?:or|and)\s*newer", re.I)
+MILEAGE_RE = re.compile(r"(\d[\d\s]*)\s*(ming|тыс\w*|k)?\s*(?:km|км)\b", re.I)
 FUEL_RE = {
     "ev": re.compile(r"\bev\b|elektromobil|elektr\b|электромоб|электрич|electric|\bbev\b", re.I),
     "hybrid": re.compile(r"gibrid|hybrid|гибрид|phev|dm-?i\b|\bhev\b", re.I),
     "diesel": re.compile(r"dizel|diesel|дизел", re.I),
+    "gas": re.compile(r"\bgaz\b|metan|propan|\bгаз\b|метан|пропан", re.I),
 }
 SHIPPING_RE = re.compile(
     r"(?:yetkaz\w*|dostavka|shipping|delivery|доставк\w*|transport\w*)\D{0,25}?(\d[\d\s,.]*\d|\d)\s*"
@@ -102,6 +120,8 @@ class Request(BaseModel):
     foreign_price: float | None = None
     foreign_currency: str | None = None
     shipping_usd: float | None = None
+    body_type: str | None = None
+    max_mileage_km: int | None = None
     transmission: str | None = None
 
     def suggested_tools(self) -> list[str]:
@@ -110,6 +130,7 @@ class Request(BaseModel):
             "import": ["landed_cost (with model)", "web_search if no foreign price was given"],
             "listings": ["search_listings"],
             "price": ["market_stats"],
+            "find": ["car_finder"],
             "advice": ["knowledge_search"],
         }.get(self.intent or "", [])
 
@@ -215,7 +236,24 @@ def detect_budget(text: str) -> int | None:
     return None
 
 
+def detect_mileage(text: str) -> int | None:
+    m = MILEAGE_RE.search(text)
+    if not m:
+        return None
+    value = int(re.sub(r"\D", "", m.group(1)))
+    if m.group(2):
+        value *= 1000
+    return value if 1000 <= value <= 1_000_000 else None
+
+
 def detect_intent(text: str, has_model: bool, budget: int | None, country: str | None) -> str | None:
+    if not has_model and not country:
+        has_filters = any(rx.search(text) for rx in BODY_RE.values()) or bool(TRANSMISSION_RE["automatic"].search(text)
+                                                                                 or TRANSMISSION_RE["manual"].search(text))
+        if FIND_WORDS_RE.search(text) and (budget or has_filters):
+            return "find"
+        if budget and has_filters:
+            return "find"
     if budget and not has_model:
         return "budget"
     if country:
@@ -249,6 +287,10 @@ def parse_request(text: str, default_language: Literal["uz", "ru", "en"] = "uz")
         transmission=next((k for k, rx in TRANSMISSION_RE.items() if rx.search(text)), None),
     )
     request.fuel = next((fuel for fuel, rx in FUEL_RE.items() if rx.search(text)), None)
+    request.body_type = next((body for body, rx in BODY_RE.items() if rx.search(text)), None)
+    request.max_mileage_km = detect_mileage(text)
+    if request.year_from and request.year_from == request.year_to and YEAR_FROM_RE.search(text):
+        request.year_to = None
     if request.from_country:
         shipping = SHIPPING_RE.search(text)
         if shipping:
