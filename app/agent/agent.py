@@ -10,10 +10,11 @@ from langchain.agents import create_agent
 from langchain_core.messages import AIMessage, AIMessageChunk, HumanMessage, ToolMessage
 from langgraph.checkpoint.memory import InMemorySaver
 
+from app.agent.cards import render_card
 from app.agent.guard import GUARD_TAG, GroundingGuard
 from app.agent.prompts import SYSTEM_PROMPT
 from app.context import CarContext
-from app.agent.rewriter import parse_request
+from app.agent.rewriter import Request, apply_followup, parse_request
 from app.llm import llm
 from app.tools.fx import fx_rate
 from app.tools.knowledge import hybrid_search, knowledge_search
@@ -37,6 +38,9 @@ ERROR_TEXT = {
 }
 
 
+LAST_REQUEST: dict[str, Request] = {}
+
+
 @lru_cache
 def get_agent():
     return create_agent(llm, tools=TOOLS,
@@ -47,7 +51,8 @@ def get_agent():
 
 def stream_answer(user_text: str, thread_id: str) -> Iterator[dict]:
     started = time.perf_counter()
-    request = parse_request(user_text)
+    request = apply_followup(parse_request(user_text), LAST_REQUEST.get(thread_id), user_text)
+    LAST_REQUEST[thread_id] = request
     yield {"type": "request", "request": request.model_dump(exclude_none=True)}
     config = {"configurable": {"thread_id": thread_id}, "recursion_limit": RECURSION_LIMIT}
     content = f"{request.hint()}\n{user_text}"
@@ -58,14 +63,28 @@ def stream_answer(user_text: str, thread_id: str) -> Iterator[dict]:
             hits = hybrid_search(query, k=3)
         except Exception:
             hits = []
-        yield {"type": "tool_result", "tool": "knowledge_search", "content": json.dumps(hits, ensure_ascii=False)}
+        yield {"type": "tool_result", "tool": "knowledge_search", "content": json.dumps(hits, ensure_ascii=False),
+               "sources": sorted({h["source"] for h in hits})}
         if hits:
             context = "\n\n".join(f"Source: {h['source']}\n{h['content']}" for h in hits)
             content += ("\n\n[knowledge base results — answer from these, cite the source names]\n"
                         f"{context}")
+    if request.intent == "budget":
+        args = {"max_price_usd": request.budget_usd}
+        yield {"type": "tool_call", "tool": "budget_options", "args": args}
+        try:
+            result = json.dumps(budget_options.invoke(args), ensure_ascii=False)
+        except Exception:
+            result = "[]"
+        yield {"type": "tool_result", "tool": "budget_options", "content": result}
+        if card := render_card("budget_options", result, request.language):
+            yield {"type": "card", "tool": "budget_options", "markdown": card}
+        content += ("\n\n[budget_options result — already shown to the user as a table; recommend 2-3 of these "
+                    f"models for the user's need, do not invent other cars or numbers]\n{result}")
     message = {"role": "user", "content": content}
     try:
-        context = CarContext(make=request.make, model=request.model, language=request.language)
+        context = CarContext(make=request.make, model=request.model, language=request.language,
+                             engine_cc=request.engine_cc, from_country=request.from_country)
         for mode, data in get_agent().stream({"messages": [message]}, config=config, context=context,
                                              stream_mode=["messages", "updates"]):
             if mode == "messages":
@@ -85,6 +104,8 @@ def stream_answer(user_text: str, thread_id: str) -> Iterator[dict]:
                         yield {"type": "retry", "reason": str(m.content)[len(GUARD_TAG):].strip()}
                     elif isinstance(m, ToolMessage):
                         yield {"type": "tool_result", "tool": m.name, "content": str(m.content)}
+                        if card := render_card(m.name, str(m.content), request.language):
+                            yield {"type": "card", "tool": m.name, "markdown": card}
     except Exception as e:
         name = type(e).__name__
         text = DB_DOWN_TEXT if name in DB_ERRORS else ERROR_TEXT
@@ -121,6 +142,8 @@ def main():
                 print(json.dumps(event["request"], ensure_ascii=False))
             elif event["type"] == "tool_call":
                 print(f"  -> {event['tool']}({json.dumps(event['args'], ensure_ascii=False)})")
+            elif event["type"] == "card":
+                print(f"\n{event['markdown']}\n")
             elif event["type"] == "token":
                 print(event["text"], end="", flush=True)
             elif event["type"] == "replace":

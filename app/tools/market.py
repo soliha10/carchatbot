@@ -261,11 +261,13 @@ def landed_cost(price: float, year: int, price_source: str, currency: str = "USD
                 make: str | None = None, runtime: ToolRuntime[CarContext] = None) -> dict:
     if error := check_price_source(price_source):
         return {"error": error}
+    context = runtime.context if runtime is not None and runtime.context is not None else CarContext()
+    engine_cc = engine_cc or context.engine_cc
+    from_country = from_country or context.from_country
     result = import_cost(price, currency, year, engine_cc, fuel, from_country, shipping_usd)
     if "error" in result:
         return result
     result["price_source"] = price_source
-    context = runtime.context if runtime is not None and runtime.context is not None else CarContext()
     if not model:
         make, model = context.make, context.model
     if model:

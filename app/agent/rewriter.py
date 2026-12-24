@@ -13,6 +13,11 @@ EN_WORDS_RE = re.compile(
     r"|from|with|my|i|car|cars|used|recommend|problems?|worth|can|do|does)\b",
     re.I,
 )
+UZ_WORDS_RE = re.compile(
+    r"\b(va|bu|uchun|bilan|narx\w*|yil\w*|qancha|o['ʻ‘’`]rtacha|mashina\w*|e['ʻ‘’`]lon\w*|bo['ʻ‘’`]l\w*"
+    r"|kerak|emas|ham|lekin|yoki|agar|sizga|siz|uni|shu|ushbu|asosida|ga|da|dan)\b",
+    re.I,
+)
 YEAR_RE = re.compile(r"(?<![\d$])(19[89]\d|20[0-3]\d)(?![\d.,])(?!\s*(?:\$|usd|dollar|долл|so'm|сум|ming|тыс))", re.I)
 ENGINE_RE = re.compile(r"(?<![\d.])([0-6][.,]\d)\s*(?:l\b|л\b|litr\w*|литр\w*|turbo|t\b|tsi|tfsi)?", re.I)
 ENGINE_CC_RE = re.compile(r"\b(\d{3,4})\s*(?:cc|sm3|sm³|см3|см³|куб)", re.I)
@@ -61,6 +66,7 @@ class Request(BaseModel):
     budget_usd: int | None = None
 
     intent: str | None = None
+    followup: bool = False
 
     def suggested_tools(self) -> list[str]:
         return {
@@ -85,6 +91,8 @@ class Request(BaseModel):
             parts.append(f"engine_cc: {self.engine_cc}")
         if self.budget_usd:
             parts.append(f"budget: up to {self.budget_usd} USD")
+        if self.followup:
+            parts.append("car and years carried over from the previous question")
         if tools := self.suggested_tools():
             parts.append(f"suggested tools: {', '.join(tools)}")
         return "[" + "; ".join(parts) + "]"
@@ -98,7 +106,9 @@ def detect_language(text: str) -> Literal["uz", "ru", "en"]:
         return "uz"
     if CYRILLIC_RE.search(text):
         return "ru"
-    return "en" if len(EN_WORDS_RE.findall(text)) >= 2 else "uz"
+    en = len(EN_WORDS_RE.findall(text))
+    uz = len(UZ_WORDS_RE.findall(text))
+    return "en" if en >= 2 and en > uz else "uz"
 
 
 def detect_model(text: str) -> tuple[str, str] | None:
@@ -165,3 +175,17 @@ def parse_request(text: str) -> Request:
         budget_usd=budget,
         intent=detect_intent(text, bool(found), budget, country),
     )
+
+
+def apply_followup(request: Request, previous: Request | None, text: str) -> Request:
+    if previous is None or request.model or not previous.model or request.budget_usd:
+        return request
+    data = request.model_dump()
+    data.update(make=previous.make, model=previous.model, followup=True)
+    if not request.year_from:
+        data.update(year_from=previous.year_from, year_to=previous.year_to)
+    if previous.intent == "import" and not request.from_country and request.intent is None:
+        data.update(from_country=previous.from_country, engine_cc=request.engine_cc or previous.engine_cc)
+    data["intent"] = request.intent if request.intent not in (None, "price") else \
+        detect_intent(text, True, None, data["from_country"])
+    return Request(**data)

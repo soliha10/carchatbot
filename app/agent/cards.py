@@ -1,0 +1,151 @@
+import json
+
+LABELS = {
+    "uz": {
+        "market": "Lokal bozor narxi", "listings": "E'lonlar", "budget": "Byudjet bo'yicha modellar",
+        "import": "Olib kelish narxi", "n": "E'lonlar soni", "median": "Median narx", "p25": "Arzon chorak (p25)",
+        "p75": "Qimmat chorak (p75)", "range": "Oraliq", "years": "Yillar", "sources": "Manbalar",
+        "date": "Ma'lumot sanasi", "model": "Model", "year": "Yil", "mileage": "Probeg", "price": "Narx",
+        "city": "Shahar", "link": "Havola", "open": "ochish", "item": "Xarajat", "total": "Jami",
+        "local_median": "O'zbekistondagi median", "rules": "Bojxona qoidalari", "shipping_src": "Yetkazish manbasi",
+        "car_price": "Mashina narxi", "shipping": "Yetkazib berish", "customs_duty": "Bojxona boji", "vat": "QQS",
+        "utilization_fee": "Utilizatsiya yig'imi", "clearance_fee": "Rasmiylashtirish yig'imi",
+        "registration": "Ro'yxatga olish", "km": "km", "count": "E'lon", "years_span": "Yillar",
+        "no_data": "Bazada mos e'lon topilmadi.", "estimate": "Taxminiy hisob.",
+    },
+    "ru": {
+        "market": "Цены на местном рынке", "listings": "Объявления", "budget": "Модели в рамках бюджета",
+        "import": "Стоимость ввоза", "n": "Объявлений", "median": "Медианная цена", "p25": "Нижний квартиль (p25)",
+        "p75": "Верхний квартиль (p75)", "range": "Диапазон", "years": "Годы", "sources": "Источники",
+        "date": "Дата данных", "model": "Модель", "year": "Год", "mileage": "Пробег", "price": "Цена",
+        "city": "Город", "link": "Ссылка", "open": "открыть", "item": "Статья", "total": "Итого",
+        "local_median": "Медиана в Узбекистане", "rules": "Таможенные правила", "shipping_src": "Источник доставки",
+        "car_price": "Цена авто", "shipping": "Доставка", "customs_duty": "Таможенная пошлина", "vat": "НДС",
+        "utilization_fee": "Утилизационный сбор", "clearance_fee": "Сбор за оформление",
+        "registration": "Регистрация", "km": "км", "count": "Объявл.", "years_span": "Годы",
+        "no_data": "Подходящих объявлений в базе нет.", "estimate": "Оценочный расчёт.",
+    },
+    "en": {
+        "market": "Local market price", "listings": "Listings", "budget": "Models within budget",
+        "import": "Import cost", "n": "Listings", "median": "Median price", "p25": "Lower quartile (p25)",
+        "p75": "Upper quartile (p75)", "range": "Range", "years": "Years", "sources": "Sources",
+        "date": "Data date", "model": "Model", "year": "Year", "mileage": "Mileage", "price": "Price",
+        "city": "City", "link": "Link", "open": "open", "item": "Item", "total": "Total",
+        "local_median": "Uzbekistan median", "rules": "Customs rules", "shipping_src": "Shipping source",
+        "car_price": "Car price", "shipping": "Shipping", "customs_duty": "Customs duty", "vat": "VAT",
+        "utilization_fee": "Utilization fee", "clearance_fee": "Clearance fee",
+        "registration": "Registration", "km": "km", "count": "Listings", "years_span": "Years",
+        "no_data": "No matching listings in the database.", "estimate": "Estimate.",
+    },
+}
+
+SOURCE_NAMES = {"olx_uz": "OLX.uz", "avtoelon_uz": "Avtoelon.uz"}
+
+
+def num(value) -> str:
+    if value is None:
+        return "—"
+    return f"{round(float(value)):,}".replace(",", " ")
+
+
+def usd(value) -> str:
+    return f"{num(value)} $"
+
+
+def uzs(value) -> str:
+    return f"{num(value)} so'm"
+
+
+def parse(content: str):
+    try:
+        return json.loads(content)
+    except (TypeError, ValueError):
+        return None
+
+
+def market_card(d: dict, t: dict) -> str | None:
+    if not d.get("n"):
+        return f"**{t['market']}** · {t['no_data']}"
+    head = f"**{t['market']}: {d.get('make', '')} {d.get('model', '')}**"
+    meta = [f"{t['years']}: {d['years']}" if d.get("years") else None,
+            d.get("city", "").title() or None,
+            f"{t['n']}: {d['n']}"]
+    rows = [
+        f"| {t['median']} | **{usd(d.get('median'))}** |",
+        f"| {t['p25']} | {usd(d.get('p25'))} |",
+        f"| {t['p75']} | {usd(d.get('p75'))} |",
+        f"| {t['range']} | {usd(d.get('min'))} – {usd(d.get('max'))} |",
+    ]
+    sources = ", ".join(SOURCE_NAMES.get(s, s) for s in d.get("sources") or [])
+    foot = f"<sub>{t['sources']}: {sources} · {t['date']}: {d.get('data_date', '—')}</sub>"
+    notes = [f"> ⚠️ {d[k]}" for k in ("note", "warning") if d.get(k)]
+    return "\n".join([head, " · ".join(m for m in meta if m), "", "| | |", "|---|---|", *rows, "", *notes, foot])
+
+
+def listings_card(rows: list, t: dict) -> str | None:
+    if not rows:
+        return f"**{t['listings']}** · {t['no_data']}"
+    lines = [f"**{t['listings']}** · {len(rows)}", "",
+             f"| {t['model']} | {t['year']} | {t['mileage']} | {t['price']} | {t['city']} | {t['link']} |",
+             "|---|---|---|---|---|---|"]
+    for r in rows[:10]:
+        mileage = f"{num(r.get('mileage_km'))} {t['km']}" if r.get("mileage_km") else "—"
+        src = SOURCE_NAMES.get(r.get("source"), r.get("source"))
+        lines.append(f"| {r.get('make', '')} {r.get('model', '')} | {r.get('year') or '—'} | {mileage} "
+                     f"| **{usd(r.get('price_usd'))}** | {r.get('city') or '—'} | [{src}]({r.get('url')}) |")
+    return "\n".join(lines)
+
+
+def budget_card(rows: list, t: dict) -> str | None:
+    if not rows:
+        return f"**{t['budget']}** · {t['no_data']}"
+    lines = [f"**{t['budget']}**", "", f"| {t['model']} | {t['median']} | {t['count']} | {t['years_span']} |",
+             "|---|---|---|---|"]
+    for r in rows:
+        lines.append(f"| {r['make']} {r['model']} | **{usd(r['median_usd'])}** | {r['n']} "
+                     f"| {r['year_min']}–{r['year_max']} |")
+    return "\n".join(lines)
+
+
+def import_card(d: dict, t: dict) -> str | None:
+    if "breakdown" not in d:
+        return None
+    lines = [f"**{t['import']}**", "", f"| {t['item']} | USD | UZS |", "|---|---:|---:|"]
+    for row in d["breakdown"]:
+        lines.append(f"| {t.get(row['item'], row['item'])} | {usd(row['usd'])} | {uzs(row['uzs'])} |")
+    lines.append(f"| **{t['total']}** | **{usd(d['total_usd'])}** | **{uzs(d['total_uzs'])}** |")
+    local = d.get("local_uzbekistan") or {}
+    if local.get("median"):
+        lines.append(f"| {t['local_median']} ({local.get('years', '')}, n={local.get('n')}) "
+                     f"| {usd(local['median'])} | {uzs(d.get('local_median_uzs'))} |")
+    lines.append("")
+    if d.get("verdict"):
+        icon = "🟢" if d.get("cheaper") == "import" else "🔵"
+        lines.append(f"{icon} **{d['verdict']}**")
+        lines.append("")
+    rules = d.get("rules_source") or {}
+    foot = [f"{t['rules']}: [{rules.get('url', '').split('/')[2] if rules.get('url') else '—'}]({rules.get('url', '')})"
+            f" ({rules.get('effective_from', '')})"]
+    if str(d.get("shipping_source", "")).find("http") >= 0:
+        url = d["shipping_source"][d["shipping_source"].find("http"):].split()[0]
+        foot.append(f"{t['shipping_src']}: [{url.split('/')[2]}]({url})")
+    lines.append(f"<sub>{' · '.join(foot)} · {t['estimate']}</sub>")
+    return "\n".join(lines)
+
+
+def render_card(tool: str, content: str, language: str) -> str | None:
+    data = parse(content)
+    if data is None:
+        return None
+    t = LABELS.get(language, LABELS["uz"])
+    if isinstance(data, dict) and data.get("error"):
+        return None
+    if tool == "market_stats" and isinstance(data, dict):
+        return market_card(data, t)
+    if tool == "search_listings" and isinstance(data, list):
+        return listings_card(data, t)
+    if tool == "budget_options" and isinstance(data, list):
+        return budget_card(data, t)
+    if tool == "landed_cost" and isinstance(data, dict):
+        return import_card(data, t)
+    return None
