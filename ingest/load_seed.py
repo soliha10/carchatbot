@@ -13,6 +13,7 @@ from ingest.normalize import build_alias_index, normalize_model
 MIN_USD, MAX_USD = 500, 300_000
 INSTALLMENT_RE = r"(vznos|взнос|рассроч|kredit|кредит|nasiya|bo.lib to|boshlang.ich|первонач|oylik|ежемесяч|lizing|лизинг)"
 OUTLIER_LOW, OUTLIER_HIGH = 0.45, 2.5
+MODEL_LOW, MODEL_HIGH = 0.2, 3.5
 
 CLEAN_SQL = """
 WITH med AS (
@@ -28,10 +29,25 @@ WHERE l.model_id = med.model_id AND l.year = med.year AND med.n >= 5
 """
 
 
+MODEL_CLEAN_SQL = """
+WITH med AS (
+  SELECT model_id, count(*) AS n, percentile_cont(0.5) WITHIN GROUP (ORDER BY price_usd) AS m
+  FROM listings
+  WHERE is_active AND model_id IS NOT NULL
+  GROUP BY model_id
+)
+UPDATE listings l SET is_active = FALSE
+FROM med
+WHERE l.model_id = med.model_id AND l.is_active AND med.n >= 10
+  AND (l.price_usd < %(low)s * med.m OR l.price_usd > %(high)s * med.m)
+"""
+
+
 def clean_listings(conn) -> tuple[int, int]:
     installments = conn.execute("UPDATE listings SET is_active = FALSE WHERE title ~* %s",
                                 (INSTALLMENT_RE,)).rowcount
     outliers = conn.execute(CLEAN_SQL, {"low": OUTLIER_LOW, "high": OUTLIER_HIGH}).rowcount
+    outliers += conn.execute(MODEL_CLEAN_SQL, {"low": MODEL_LOW, "high": MODEL_HIGH}).rowcount
     return installments, outliers
 
 
