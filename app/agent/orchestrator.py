@@ -7,7 +7,7 @@ from langgraph.config import get_stream_writer
 from langgraph.graph import END, START, StateGraph
 from pydantic import BaseModel, Field
 
-from app.agent.cards import render_card
+from app.agent.cards import image_card, render_card
 from app.agent.guard import FALLBACK, redact, unsupported_cars, unsupported_numbers
 from app.agent.prompts import WRITER_PROMPT
 from app.agent.rewriter import LANGUAGE_NAMES, Request
@@ -17,6 +17,7 @@ from app.llm import fast_llm
 from app.tools.knowledge import hybrid_search
 from app.tools.listings import search_listings
 from app.tools.market import budget_options, landed_cost, market_stats, to_usd
+from app.tools.images import car_image
 from app.tools.web import web_search
 
 COUNTRY_NAMES = {"KR": "South Korea", "CN": "China", "AE": "UAE Dubai", "DE": "Germany", "US": "USA", "JP": "Japan"}
@@ -258,5 +259,8 @@ def can_orchestrate(request: Request) -> bool:
 
 def run(request: Request, user_text: str):
     state = {"request": request.model_dump(), "user_text": user_text, "results": {}}
+    if request.model and request.intent in ("price", "listings", "import", "advice"):
+        if image := car_image(request.make, request.model):
+            yield {"type": "card", "tool": "image", "markdown": image_card(image, request.language), "position": "top"}
     for event in GRAPH.stream(state, stream_mode="custom"):
         yield event

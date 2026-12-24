@@ -166,6 +166,12 @@ uv run python -m ingest.load_seed
 
 Avtoelon scraper sekin ishlaydi (sahifalar orasida 5 soniya pauza), aks holda sayt IP'ni vaqtincha bloklaydi.
 
+## Mashina rasmlari
+
+Javoblarda model uchun namuna rasm ko'rsatiladi. Rasmlar faqat [Wikimedia Commons](https://commons.wikimedia.org) dagi erkin litsenziyali (CC) fayllar, har birida muallif va litsenziya ko'rsatiladi. E'lonlardagi sotuvchi rasmlari ishlatilmaydi.
+
+Rasm havolalari `data/seed/car_images.json` da saqlanadi, ishlash paytida Wikipedia'ga so'rov yuborilmaydi. Yangi model qo'shilganda: `make images` (sekin ishlaydi, Wikimedia limitlariga rioya qiladi). Model nomi Wikipedia'dagi sahifa nomiga mos kelmasa, rasm ko'rsatilmaydi — noto'g'ri rasmdan rasmsiz yaxshi.
+
 ## Make buyruqlari
 
 | Buyruq | Vazifasi |
@@ -174,6 +180,7 @@ Avtoelon scraper sekin ishlaydi (sahifalar orasida 5 soniya pauza), aks holda sa
 | `make setup` | Kutubxonalar, modellar, seed ma'lumotlar va embedding |
 | `make run` | Gradio UI |
 | `make ask` | Terminalda savol berish |
+| `make images` | Model rasmlari ro'yxatini Wikimedia'dan yangilaydi |
 | `make scrape` | OLX va Avtoelon'dan yangi e'lonlar yig'adi |
 | `make test` | Testlar |
 | `make eval` | 30 ta savollik baholash |

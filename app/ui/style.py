@@ -151,6 +151,10 @@ footer { display: none !important; }
 #chat .message th[align=right], #chat .message td[align=right] { text-align: right !important; white-space: nowrap; }
 #chat .message th[align=left], #chat .message td[align=left] { text-align: left !important; }
 #chat .message td a { white-space: nowrap; }
+#chat .message img { display: block; width: 100%; max-width: 380px; height: auto; aspect-ratio: 16 / 10;
+  object-fit: cover; border-radius: 14px; border: 1px solid var(--cb-line); margin: 10px 0 2px; background: var(--cb-line); }
+#chat .message p:has(> img) { margin-bottom: 0; }
+#chat .message p:has(> img) + p { margin-top: 2px; }
 #chat .message td[align=left] { color: var(--cb-accent); letter-spacing: -1px; }
 #chat .message tr:last-child td { border-bottom: 0 !important; }
 #chat .message tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--cb-line) 22%, transparent); }

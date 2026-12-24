@@ -187,6 +187,17 @@ def vin_card(d: dict, language: str) -> str | None:
                       "<sub>NHTSA vPIC · https://vpic.nhtsa.dot.gov</sub>"])
 
 
+IMAGE_LABEL = {"uz": "Namuna rasm", "ru": "Иллюстрация", "en": "Illustrative photo"}
+
+
+def image_card(image: dict, language: str) -> str:
+    credit = " · ".join(x for x in (image.get("license"), image.get("author")) if x)
+    alt = image.get("title", "").replace("[", "").replace("]", "")
+    return (f"![{alt}]({image['url']})\n"
+            f"<sub>📷 {IMAGE_LABEL.get(language, IMAGE_LABEL['uz'])} · [Wikimedia Commons]({image['page']})"
+            f"{' · ' + credit if credit else ''}</sub>")
+
+
 def render_card(tool: str, content: str, language: str) -> str | None:
     data = parse(content)
     if data is None:

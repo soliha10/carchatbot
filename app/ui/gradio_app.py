@@ -154,7 +154,10 @@ def respond(message: str, history: list, session_id: str, lang: str, details: bo
                 step["metadata"]["duration"] = round(time.perf_counter() - started, 1)
             status = t["thinking"]
         elif kind == "card":
-            cards.append(event["markdown"])
+            if event.get("position") == "top":
+                cards.insert(0, event["markdown"])
+            else:
+                cards.append(event["markdown"])
         elif kind == "token":
             draft += event["text"]
             status = t["writing"]

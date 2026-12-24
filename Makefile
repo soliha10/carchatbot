@@ -18,6 +18,9 @@ scrape:
 	uv run python -m ingest.scrape_olx --target 3000
 	uv run python -m ingest.scrape_avtoelon --pages 50
 
+images:
+	uv run python -m ingest.fetch_images
+
 test:
 	uv run pytest -q
 
@@ -27,4 +30,4 @@ eval:
 reset:
 	docker compose down -v && docker compose up -d --wait
 
-.PHONY: up setup run ask scrape test eval reset
+.PHONY: up setup run ask scrape images test eval reset

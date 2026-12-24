@@ -46,3 +46,12 @@ def test_notes_are_localized():
     stats = {**STATS, "n": 3, "note": "x", "note_code": "widened", "warning": "y", "warning_code": "small_sample"}
     ru = render_card("market_stats", json.dumps(stats), "ru")
     assert "расширен" in ru and "Объявлений мало (3)" in ru
+
+
+def test_image_card_has_credit_and_label():
+    from app.agent.cards import image_card
+    card = image_card({"title": "Kia K5", "url": "https://upload.wikimedia.org/k5.jpg",
+                       "page": "https://commons.wikimedia.org/wiki/File:K5.jpg", "license": "CC BY-SA 4.0",
+                       "author": "Jane Doe"}, "uz")
+    assert card.startswith("![Kia K5](https://upload.wikimedia.org/k5.jpg)")
+    assert "Namuna rasm" in card and "CC BY-SA 4.0" in card and "Jane Doe" in card and "Wikimedia Commons" in card
