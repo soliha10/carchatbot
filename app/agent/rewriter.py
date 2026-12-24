@@ -1,0 +1,167 @@
+import re
+from typing import Literal
+
+from pydantic import BaseModel
+
+from app.catalog import find_model
+from app.cities import find_city
+
+UZ_CYRILLIC_RE = re.compile(r"[ўқғҳ]", re.I)
+CYRILLIC_RE = re.compile(r"[а-яё]", re.I)
+EN_WORDS_RE = re.compile(
+    r"\b(the|what|which|how|is|are|should|price|prices|cost|costs|much|best|cheap\w*|buy|import|for|of"
+    r"|from|with|my|i|car|cars|used|recommend|problems?|worth|can|do|does)\b",
+    re.I,
+)
+YEAR_RE = re.compile(r"(?<![\d$])(19[89]\d|20[0-3]\d)(?![\d.,])(?!\s*(?:\$|usd|dollar|долл|so'm|сум|ming|тыс))", re.I)
+ENGINE_RE = re.compile(r"(?<![\d.])([0-6][.,]\d)\s*(?:l\b|л\b|litr\w*|литр\w*|turbo|t\b|tsi|tfsi)?", re.I)
+ENGINE_CC_RE = re.compile(r"\b(\d{3,4})\s*(?:cc|sm3|sm³|см3|см³|куб)", re.I)
+MONEY_RE = re.compile(
+    r"\$\s*(\d[\d\s,]*\d|\d)|(\d[\d\s,]*\d|\d)\s*(?:\$|usd\b|dollar\w*|долл\w*|у\.?\s?е\.?)",
+    re.I,
+)
+MONEY_UNIT_RE = re.compile(r"(\d+)\s*(?:ming|k\b|тыс\w*)\s*(?:\$|usd|dollar\w*|долл\w*)", re.I)
+BUDGET_WORDS_RE = re.compile(
+    r"gacha|до\b|under|up to|budget|byudjet|бюджет|within|tavsiya|посовет|recommend"
+    r"|nima ol|qanday mashina ol|what can i buy|что купить|что взять",
+    re.I,
+)
+LISTING_WORDS_RE = re.compile(
+    r"e['ʻ‘’`]?lon|ko['ʻ‘’`]rsat|sotuvdagi|listing|offers?\b|show me|объявлен|покажи|предложени", re.I)
+PRICE_WORDS_RE = re.compile(
+    r"qancha|narx|turadi|necha pul|pulga|price|cost|worth|сколько|почём|почем|цен[аеуы]|стоит\b|стоимость|нарх",
+    re.I,
+)
+ADVICE_WORDS_RE = re.compile(
+    r"yaxshi|kamchilik|afzallik|muammo|tekshir|maslahat|bojxona|elektromobil|gaz ballon|metan|propan"
+    r"|bo['ʻ‘’`]ladimi|buzil|ishonchli|qaysi biri|which|reliab|vs\b|надёжн|надежн|или лучше|что лучше"
+    r"|problem|check|should|advice|pros|cons|reliab|customs|electric|\bev\b|gas cylinder"
+    r"|проблем|недостат|плюс|минус|совет|проверить|стоит ли|таможн|электромобил|газ",
+    re.I,
+)
+COUNTRIES = {
+    "KR": r"kore|корея|кореи|south korea",
+    "CN": r"xitoy|china|chinese|китай|китая",
+    "AE": r"dubai|dubay|baa|uae|emirates|дубай|оаэ|эмират",
+    "DE": r"germaniya|germany|german|германи",
+    "US": r"amerika|usa|america|сша|америк",
+    "JP": r"yaponiya|japan|япони",
+}
+
+
+class Request(BaseModel):
+    language: Literal["uz", "ru", "en"]
+    make: str | None = None
+    model: str | None = None
+    year_from: int | None = None
+    year_to: int | None = None
+    from_country: str | None = None
+    city: str | None = None
+    engine_cc: int | None = None
+    budget_usd: int | None = None
+
+    intent: str | None = None
+
+    def suggested_tools(self) -> list[str]:
+        return {
+            "budget": ["budget_options", "knowledge_search"],
+            "import": ["landed_cost (with model)", "web_search if no foreign price was given"],
+            "listings": ["search_listings"],
+            "price": ["market_stats"],
+            "advice": ["knowledge_search"],
+        }.get(self.intent or "", [])
+
+    def hint(self) -> str:
+        parts = [f"reply language: {LANGUAGE_NAMES[self.language]}"]
+        if self.model:
+            parts.append(f"car: {self.make} {self.model}")
+        if self.year_from:
+            parts.append(f"years: {self.year_from}-{self.year_to}")
+        if self.city:
+            parts.append(f"city: {self.city}")
+        if self.from_country:
+            parts.append(f"foreign market: {self.from_country}")
+        if self.engine_cc:
+            parts.append(f"engine_cc: {self.engine_cc}")
+        if self.budget_usd:
+            parts.append(f"budget: up to {self.budget_usd} USD")
+        if tools := self.suggested_tools():
+            parts.append(f"suggested tools: {', '.join(tools)}")
+        return "[" + "; ".join(parts) + "]"
+
+
+LANGUAGE_NAMES = {"uz": "Uzbek (Latin script)", "ru": "Russian", "en": "English"}
+
+
+def detect_language(text: str) -> Literal["uz", "ru", "en"]:
+    if UZ_CYRILLIC_RE.search(text):
+        return "uz"
+    if CYRILLIC_RE.search(text):
+        return "ru"
+    return "en" if len(EN_WORDS_RE.findall(text)) >= 2 else "uz"
+
+
+def detect_model(text: str) -> tuple[str, str] | None:
+    try:
+        return find_model(text)
+    except Exception:
+        return None
+
+
+def detect_country(text: str) -> str | None:
+    low = text.lower()
+    return next((code for code, pattern in COUNTRIES.items() if re.search(pattern, low)), None)
+
+
+def detect_engine_cc(text: str) -> int | None:
+    if m := ENGINE_CC_RE.search(text):
+        return int(m.group(1))
+    if m := ENGINE_RE.search(text):
+        litres = float(m.group(1).replace(",", "."))
+        if 0.6 <= litres <= 6.5:
+            return round(litres * 1000)
+    return None
+
+
+def detect_budget(text: str) -> int | None:
+    if not BUDGET_WORDS_RE.search(text):
+        return None
+    if m := MONEY_UNIT_RE.search(text):
+        return int(m.group(1)) * 1000
+    if m := MONEY_RE.search(text):
+        value = int(re.sub(r"\D", "", m.group(1) or m.group(2)))
+        return value if value >= 500 else None
+    return None
+
+
+def detect_intent(text: str, has_model: bool, budget: int | None, country: str | None) -> str | None:
+    if budget and not has_model:
+        return "budget"
+    if country:
+        return "import"
+    if LISTING_WORDS_RE.search(text):
+        return "listings"
+    if ADVICE_WORDS_RE.search(text) and not (has_model and PRICE_WORDS_RE.search(text)):
+        return "advice"
+    if has_model:
+        return "price"
+    return None
+
+
+def parse_request(text: str) -> Request:
+    years = sorted(int(y) for y in YEAR_RE.findall(text))
+    budget = detect_budget(text)
+    found = detect_model(text)
+    country = detect_country(text)
+    return Request(
+        language=detect_language(text),
+        make=found[0] if found else None,
+        model=found[1] if found else None,
+        year_from=years[0] if years else None,
+        year_to=years[-1] if years else None,
+        from_country=country,
+        city=find_city(text),
+        engine_cc=detect_engine_cc(text),
+        budget_usd=budget,
+        intent=detect_intent(text, bool(found), budget, country),
+    )
