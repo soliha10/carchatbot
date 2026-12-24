@@ -1,11 +1,18 @@
 import httpx
 from langchain_core.tools import tool
 
+from app.cache import ttl_cache
+
 CBU_URL = "https://cbu.uz/uz/arkhiv-kursov-valyut/json/{currency}/"
 
 
 def fetch_cbu_rate(currency: str) -> dict:
-    r = httpx.get(CBU_URL.format(currency=currency.upper()), timeout=10)
+    return cbu_rate(currency.upper())
+
+
+@ttl_cache(seconds=3600)
+def cbu_rate(currency: str) -> dict:
+    r = httpx.get(CBU_URL.format(currency=currency), timeout=10)
     r.raise_for_status()
     d = r.json()[0]
     return {
