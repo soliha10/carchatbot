@@ -32,6 +32,8 @@ cd carchatbot
 cp .env.example .env
 ```
 
+Ixtiyoriy: `.env` dagi `SEARXNG_SECRET` ga tasodifiy qiymat yozing (`openssl rand -hex 32`).
+
 3. Postgres va SearXNG'ni ishga tushirish:
 
 ```bash
@@ -83,6 +85,8 @@ Terminalda savol berish:
 uv run python -m app.agent.agent "2018-2020 Gentra avtomat o'rtacha qancha turadi?"
 ```
 
+Toza clone'da 1–8-qadamlar modellarni yuklab olishdan tashqari ~1 daqiqa oladi; modellar ~3.7 GB.
+
 3–7-qadamlarni qisqacha `make up` va `make setup`, UI'ni `make run` bilan ishga tushirish mumkin.
 
 ## Savollar namunasi
@@ -128,7 +132,7 @@ Oxirgi natija: [`eval/results/latest.md`](eval/results/latest.md).
 
 ## Ma'lumotlarni yangilash (ixtiyoriy)
 
-Repozitoriyda tayyor seed CSV fayllar bor, scraping shart emas. Yangi e'lonlar kerak bo'lsa:
+Seed ma'lumotlar 2026-12-23 holatiga yig'ilgan. Repozitoriyda tayyor seed CSV fayllar bor, scraping shart emas. Yangi e'lonlar kerak bo'lsa:
 
 ```bash
 uv run python -m ingest.scrape_olx --target 3000
