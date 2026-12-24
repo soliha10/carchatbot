@@ -6,15 +6,12 @@ from pathlib import Path
 import httpx
 
 MANIFEST = Path("data/seed/car_images.json")
+OVERRIDES = Path("data/seed/car_image_overrides.json")
 WIKI_API = "https://en.wikipedia.org/w/api.php"
 COMMONS_API = "https://commons.wikimedia.org/w/api.php"
 HEADERS = {"User-Agent": "CarBot/0.1 (open-source car market assistant)"}
-WIKI_TITLES = {
-    ("chevrolet", "gentra"): "Chevrolet Lacetti",
-    ("chevrolet", "nexia"): "Daewoo Nexia",
-    ("chevrolet", "tracker"): "Chevrolet Trax",
-}
-ACCEPTED_TITLES = {"Daewoo Lacetti", "Daewoo LeMans", "Chevrolet Trax"}
+WIKI_TITLES: dict[tuple[str, str], str] = {}
+ACCEPTED_TITLES: set[str] = set()
 TAG_RE = re.compile(r"<[^>]+>")
 
 
@@ -59,6 +56,13 @@ def file_credit(client: httpx.Client, file: str) -> dict:
 
 
 @lru_cache
+def overrides() -> dict:
+    if not OVERRIDES.exists():
+        return {}
+    return json.loads(OVERRIDES.read_text(encoding="utf-8"))
+
+
+@lru_cache
 def manifest() -> dict:
     if not MANIFEST.exists():
         return {}
@@ -66,4 +70,7 @@ def manifest() -> dict:
 
 
 def car_image(make: str | None, model: str) -> dict | None:
-    return manifest().get(key(make, model))
+    k = key(make, model)
+    if k in overrides() and overrides()[k] is None:
+        return None
+    return manifest().get(k)

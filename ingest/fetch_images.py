@@ -2,14 +2,20 @@ import argparse
 import csv
 import json
 import time
+from urllib.parse import quote
 
 import httpx
 
-from app.tools.images import HEADERS, MANIFEST, file_credit, key, matches, page_image, wiki_title
+from app.tools.images import HEADERS, MANIFEST, file_credit, key, matches, overrides, page_image, wiki_title
 from ingest.common import SEED_DIR
 
 DELAY_SEC = 3.0
 RETRY_WAIT = 60
+
+
+def thumb_url(file: str, width: int = 640) -> str:
+    name = file.replace(" ", "_")
+    return f"https://commons.wikimedia.org/wiki/Special:FilePath/{quote(name)}?width={width}"
 
 
 def with_retry(fn, *args):
@@ -34,10 +40,20 @@ def main():
     with (SEED_DIR / "car_models.csv").open(encoding="utf-8") as f:
         models = [(r["make"], r["model"]) for r in csv.DictReader(f)]
 
+    fixed = overrides()
     with httpx.Client(headers=HEADERS, timeout=15) as client:
         for make, model in models:
             k = key(make, model)
-            if k in images and not args.refresh:
+            if k in fixed and fixed[k] is None:
+                images[k] = None
+                continue
+            if k in images and not args.refresh and k not in fixed:
+                continue
+            if fixed.get(k):
+                credit = with_retry(file_credit, client, fixed[k]) or {}
+                images[k] = {"title": f"{make} {model}", "file": fixed[k], "url": thumb_url(fixed[k]), **credit,
+                             "page": f"https://commons.wikimedia.org/wiki/File:{fixed[k]}"}
+                time.sleep(DELAY_SEC)
                 continue
             found = with_retry(page_image, client, wiki_title(make, model))
             time.sleep(DELAY_SEC)

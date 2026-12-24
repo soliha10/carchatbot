@@ -55,3 +55,10 @@ def test_image_card_has_credit_and_label():
                        "author": "Jane Doe"}, "uz")
     assert card.startswith("![Kia K5](https://upload.wikimedia.org/k5.jpg)")
     assert "Namuna rasm" in card and "CC BY-SA 4.0" in card and "Jane Doe" in card and "Wikimedia Commons" in card
+
+
+def test_blocked_models_have_no_image():
+    from app.tools.images import car_image
+    assert car_image("Chevrolet", "Cobalt") is None
+    assert car_image("Chevrolet", "Tracker") is None
+    assert car_image("Kia", "K5")["title"] == "Kia K5"

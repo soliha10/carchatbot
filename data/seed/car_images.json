@@ -1,46 +1,11 @@
 {
- "chevrolet|nexia": {
-  "title": "Daewoo LeMans",
-  "file": "20101003_daewoo_lemans_1.jpg",
-  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/20101003_daewoo_lemans_1.jpg/960px-20101003_daewoo_lemans_1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-  "author": "Chu",
-  "license": "CC BY-SA 3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:20101003_daewoo_lemans_1.jpg"
- },
- "chevrolet|gentra": {
-  "title": "Daewoo Lacetti",
-  "file": "GM_Daewoo_Lacetti_5X_J200_Poly_Silver_(1).jpg",
-  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/GM_Daewoo_Lacetti_5X_J200_Poly_Silver_%281%29.jpg/960px-GM_Daewoo_Lacetti_5X_J200_Poly_Silver_%281%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-  "author": "Damian B Oh",
-  "license": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:GM_Daewoo_Lacetti_5X_J200_Poly_Silver_(1).jpg"
- },
+ "chevrolet|nexia": null,
+ "chevrolet|gentra": null,
  "chevrolet|matiz": null,
- "chevrolet|cobalt": {
-  "title": "Chevrolet Cobalt",
-  "file": "Chevrolet_Cobalt_sedan_--_03-16-2012.JPG",
-  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Chevrolet_Cobalt_sedan_--_03-16-2012.JPG/960px-Chevrolet_Cobalt_sedan_--_03-16-2012.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-  "author": "IFCAR",
-  "license": "Public domain",
-  "page": "https://commons.wikimedia.org/wiki/File:Chevrolet_Cobalt_sedan_--_03-16-2012.JPG"
- },
- "chevrolet|spark": {
-  "title": "Chevrolet Spark",
-  "file": "2020_Chevrolet_Spark_LS,_front_right,_09-07-2024.jpg",
-  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/2020_Chevrolet_Spark_LS%2C_front_right%2C_09-07-2024.jpg/960px-2020_Chevrolet_Spark_LS%2C_front_right%2C_09-07-2024.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-  "author": "MercurySable99",
-  "license": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:2020_Chevrolet_Spark_LS,_front_right,_09-07-2024.jpg"
- },
+ "chevrolet|cobalt": null,
+ "chevrolet|spark": null,
  "chevrolet|damas": null,
- "chevrolet|tracker": {
-  "title": "Chevrolet Trax",
-  "file": "2024_Chevrolet_Trax_2RS,_front_left,_12-10-2023.jpg",
-  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/2024_Chevrolet_Trax_2RS%2C_front_left%2C_12-10-2023.jpg/960px-2024_Chevrolet_Trax_2RS%2C_front_left%2C_12-10-2023.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-  "author": "MercurySable99",
-  "license": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:2024_Chevrolet_Trax_2RS,_front_left,_12-10-2023.jpg"
- },
+ "chevrolet|tracker": null,
  "chevrolet|malibu": {
   "title": "Chevrolet Malibu",
   "file": "Chevrolet_Malibu_LT_(IX,_Facelift)_–_f_02112024.jpg",
@@ -57,14 +22,7 @@
   "license": "CC BY-SA 3.0 de",
   "page": "https://commons.wikimedia.org/wiki/File:Chevrolet_Captiva_LTZ_2.2_D_4WD_(Facelift)_–_Frontansicht,_18._März_2012,_Wuppertal.jpg"
  },
- "chevrolet|onix": {
-  "title": "Chevrolet Onix",
-  "file": "2022_Chevrolet_Onix_RS_1.0_Turbo.jpg",
-  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/2022_Chevrolet_Onix_RS_1.0_Turbo.jpg/960px-2022_Chevrolet_Onix_RS_1.0_Turbo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-  "author": "Just a Man",
-  "license": "CC BY 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:2022_Chevrolet_Onix_RS_1.0_Turbo.jpg"
- },
+ "chevrolet|onix": null,
  "chevrolet|equinox": {
   "title": "Chevrolet Equinox",
   "file": "Chevrolet_Equinox_LT_(III,_Facelift)_–_f_05102022.jpg",
@@ -81,14 +39,7 @@
   "license": "CC BY-SA 3.0",
   "page": "https://commons.wikimedia.org/wiki/File:2023_Chevrolet_Traverse_LT_3.6_V6_in_Sterling_Gray_Metallic,_front_left.jpg"
  },
- "chevrolet|monza": {
-  "title": "Chevrolet Monza",
-  "file": "1978-1980_Chevrolet_Monza_Coupé,_front_right_(Belmont).jpg",
-  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/1978-1980_Chevrolet_Monza_Coup%C3%A9%2C_front_right_%28Belmont%29.jpg/960px-1978-1980_Chevrolet_Monza_Coup%C3%A9%2C_front_right_%28Belmont%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-  "author": "Mr.choppers",
-  "license": "CC BY-SA 3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:1978-1980_Chevrolet_Monza_Coupé,_front_right_(Belmont).jpg"
- },
+ "chevrolet|monza": null,
  "chevrolet|orlando": {
   "title": "Chevrolet Orlando",
   "file": "2013_Chevrolet_Orlando_1LT_in_Silver_Ice_Metallic,_Front_Left,_10-08-2022.jpg",
