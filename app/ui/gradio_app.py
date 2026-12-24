@@ -23,7 +23,7 @@ TOKEN_RE = re.compile(r"\*\*.+?\*\*|\[[^\]]+\]\([^)]+\)|<sub>.*?</sub>|\S+|\s+")
 TYPE_STEP = 3
 TYPE_DELAY = 0.025
 FLAGS = {"uz": "🇺🇿", "ru": "🇷🇺", "en": "🇬🇧"}
-LANGUAGE_CHOICES = [(f"{FLAGS[code]}  {name}", code) for code, name in LANGUAGES.items()]
+LANGUAGE_CHOICES = [(FLAGS[code], code) for code in LANGUAGES]
 
 TOOL_ICONS = {
     "market_stats": "📊", "search_listings": "🔎", "budget_options": "💰", "landed_cost": "🚢",
@@ -218,8 +218,8 @@ with gr.Blocks(title="CarBot", fill_height=True, fill_width=True) as demo:
             gr.HTML(brand_html(), elem_id="brand")
             new = gr.Button(f"＋  {TEXT['uz']['new_chat']}", size="sm", variant="secondary", elem_id="newchat",
                             min_width=0, scale=0)
-            language = gr.Dropdown(LANGUAGE_CHOICES, value="uz", show_label=False, container=False,
-                                   filterable=False, elem_id="lang", min_width=0, scale=0)
+            language = gr.Radio(LANGUAGE_CHOICES, value="uz", show_label=False, container=False,
+                                elem_id="lang", min_width=0, scale=0)
         alert = gr.HTML(elem_id="alert")
 
         chatbot = gr.Chatbot(

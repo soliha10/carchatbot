@@ -79,20 +79,19 @@ footer { display: none !important; }
 #newchat { flex: 0 0 auto !important; height: 36px; padding: 0 14px !important; font-size: .86rem !important;
   font-weight: 500 !important; border-radius: 10px !important; box-shadow: none !important; white-space: nowrap; }
 
-#lang { flex: 0 0 auto !important; width: 172px !important; min-width: 172px !important; }
-#lang .wrap, #lang .wrap-inner, #lang .secondary-wrap { min-height: 36px !important; height: 36px;
-  display: flex !important; align-items: center !important; padding-top: 0 !important; padding-bottom: 0 !important; }
-#lang .secondary-wrap { position: relative; width: 100%; }
-#lang input { padding: 0 22px 0 0 !important; margin: 0 !important; height: 34px !important; line-height: 34px !important; }
-#lang .icon-wrap { position: absolute !important; right: 0; top: 50% !important; transform: translateY(-50%);
-  width: 16px; color: var(--cb-muted); pointer-events: none; }
-#lang .wrap { border: 1px solid var(--cb-line) !important; border-radius: 10px !important; box-shadow: none !important;
-  background: var(--cb-surface) !important; padding: 0 10px !important; cursor: pointer; }
-#lang input { font-size: .86rem !important; font-weight: 500; cursor: pointer; }
-#lang ul.options { border-radius: 12px !important; border: 1px solid var(--cb-line) !important;
-  box-shadow: 0 12px 32px rgba(15, 23, 42, .12) !important; padding: 4px !important; }
-#lang ul.options li { border-radius: 8px; padding: 8px 10px !important; font-size: .88rem; }
-#lang ul.options li.selected, #lang ul.options li:hover { background: var(--cb-accent-soft) !important; }
+#lang { flex: 0 0 auto !important; width: auto !important; min-width: 0 !important; }
+#lang .wrap { display: flex !important; flex-wrap: nowrap !important; gap: 2px !important; padding: 3px !important;
+  border: 1px solid var(--cb-line) !important; border-radius: 12px !important; background: var(--cb-surface) !important; }
+#lang label { margin: 0 !important; width: 38px !important; height: 30px !important; padding: 0 !important;
+  display: flex !important; align-items: center !important; justify-content: center !important;
+  border: 0 !important; border-radius: 9px !important; background: transparent !important; box-shadow: none !important;
+  cursor: pointer; font-size: 1.15rem !important; line-height: 1 !important; filter: grayscale(.35); opacity: .7;
+  transition: background .15s, opacity .15s, filter .15s; }
+#lang label:hover { opacity: 1; filter: none; background: var(--cb-accent-soft) !important; }
+#lang label.selected { opacity: 1; filter: none; background: var(--cb-accent-soft) !important;
+  box-shadow: inset 0 0 0 1.5px var(--cb-accent) !important; }
+#lang input[type=radio] { position: absolute !important; opacity: 0 !important; width: 0 !important; height: 0 !important; }
+#lang label span { margin: 0 !important; }
 
 #alert { flex: 0 0 auto !important; }
 #alert:empty, #alert .prose:empty { display: none !important; }
@@ -151,6 +150,7 @@ footer { display: none !important; }
 #chat .message th[align=right], #chat .message td[align=right] { text-align: right !important; white-space: nowrap; }
 #chat .message th[align=left], #chat .message td[align=left] { text-align: left !important; }
 #chat .message td a { white-space: nowrap; }
+#chat .message td:nth-last-child(2) { white-space: nowrap; }
 #chat .message img { display: block; width: 100%; max-width: 380px; height: auto; aspect-ratio: 16 / 10;
   object-fit: cover; border-radius: 14px; border: 1px solid var(--cb-line); margin: 10px 0 2px; background: var(--cb-line); }
 #chat .message p:has(> img) { margin-bottom: 0; }
@@ -212,7 +212,6 @@ footer { display: none !important; }
   #brand .cb-name { display: none; }
   #newchat { padding: 0 10px !important; font-size: 0 !important; width: 36px !important; }
   #newchat::before { content: "＋"; font-size: 1.1rem; }
-  #lang { width: 140px !important; min-width: 140px !important; }
   #chat .avatar-container { display: none !important; }
   #chat .user-row .message { max-width: 88%; }
   #chat .message table { font-size: .82rem; min-width: 100%; }
