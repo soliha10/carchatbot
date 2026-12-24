@@ -2,7 +2,6 @@ import json
 import time
 import uuid
 from datetime import datetime
-from functools import partial
 from pathlib import Path
 
 import gradio as gr
@@ -13,40 +12,46 @@ from app.ui.style import CSS, THEME
 from app.ui.texts import LANGUAGES, TEXT
 
 FEEDBACK_FILE = Path("eval/feedback.jsonl")
-LABEL_TO_CODE = {label: code for code, label in LANGUAGES.items()}
+BOT_AVATAR = Path(__file__).parent / "assets" / "bot.svg"
+LOGO_SVG = BOT_AVATAR.read_text(encoding="utf-8").replace("<svg ", '<svg class="cb-logo" ', 1)
+FLAGS = {"uz": "🇺🇿", "ru": "🇷🇺", "en": "🇬🇧"}
+LANGUAGE_CHOICES = [(f"{FLAGS[code]}  {name}", code) for code, name in LANGUAGES.items()]
 
 TOOL_ICONS = {
     "market_stats": "📊", "search_listings": "🔎", "budget_options": "💰", "landed_cost": "🚢",
     "fx_rate": "💱", "knowledge_search": "📚", "decode_vin": "🔑", "web_search": "🌐", "fetch_page": "📄",
 }
 
-BOT_AVATAR = Path(__file__).parent / "assets" / "bot.svg"
-LOGO_SVG = BOT_AVATAR.read_text(encoding="utf-8").replace("<svg ", '<svg class="cb-logo" ', 1)
+
+def brand_html() -> str:
+    return f'<div class="cb-brand">{LOGO_SVG}<span class="cb-name">CarBot</span></div>'
 
 
-def welcome(lang: str) -> list[dict]:
-    return [{"role": "assistant", "content": TEXT[lang]["welcome"]}]
-
-
-def header_html(lang: str) -> str:
+def problems_html(lang: str) -> str:
     t = TEXT[lang]
     s = snapshot()
     problems = [t[key] for key, ok in (("status_db", s["db"]["ok"]), ("status_llm", s["llm"]["ok"]),
                                        ("status_search", s["search"]["ok"])) if not ok]
-    if problems:
-        badge = (f'<span class="cb-status cb-bad"><span class="cb-dot"></span>{" · ".join(problems)}</span>'
-                 f'<span class="cb-fix">{t["status_fix"]}</span>')
-    else:
-        badge = f'<span class="cb-status cb-ok"><span class="cb-dot"></span>{t["status_ok"]}</span>'
-    return (f'<div class="cb-head">{LOGO_SVG}<div><p class="cb-title">CarBot</p>'
-            f'<p class="cb-sub">{t["subtitle"]}</p>{badge}</div></div>')
+    if not problems:
+        return ""
+    return f'<div class="cb-alert">⚠️ <b>{" · ".join(problems)}</b><span>{t["status_fix"]}</span></div>'
+
+
+def empty_state(lang: str) -> str:
+    t = TEXT[lang]
+    return f"## {t['greeting']}\n{t['greeting_sub']}"
+
+
+def suggestions(lang: str) -> list[dict]:
+    return [{"text": prompt, "display_text": label} for label, prompt in TEXT[lang]["quick_actions"]]
 
 
 def about_md(lang: str) -> str:
+    t = TEXT[lang]
     db = snapshot()["db"]
-    if not db["ok"]:
-        return TEXT[lang]["status_db"]
-    return TEXT[lang]["about_body"].format(listings=db["listings"], models=db["models"], date=db["data_date"])
+    body = t["about_body"].format(listings=db["listings"], models=db["models"], date=db["data_date"]) \
+        if db["ok"] else t["status_db"]
+    return f"#### {t['about']}\n{body}\n\n<sub>{t['disclaimer']}</sub>"
 
 
 def step_message(tool: str, args: dict) -> dict:
@@ -81,6 +86,7 @@ def respond(message: str, history: list, session_id: str, lang: str, details: bo
     open_steps: dict[str, tuple[dict, float]] = {}
     cards: list[str] = []
     text = ""
+    draft = ""
     status = t["thinking"]
 
     def render() -> list[dict]:
@@ -110,23 +116,20 @@ def respond(message: str, history: list, session_id: str, lang: str, details: bo
         elif kind == "card":
             cards.append(event["markdown"])
         elif kind == "token":
-            text += event["text"]
+            draft += event["text"]
+            status = t["writing"]
         elif kind == "replace":
-            text = event["text"]
+            draft = event["text"]
         elif kind == "retry":
-            text = ""
+            draft = ""
             status = t["checking"]
-        elif kind == "done" and details:
-            text += f"\n\n<sub>⏱ {event['seconds']} s</sub>"
+        elif kind == "done":
+            text = draft + (f"\n\n<sub>⏱ {event['seconds']} s</sub>" if details else "")
         yield render(), ""
 
 
-def quick_prompt(index: int, lang: str) -> str:
-    return TEXT[lang]["quick_actions"][index][1]
-
-
-def example_prompt(index: int, lang: str) -> str:
-    return TEXT[lang]["examples_list"][index]
+def pick_suggestion(evt: gr.SelectData) -> str:
+    return evt.value["text"]
 
 
 def save_feedback(data: gr.LikeData, session_id: str, lang: str):
@@ -137,97 +140,75 @@ def save_feedback(data: gr.LikeData, session_id: str, lang: str):
         f.write(json.dumps(record, ensure_ascii=False) + "\n")
 
 
-def switch_language(label: str, history: list):
-    lang = LABEL_TO_CODE[label]
+def switch_language(lang: str):
     t = TEXT[lang]
-    only_welcome = len(history) <= 1
-    updates = [
+    return (
         lang,
-        header_html(lang),
-        welcome(lang) if only_welcome else history,
+        problems_html(lang),
+        gr.update(placeholder=empty_state(lang), examples=suggestions(lang)),
         gr.update(placeholder=t["placeholder"]),
-        gr.update(value=t["send"]),
-        gr.update(value=t["stop"]),
-        gr.update(value=t["new_chat"]),
+        gr.update(value=f"＋  {t['new_chat']}"),
+        f"<sub>{t['disclaimer']}</sub>",
         gr.update(label=t["details"]),
-        t["quick"],
-        t["examples"],
-        gr.update(label=t["about"]),
         about_md(lang),
-        t["disclaimer"],
-    ]
-    updates += [gr.update(value=label_) for label_, _ in t["quick_actions"]]
-    updates += [gr.update(value=q) for q in t["examples_list"]]
-    return updates
+        f"### {t['settings']}",
+    )
 
 
-def new_chat(lang: str):
-    return welcome(lang), str(uuid.uuid4()), ""
+def new_chat():
+    return [], str(uuid.uuid4()), ""
 
 
-with gr.Blocks(title="CarBot", fill_height=True) as demo:
+with gr.Blocks(title="CarBot", fill_height=True, fill_width=True) as demo:
     lang = gr.State("uz")
     session_id = gr.State(lambda: str(uuid.uuid4()))
 
-    with gr.Row(elem_id="topbar"):
-        header = gr.HTML(header_html("uz"), elem_id="header")
-        language = gr.Radio(list(LANGUAGES.values()), value=LANGUAGES["uz"], show_label=False,
-                            container=False, elem_id="lang")
+    with gr.Sidebar(open=False, position="right", width=320, elem_id="settings"):
+        settings_title = gr.Markdown(f"### {TEXT['uz']['settings']}", elem_id="settings-title")
+        details = gr.Checkbox(label=TEXT["uz"]["details"], value=False, elem_id="details")
+        about = gr.Markdown(elem_id="about")
 
-    chatbot = gr.Chatbot(value=welcome("uz"), elem_id="chat", show_label=False, layout="bubble",
-                         avatar_images=(None, str(BOT_AVATAR)), buttons=[],
-                         feedback_options=("Like", "Dislike"), scale=1)
+    with gr.Column(elem_id="app"):
+        with gr.Row(elem_id="topbar", equal_height=True):
+            gr.HTML(brand_html(), elem_id="brand")
+            new = gr.Button(f"＋  {TEXT['uz']['new_chat']}", size="sm", variant="secondary", elem_id="newchat",
+                            min_width=0, scale=0)
+            language = gr.Dropdown(LANGUAGE_CHOICES, value="uz", show_label=False, container=False,
+                                   filterable=False, elem_id="lang", min_width=0, scale=0)
+        alert = gr.HTML(elem_id="alert")
 
-    with gr.Row(equal_height=True, elem_id="askrow"):
-        ask = gr.Textbox(placeholder=TEXT["uz"]["placeholder"], show_label=False, container=False, scale=8,
-                         lines=1, max_lines=4, autofocus=True, elem_id="ask")
-        send = gr.Button(TEXT["uz"]["send"], variant="primary", scale=1, min_width=120, elem_id="send")
-        stop = gr.Button(TEXT["uz"]["stop"], variant="stop", scale=1, min_width=120, visible=False, elem_id="stop")
+        chatbot = gr.Chatbot(
+            value=[], elem_id="chat", show_label=False, layout="bubble", buttons=[],
+            avatar_images=(None, str(BOT_AVATAR)), feedback_options=("Like", "Dislike"),
+            placeholder=empty_state("uz"), examples=suggestions("uz"), scale=1, height="100%",
+        )
 
-    quick_title = gr.Markdown(TEXT["uz"]["quick"], elem_classes="cb-label")
-    with gr.Row(elem_classes="chips"):
-        quick_buttons = [gr.Button(label_, size="sm", variant="secondary", min_width=0)
-                         for label_, _ in TEXT["uz"]["quick_actions"]]
-
-    examples_title = gr.Markdown(TEXT["uz"]["examples"], elem_classes="cb-label")
-    with gr.Row(elem_classes=["chips", "examples"]):
-        example_buttons = [gr.Button(q, size="sm", variant="secondary", min_width=0)
-                           for q in TEXT["uz"]["examples_list"]]
-
-    with gr.Row(elem_id="toolbar"):
-        new = gr.Button(TEXT["uz"]["new_chat"], size="sm", variant="secondary", elem_id="newchat")
-        details = gr.Checkbox(label=TEXT["uz"]["details"], value=False, container=False, elem_id="details")
-    with gr.Accordion(TEXT["uz"]["about"], open=False, elem_id="about") as about:
-        about_text = gr.Markdown()
-    disclaimer = gr.Markdown(TEXT["uz"]["disclaimer"], elem_id="disclaimer")
+        ask = gr.Textbox(placeholder=TEXT["uz"]["placeholder"], show_label=False, container=False, lines=1,
+                         max_lines=6, autofocus=True, submit_btn=True, stop_btn=False, elem_id="ask")
+        disclaimer = gr.Markdown(f"<sub>{TEXT['uz']['disclaimer']}</sub>", elem_id="disclaimer")
 
     inputs = [ask, chatbot, session_id, lang, details]
-    busy = [gr.update(visible=False), gr.update(visible=True)]
-    idle = [gr.update(visible=True), gr.update(visible=False)]
+    busy = gr.update(submit_btn=False, stop_btn=True)
+    idle = gr.update(submit_btn=True, stop_btn=False)
 
-    def run(trigger):
-        event = trigger(lambda: busy, outputs=[send, stop])
-        event = event.then(respond, inputs=inputs, outputs=[chatbot, ask], concurrency_limit=1)
-        event.then(lambda: idle, outputs=[send, stop])
-        return event
+    def run(event):
+        answer = event.then(lambda: busy, outputs=ask, show_progress="hidden").then(
+            respond, inputs=inputs, outputs=[chatbot, ask], concurrency_limit=1, show_progress="hidden")
+        answer.then(lambda: idle, outputs=ask, show_progress="hidden")
+        return answer
 
-    running = [run(ask.submit), run(send.click)]
-    for i, button in enumerate(quick_buttons):
-        running.append(run(button.click(partial(quick_prompt, i), inputs=lang, outputs=ask).then))
-    for i, button in enumerate(example_buttons):
-        running.append(run(button.click(partial(example_prompt, i), inputs=lang, outputs=ask).then))
-    stop.click(lambda: idle, outputs=[send, stop], cancels=running)
+    submit_event = run(ask.submit(lambda: None, show_progress="hidden"))
+    example_event = run(chatbot.example_select(pick_suggestion, outputs=ask, show_progress="hidden"))
+    ask.stop(lambda: idle, outputs=ask, cancels=[submit_event, example_event], show_progress="hidden")
 
-    new.click(new_chat, inputs=lang, outputs=[chatbot, session_id, ask])
-    chatbot.like(save_feedback, inputs=[session_id, lang])
-    language.change(
-        switch_language,
-        inputs=[language, chatbot],
-        outputs=[lang, header, chatbot, ask, send, stop, new, details, quick_title, examples_title,
-                 about, about_text, disclaimer, *quick_buttons, *example_buttons],
-    )
-    demo.load(header_html, inputs=lang, outputs=header)
-    demo.load(about_md, inputs=lang, outputs=about_text)
+    free = {"concurrency_limit": None, "show_progress": "hidden"}
+    new.click(new_chat, outputs=[chatbot, session_id, ask], cancels=[submit_event, example_event], **free).then(
+        lambda: idle, outputs=ask, **free)
+    chatbot.like(save_feedback, inputs=[session_id, lang], **free)
+    language.change(switch_language, inputs=language,
+                    outputs=[lang, alert, chatbot, ask, new, disclaimer, details, about, settings_title], **free)
+    demo.load(problems_html, inputs=lang, outputs=alert, **free)
+    demo.load(about_md, inputs=lang, outputs=about, **free)
 
 
 if __name__ == "__main__":

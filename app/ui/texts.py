@@ -1,7 +1,13 @@
 LANGUAGES = {"uz": "O'zbekcha", "ru": "Русский", "en": "English"}
+LANGUAGE_SHORT = {"uz": "UZ", "ru": "RU", "en": "EN"}
 
 TEXT = {
     "uz": {
+        "greeting": "Qanday yordam bera olaman?",
+        "greeting_sub": "Narx, e'lonlar, byudjet yoki chet eldan olib kelish haqida so'rang",
+        "settings": "Sozlamalar",
+        "language": "Til",
+        "hint_enter": "Enter — yuborish, Shift+Enter — yangi qator",
         "subtitle": "Mashina narxlari, e'lonlar va chet eldan olib kelish bo'yicha yordamchi",
         "placeholder": "Savolingizni yozing, masalan: 2019 Cobalt avtomat qancha turadi?",
         "send": "Yuborish",
@@ -21,6 +27,7 @@ TEXT = {
             "Savolni oddiy tilda yozing yoki pastdagi tugmalardan birini bosing."
         ),
         "thinking": "O'ylayapman…",
+        "writing": "Javob yozilmoqda…",
         "checking": "Ma'lumotlarni tekshiryapman…",
         "status_ok": "Hammasi ishlayapti",
         "status_db": "Ma'lumotlar bazasi ishlamayapti",
@@ -62,6 +69,11 @@ TEXT = {
         ],
     },
     "ru": {
+        "greeting": "Чем могу помочь?",
+        "greeting_sub": "Спросите о цене, объявлениях, бюджете или ввозе авто",
+        "settings": "Настройки",
+        "language": "Язык",
+        "hint_enter": "Enter — отправить, Shift+Enter — новая строка",
         "subtitle": "Помощник по ценам на авто, объявлениям и ввозу из-за границы",
         "placeholder": "Напишите вопрос, например: Сколько стоит Кобальт 2019 автомат?",
         "send": "Отправить",
@@ -81,6 +93,7 @@ TEXT = {
             "Пишите вопрос обычными словами или нажмите кнопку ниже."
         ),
         "thinking": "Думаю…",
+        "writing": "Пишу ответ…",
         "checking": "Проверяю данные…",
         "status_ok": "Всё работает",
         "status_db": "База данных недоступна",
@@ -122,6 +135,11 @@ TEXT = {
         ],
     },
     "en": {
+        "greeting": "How can I help?",
+        "greeting_sub": "Ask about prices, listings, budget or importing a car",
+        "settings": "Settings",
+        "language": "Language",
+        "hint_enter": "Enter to send, Shift+Enter for a new line",
         "subtitle": "Your helper for car prices, listings and importing cars to Uzbekistan",
         "placeholder": "Ask a question, e.g.: How much is a 2019 Chevrolet Cobalt automatic?",
         "send": "Send",
@@ -141,6 +159,7 @@ TEXT = {
             "Just type your question or tap a button below."
         ),
         "thinking": "Thinking…",
+        "writing": "Writing the answer…",
         "checking": "Double-checking the numbers…",
         "status_ok": "All systems working",
         "status_db": "Database is not available",
