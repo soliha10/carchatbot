@@ -1,5 +1,7 @@
 from langchain_core.tools import tool
 
+from app.catalog import resolve_model
+from app.cities import normalize_city
 from app.db import get_pool
 
 SQL = """
@@ -16,6 +18,7 @@ WHERE l.is_active
   AND (%(yt)s::int IS NULL OR l.year <= %(yt)s::int)
   AND (%(maxp)s::numeric IS NULL OR l.price_usd <= %(maxp)s::numeric)
   AND (%(tr)s::text IS NULL OR l.transmission = %(tr)s::text)
+  AND (%(city)s::text IS NULL OR l.city ILIKE %(city)s::text)
 ORDER BY l.price_usd
 LIMIT %(limit)s
 """
@@ -24,12 +27,16 @@ LIMIT %(limit)s
 @tool(description=(
     "O'zbekistondagi faol e'lonlarni bazadan qidiradi (OLX.uz, Avtoelon.uz), eng arzonidan boshlab. "
     "model: model nomi (masalan 'Gentra', 'Cobalt'); make: brend, ixtiyoriy (masalan 'Chevrolet'). "
-    "transmission: 'automatic' yoki 'manual'."
+    "transmission: 'automatic' yoki 'manual'; city: shahar, masalan 'Toshkent'. "
+    "Foydalanuvchi so'ramagan filtrlarni qo'shmang."
 ))
 def search_listings(model: str, make: str | None = None, year_from: int | None = None,
                     year_to: int | None = None, max_price_usd: float | None = None,
-                    transmission: str | None = None, limit: int = 10) -> list[dict]:
+                    transmission: str | None = None, city: str | None = None,
+                    limit: int = 10) -> list[dict]:
+    make, model = resolve_model(model, make)
     params = dict(make=make, model=model, model_l=model.lower(), yf=year_from, yt=year_to,
-                  maxp=max_price_usd, tr=transmission, limit=min(limit, 20))
+                  maxp=max_price_usd, tr=transmission, city=normalize_city(city),
+                  limit=min(limit, 20))
     with get_pool().connection() as conn:
         return conn.execute(SQL, params).fetchall()
