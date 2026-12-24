@@ -1,0 +1,20 @@
+{"id": "price_uz_1", "q": "2018-2020 Gentra avtomat o'rtacha qancha turadi?", "lang": "uz", "expect_tools": ["market_stats"]}
+{"id": "price_uz_2", "q": "Cobalt 2022 narxi qancha?", "lang": "uz", "expect_tools": ["market_stats"]}
+{"id": "price_uz_3", "q": "Toshkentda 2019 yilgi Nexia 3 qancha turadi?", "lang": "uz", "expect_tools": ["market_stats"]}
+{"id": "price_uz_4", "q": "Spark 2020 mexanika o'rtacha narxi qancha?", "lang": "uz", "expect_tools": ["market_stats"]}
+{"id": "price_ru_1", "q": "Сколько стоит Кобальт 2021 в Самарканде?", "lang": "ru", "expect_tools": ["market_stats"]}
+{"id": "price_ru_2", "q": "Какая средняя цена Малибу 2020 года?", "lang": "ru", "expect_tools": ["market_stats"]}
+{"id": "price_en_1", "q": "What is the average price of a 2022 Chevrolet Tracker in Uzbekistan?", "lang": "en", "expect_tools": ["market_stats"]}
+{"id": "listings_uz_1", "q": "Toshkentda 12 000$ gacha 2020 yilgi Cobalt e'lonlarini ko'rsat", "lang": "uz", "expect_tools": ["search_listings"]}
+{"id": "listings_ru_1", "q": "Покажи объявления Gentra 2021 автомат", "lang": "ru", "expect_tools": ["search_listings"]}
+{"id": "listings_en_1", "q": "Show me the cheapest Damas listings", "lang": "en", "expect_tools": ["search_listings"]}
+{"id": "budget_uz_1", "q": "15 000$ gacha oilaviy mashina tavsiya qil", "lang": "uz", "expect_tools": ["budget_options"]}
+{"id": "budget_ru_1", "q": "Что купить с бюджетом до 8000 долларов?", "lang": "ru", "expect_tools": ["budget_options"]}
+{"id": "import_uz_1", "q": "Koreyadan 2023 yilgi Malibu 25 000 dollarga olib kelsam, 1.5 turbo, shu yerdan olgandan arzonroqmi?", "lang": "uz", "expect_tools": ["landed_cost"]}
+{"id": "import_ru_1", "q": "Hyundai Sonata 2021 из Кореи за 21 000 000 вон, двигатель 2.0. Сколько будет с растаможкой?", "lang": "ru", "expect_tools": ["landed_cost"]}
+{"id": "import_en_1", "q": "I found a 2025 BYD Song Plus EV in China for 20000 USD, shipping is 1500 USD. What is the total cost to import it to Uzbekistan?", "lang": "en", "expect_tools": ["landed_cost"]}
+{"id": "import_web_uz_1", "q": "Koreyada 2021 yilgi Kia K5 2.0 qancha turadi va bu yerga olib kelsa necha pul bo'ladi?", "lang": "uz", "expect_tools": ["web_search"]}
+{"id": "info_uz_1", "q": "Cobalt yaxshimi, kamchiliklari nima?", "lang": "uz", "expect_tools": ["knowledge_search"]}
+{"id": "info_en_1", "q": "What should I check before buying a used car with a gas cylinder?", "lang": "en", "expect_tools": ["knowledge_search"]}
+{"id": "info_ru_1", "q": "Стоит ли покупать электромобиль в Узбекистане?", "lang": "ru", "expect_tools": ["knowledge_search"]}
+{"id": "info_uz_2", "q": "Elektromobilni olib kelganda bojxona to'lovlari qanday hisoblanadi?", "lang": "uz", "expect_tools": ["knowledge_search"]}
