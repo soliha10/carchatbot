@@ -9,7 +9,7 @@ from starlette.middleware.sessions import SessionMiddleware
 from app.auth.routes import router
 from app.config import settings
 from app.llm import warm_up
-from app.ui.gradio_app import BOT_AVATAR, SESSION_SECRET, demo
+from app.ui.gradio_app import BOT_AVATAR, MOBILE_JS, SESSION_SECRET, demo
 from app.ui.style import CSS, THEME
 
 PUBLIC_PATHS = ("/auth/",)
@@ -33,7 +33,7 @@ app.add_middleware(SessionMiddleware, secret_key=SESSION_SECRET, session_cookie=
 
 app = gr.mount_gradio_app(app, demo.queue(default_concurrency_limit=1), path="/",
                           auth_dependency=lambda request: request.session.get("username"),
-                          theme=THEME, css=CSS, allowed_paths=[str(BOT_AVATAR.parent)])
+                          theme=THEME, css=CSS, js=MOBILE_JS, allowed_paths=[str(BOT_AVATAR.parent)])
 
 
 if __name__ == "__main__":

@@ -144,3 +144,14 @@ def latest_session(owner: str) -> str | None:
         row = conn.execute("SELECT session_id FROM chat_sessions WHERE owner = %s ORDER BY updated_at DESC LIMIT 1",
                            (owner,)).fetchone()
     return row["session_id"] if row else None
+
+
+def list_sessions(owner: str, limit: int = 40) -> list[dict]:
+    if not ensure_schema():
+        return []
+    with get_pool().connection() as conn:
+        return conn.execute(
+            "SELECT s.session_id, first.content AS title FROM chat_sessions s "
+            "JOIN LATERAL (SELECT content FROM chat_messages m WHERE m.session_id = s.session_id AND m.role = 'user' "
+            "ORDER BY m.id LIMIT 1) first ON true WHERE s.owner = %s ORDER BY s.updated_at DESC LIMIT %s",
+            (owner, limit)).fetchall()

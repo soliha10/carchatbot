@@ -9,7 +9,7 @@ from pathlib import Path
 import gradio as gr
 
 from app.agent.agent import stream_answer
-from app.agent.memory import claim, forget, latest_session, owner_of, transcript
+from app.agent.memory import claim, forget, latest_session, list_sessions, owner_of, transcript
 from app.config import settings
 from app.health import snapshot
 from app.ui.style import CSS, THEME
@@ -17,6 +17,9 @@ from app.ui.texts import LANGUAGES, TEXT
 
 FEEDBACK_FILE = Path("eval/feedback.jsonl")
 SESSION_SECRET = settings.session_secret or "carbot-local-session"
+MOBILE_JS = """() => { if (window.innerWidth < 768) { setTimeout(() => {
+  const nav = document.querySelector('#nav'); const toggle = nav && nav.querySelector('.toggle-button');
+  if (nav && toggle && nav.classList.contains('open')) toggle.click(); }, 300); } }"""
 BOT_AVATAR = Path(__file__).parent / "assets" / "bot.svg"
 LOGO_SVG = BOT_AVATAR.read_text(encoding="utf-8").replace("<svg ", '<svg class="cb-logo" ', 1)
 LOADER = ('<span class="cb-loader" aria-label="loading"><span class="cb-road"></span>'
@@ -26,6 +29,11 @@ TYPE_STEP = 3
 TYPE_DELAY = 0.025
 FLAGS = {"uz": "🇺🇿", "ru": "🇷🇺", "en": "🇬🇧"}
 LANGUAGE_CHOICES = [(FLAGS[code], code) for code in LANGUAGES]
+
+LOGOUT_ICON = ('<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
+               'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 '
+               '2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>')
+TITLE_CHARS = 48
 
 TOOL_ICONS = {
     "market_stats": "📊", "search_listings": "🔎", "budget_options": "💰", "landed_cost": "🚢",
@@ -38,15 +46,27 @@ def account_html(username: str | None, lang: str) -> str:
         return ""
     t, name = TEXT[lang], html.escape(username)
     return (f'<div class="cb-account"><span class="cb-avatar">{name[:1].upper()}</span>'
-            f'<span class="cb-who"><small>{t["signed_in"]}</small><b>@{name}</b></span>'
-            f'<a class="cb-logout" href="/auth/logout">{t["logout"]}</a></div>')
+            f'<span class="cb-who"><b>@{name}</b><small>{t["signed_in"]}</small></span>'
+            f'<a class="cb-logout" href="/auth/logout" title="{t["logout"]}" aria-label="{t["logout"]}">'
+            f'{LOGOUT_ICON}</a></div>')
 
 
-def user_chip(username: str | None) -> str:
-    if not username:
-        return ""
-    name = html.escape(username)
-    return f'<span class="cb-chip" title="@{name}"><span class="cb-avatar">{name[:1].upper()}</span>@{name}</span>'
+def chat_title(text: str) -> str:
+    text = " ".join(text.split())
+    return text if len(text) <= TITLE_CHARS else text[:TITLE_CHARS - 1].rstrip() + "…"
+
+
+def section(label: str, hint: str | None = None) -> str:
+    hint_html = f'<div class="cb-empty">{html.escape(hint)}</div>' if hint else ""
+    return f'<div class="cb-section">{html.escape(label)}</div>{hint_html}'
+
+
+def history_update(username: str | None, current: str | None, lang: str = "uz"):
+    rows = list_sessions(username) if username else []
+    choices = [(chat_title(r["title"]), r["session_id"]) for r in rows]
+    value = current if any(sid == current for _, sid in choices) else None
+    t = TEXT[lang]
+    return gr.update(choices=choices, value=value), section(t["chats"], None if choices else t["no_chats"])
 
 
 def brand_html() -> str:
@@ -77,7 +97,7 @@ def about_md(lang: str) -> str:
     db = snapshot()["db"]
     body = t["about_body"].format(listings=db["listings"], models=db["models"], date=db["data_date"]) \
         if db["ok"] else t["status_db"]
-    return f"#### {t['about']}\n{body}\n\n<sub>{t['disclaimer']}</sub>"
+    return body
 
 
 def step_message(tool: str, args: dict) -> dict:
@@ -205,7 +225,7 @@ def save_feedback(data: gr.LikeData, session_id: str, lang: str):
         f.write(json.dumps(record, ensure_ascii=False) + "\n")
 
 
-def switch_language(lang: str, request: gr.Request):
+def switch_language(lang: str, session: str | None, request: gr.Request):
     t = TEXT[lang]
     return (
         account_html(request.username, lang),
@@ -217,14 +237,31 @@ def switch_language(lang: str, request: gr.Request):
         f"<sub>{t['disclaimer']}</sub>",
         gr.update(label=t["details"]),
         about_md(lang),
-        f"### {t['settings']}",
+        section(t["settings"]),
+        gr.update(value=t["delete_chat"]),
+        *history_update(request.username, session, lang),
+        gr.update(label=t["about"]),
     )
 
 
-def new_chat(session: str | None, request: gr.Request):
+def new_chat(lang: str, request: gr.Request):
+    return [], str(uuid.uuid4()), "", *history_update(request.username, None, lang)
+
+
+def open_chat(session: str | None, request: gr.Request):
+    if not session or owner_of(session) != request.username:
+        return gr.update(), gr.update()
+    return session, transcript(session)
+
+
+def delete_chat(session: str | None, lang: str, request: gr.Request):
     if session and owner_of(session) == request.username:
         forget(session)
-    return [], str(uuid.uuid4()), ""
+    return [], str(uuid.uuid4()), *history_update(request.username, None, lang)
+
+
+def refresh_history(session: str | None, lang: str, request: gr.Request):
+    return history_update(request.username, session, lang)
 
 
 def restore(session: str | None, lang: str | None, request: gr.Request):
@@ -232,28 +269,33 @@ def restore(session: str | None, lang: str | None, request: gr.Request):
     if not session or owner_of(session) != request.username:
         session = latest_session(request.username) if request.username else None
         session = session or str(uuid.uuid4())
+    t = TEXT[lang]
     return (session, transcript(session), gr.update(value=lang), account_html(request.username, lang),
-            user_chip(request.username))
+            *history_update(request.username, session, lang), section(t["settings"]),
+            gr.update(value=t["delete_chat"]), gr.update(value=f"＋  {t['new_chat']}"), gr.update(label=t["about"]))
 
 
 with gr.Blocks(title="CarBot", fill_height=True, fill_width=True) as demo:
     lang = gr.BrowserState("uz", storage_key="carbot_lang", secret=SESSION_SECRET)
     session_id = gr.BrowserState(None, storage_key="carbot_session", secret=SESSION_SECRET)
 
-    with gr.Sidebar(open=False, position="right", width=320, elem_id="settings"):
-        settings_title = gr.Markdown(f"### {TEXT['uz']['settings']}", elem_id="settings-title")
-        account = gr.HTML(elem_id="account")
-        details = gr.Checkbox(label=TEXT["uz"]["details"], value=False, elem_id="details")
-        about = gr.Markdown(elem_id="about")
+    with gr.Sidebar(open=True, position="left", width=290, elem_id="nav"):
+        gr.HTML(brand_html(), elem_id="nav-brand")
+        new = gr.Button(f"＋  {TEXT['uz']['new_chat']}", variant="secondary", elem_id="newchat")
+        chats_label = gr.HTML(section(TEXT["uz"]["chats"]), elem_id="chats-label")
+        history = gr.Radio([], show_label=False, container=False, elem_id="history")
+        with gr.Column(elem_id="nav-bottom"):
+            settings_label = gr.HTML(section(TEXT["uz"]["settings"]), elem_id="settings-label")
+            language = gr.Radio(LANGUAGE_CHOICES, value="uz", show_label=False, container=False, elem_id="lang")
+            details = gr.Checkbox(label=TEXT["uz"]["details"], value=False, elem_id="details")
+            delete = gr.Button(TEXT["uz"]["delete_chat"], size="sm", variant="secondary", elem_id="delete-chat")
+            with gr.Accordion(TEXT["uz"]["about"], open=False, elem_id="about-box") as about_box:
+                about = gr.Markdown(elem_id="about")
+            account = gr.HTML(elem_id="account")
 
     with gr.Column(elem_id="app"):
-        with gr.Row(elem_id="topbar", equal_height=True):
+        with gr.Row(elem_id="topbar"):
             gr.HTML(brand_html(), elem_id="brand")
-            new = gr.Button(f"＋  {TEXT['uz']['new_chat']}", size="sm", variant="secondary", elem_id="newchat",
-                            min_width=0, scale=0)
-            language = gr.Radio(LANGUAGE_CHOICES, value="uz", show_label=False, container=False,
-                                elem_id="lang", min_width=0, scale=0)
-            chip = gr.HTML(elem_id="userchip", min_width=0)
         alert = gr.HTML(elem_id="alert")
 
         chatbot = gr.Chatbot(
@@ -269,24 +311,33 @@ with gr.Blocks(title="CarBot", fill_height=True, fill_width=True) as demo:
     inputs = [ask, chatbot, session_id, lang, details]
     busy = gr.update(submit_btn=False, stop_btn=True)
     idle = gr.update(submit_btn=True, stop_btn=False)
+    free = {"concurrency_limit": None, "show_progress": "hidden"}
 
     def run(event):
         answer = event.then(lambda: busy, outputs=ask, show_progress="hidden").then(
             respond, inputs=inputs, outputs=[chatbot, ask], concurrency_limit=1, show_progress="hidden")
-        answer.then(lambda: idle, outputs=ask, show_progress="hidden")
+        answer.then(lambda: idle, outputs=ask, show_progress="hidden").then(
+            refresh_history, inputs=[session_id, lang], outputs=[history, chats_label], **free)
         return answer
 
     submit_event = run(ask.submit(lambda: None, show_progress="hidden"))
     example_event = run(chatbot.example_select(pick_suggestion, outputs=ask, show_progress="hidden"))
     ask.stop(lambda: idle, outputs=ask, cancels=[submit_event, example_event], show_progress="hidden")
 
-    free = {"concurrency_limit": None, "show_progress": "hidden"}
-    new.click(new_chat, inputs=session_id, outputs=[chatbot, session_id, ask], cancels=[submit_event, example_event], **free).then(
+    running = [submit_event, example_event]
+    new.click(new_chat, inputs=lang, outputs=[chatbot, session_id, ask, history, chats_label], cancels=running, **free).then(
         lambda: idle, outputs=ask, **free)
+    history.input(open_chat, inputs=history, outputs=[session_id, chatbot], cancels=running, **free).then(
+        lambda: idle, outputs=ask, **free)
+    delete.click(delete_chat, inputs=[session_id, lang], outputs=[chatbot, session_id, history, chats_label], cancels=running,
+                 **free)
     chatbot.like(save_feedback, inputs=[session_id, lang], **free)
-    language.change(switch_language, inputs=language,
-                    outputs=[account, lang, alert, chatbot, ask, new, disclaimer, details, about, settings_title], **free)
-    demo.load(restore, inputs=[session_id, lang], outputs=[session_id, chatbot, language, account, chip], **free)
+    language.input(switch_language, inputs=[language, session_id],
+                   outputs=[account, lang, alert, chatbot, ask, new, disclaimer, details, about, settings_label,
+                            delete, history, chats_label, about_box], **free)
+    demo.load(restore, inputs=[session_id, lang],
+              outputs=[session_id, chatbot, language, account, history, chats_label, settings_label, delete, new,
+                       about_box],
+              **free)
     demo.load(problems_html, inputs=lang, outputs=alert, **free)
     demo.load(about_md, inputs=lang, outputs=about, **free)
-

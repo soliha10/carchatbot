@@ -172,7 +172,9 @@ Chatdan foydalanish uchun hisob kerak. Ochilgan sahifa `/auth/login` ga yo'nalti
 
 - **Email va parol:** `/auth/register` da email, username va parol bilan ro'yxatdan o'tiladi. Parollar `scrypt` bilan xeshlanib `users` jadvalida saqlanadi. 10 daqiqada 5 ta noto'g'ri urinishdan keyin kirish vaqtincha bloklanadi.
 - **Google:** `.env` ga `GOOGLE_CLIENT_ID` va `GOOGLE_CLIENT_SECRET` yozilsa, "Google bilan davom etish" tugmasi paydo bo'ladi. Birinchi kirishda foydalanuvchi username tanlaydi.
-- Har bir foydalanuvchi faqat o'z suhbatlarini ko'radi. Chiqish ⚙ sozlamalar panelida.
+- Har bir foydalanuvchi faqat o'z suhbatlarini ko'radi.
+
+Chap paneldagi bo'limlar: "Yangi suhbat", suhbatlar tarixi, sozlamalar (til, texnik tafsilotlar, joriy suhbatni o'chirish, ma'lumotlar haqida) va pastda hisob hamda chiqish tugmasi. Telefonda panel yopiq holda ochiladi.
 
 Google kalitlarini olish (bepul):
 
@@ -185,7 +187,7 @@ Serverga joylashtirilganda `GOOGLE_REDIRECT_URI` ga haqiqiy manzilni va `SECURE_
 
 ## Suhbat xotirasi
 
-Suhbatlar Postgres'dagi `chat_messages` jadvalida saqlanadi, brauzer esa faqat suhbat ID'si va tanlangan tilni `localStorage` da eslaydi. Sahifa yangilansa yoki server qayta ishga tushsa ham suhbat jadvallari bilan tiklanadi va bot davom savollarini tushunadi. "Yangi suhbat" joriy suhbatni o'chiradi.
+Suhbatlar Postgres'dagi `chat_messages` jadvalida saqlanadi, brauzer esa faqat suhbat ID'si va tanlangan tilni `localStorage` da eslaydi. Sahifa yangilansa yoki server qayta ishga tushsa ham suhbat jadvallari bilan tiklanadi va bot davom savollarini tushunadi. "Yangi suhbat" eski suhbatni tarixda qoldiradi, o'chirish uchun sozlamalardagi "Joriy suhbatni o'chirish" ishlatiladi.
 
 ## Mashina rasmlari
 
