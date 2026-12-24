@@ -9,6 +9,7 @@ import gradio as gr
 
 from app.agent.agent import stream_answer
 from app.health import snapshot
+from app.ui.style import CSS, THEME
 from app.ui.texts import LANGUAGES, TEXT
 
 FEEDBACK_FILE = Path("eval/feedback.jsonl")
@@ -19,59 +20,26 @@ TOOL_ICONS = {
     "fx_rate": "💱", "knowledge_search": "📚", "decode_vin": "🔑", "web_search": "🌐", "fetch_page": "📄",
 }
 
-CSS = """
-.gradio-container { max-width: 980px !important; margin: auto; }
-#title h1 { font-size: 1.7rem; margin: 0; }
-#title p { margin: .2rem 0 0; color: var(--body-text-color-subdued); font-size: 1rem; }
-#lang { flex: 0 0 auto !important; width: auto !important; min-width: 0 !important; margin-left: auto; }
-#lang .wrap { justify-content: flex-end; flex-wrap: nowrap; gap: .35rem; }
-#lang label { padding: .35rem .7rem; font-size: .9rem; }
-#status { font-size: .9rem; }
-.status-ok { color: #15803d; }
-.status-bad { background: color-mix(in srgb, #ef4444 12%, transparent); border-radius: 10px; padding: .5rem .8rem; }
-#chat { min-height: 55vh; }
-#chat .message { font-size: 1rem; line-height: 1.55; }
-#chat table { font-size: .93rem; }
-#chat td, #chat th { padding: .3rem .6rem; }
-.quick button { white-space: normal; min-height: 52px; font-size: .95rem; }
-.example button { font-size: .85rem; }
-#ask textarea { font-size: 1.05rem; }
-#disclaimer { text-align: center; font-size: .8rem; color: var(--body-text-color-subdued); }
-footer { display: none !important; }
-.quick, .example { flex-wrap: wrap !important; gap: .5rem !important; }
-.quick button { flex: 1 1 150px !important; }
-.example button { flex: 1 1 200px !important; }
-@media (max-width: 640px) {
-  #lang { margin-left: 0; }
-  #lang .wrap { flex-wrap: wrap; justify-content: flex-start; }
-  .quick button { flex: 1 1 42% !important; min-height: 46px; font-size: .9rem; }
-  .example button { flex: 1 1 100% !important; }
-  #askrow { flex-wrap: wrap !important; }
-  #askrow > * { flex: 1 1 100% !important; min-width: 100% !important; }
-  #chat { min-height: 50vh; }
-}
-"""
-
-THEME = gr.themes.Soft(primary_hue="indigo", secondary_hue="slate", radius_size="lg", text_size="md")
+BOT_AVATAR = Path(__file__).parent / "assets" / "bot.svg"
+LOGO_SVG = BOT_AVATAR.read_text(encoding="utf-8").replace("<svg ", '<svg class="cb-logo" ', 1)
 
 
 def welcome(lang: str) -> list[dict]:
     return [{"role": "assistant", "content": TEXT[lang]["welcome"]}]
 
 
-def title_md(lang: str) -> str:
-    t = TEXT[lang]
-    return f"# {t['title']}\n{t['subtitle']}"
-
-
-def status_html(lang: str) -> str:
+def header_html(lang: str) -> str:
     t = TEXT[lang]
     s = snapshot()
     problems = [t[key] for key, ok in (("status_db", s["db"]["ok"]), ("status_llm", s["llm"]["ok"]),
                                        ("status_search", s["search"]["ok"])) if not ok]
-    if not problems:
-        return f'<span class="status-ok">● {t["status_ok"]}</span>'
-    return f'<div class="status-bad">⚠️ {" · ".join(problems)}<br><small>{t["status_fix"]}</small></div>'
+    if problems:
+        badge = (f'<span class="cb-status cb-bad"><span class="cb-dot"></span>{" · ".join(problems)}</span>'
+                 f'<span class="cb-fix">{t["status_fix"]}</span>')
+    else:
+        badge = f'<span class="cb-status cb-ok"><span class="cb-dot"></span>{t["status_ok"]}</span>'
+    return (f'<div class="cb-head">{LOGO_SVG}<div><p class="cb-title">CarBot</p>'
+            f'<p class="cb-sub">{t["subtitle"]}</p>{badge}</div></div>')
 
 
 def about_md(lang: str) -> str:
@@ -175,16 +143,15 @@ def switch_language(label: str, history: list):
     only_welcome = len(history) <= 1
     updates = [
         lang,
-        title_md(lang),
-        status_html(lang),
+        header_html(lang),
         welcome(lang) if only_welcome else history,
         gr.update(placeholder=t["placeholder"]),
         gr.update(value=t["send"]),
         gr.update(value=t["stop"]),
         gr.update(value=t["new_chat"]),
         gr.update(label=t["details"]),
-        f"**{t['quick']}**",
-        f"<small>{t['examples']}</small>",
+        t["quick"],
+        t["examples"],
         gr.update(label=t["about"]),
         about_md(lang),
         t["disclaimer"],
@@ -202,35 +169,35 @@ with gr.Blocks(title="CarBot", fill_height=True) as demo:
     lang = gr.State("uz")
     session_id = gr.State(lambda: str(uuid.uuid4()))
 
-    with gr.Row(equal_height=True):
-        title = gr.Markdown(title_md("uz"), elem_id="title")
+    with gr.Row(elem_id="topbar"):
+        header = gr.HTML(header_html("uz"), elem_id="header")
         language = gr.Radio(list(LANGUAGES.values()), value=LANGUAGES["uz"], show_label=False,
                             container=False, elem_id="lang")
-    status = gr.HTML(elem_id="status")
 
     chatbot = gr.Chatbot(value=welcome("uz"), elem_id="chat", show_label=False, layout="bubble",
+                         avatar_images=(None, str(BOT_AVATAR)), buttons=[],
                          feedback_options=("Like", "Dislike"), scale=1)
 
-    quick_title = gr.Markdown(f"**{TEXT['uz']['quick']}**")
-    with gr.Row(elem_classes="quick"):
-        quick_buttons = [gr.Button(label_, size="md", variant="secondary", min_width=0)
+    with gr.Row(equal_height=True, elem_id="askrow"):
+        ask = gr.Textbox(placeholder=TEXT["uz"]["placeholder"], show_label=False, container=False, scale=8,
+                         lines=1, max_lines=4, autofocus=True, elem_id="ask")
+        send = gr.Button(TEXT["uz"]["send"], variant="primary", scale=1, min_width=120, elem_id="send")
+        stop = gr.Button(TEXT["uz"]["stop"], variant="stop", scale=1, min_width=120, visible=False, elem_id="stop")
+
+    quick_title = gr.Markdown(TEXT["uz"]["quick"], elem_classes="cb-label")
+    with gr.Row(elem_classes="chips"):
+        quick_buttons = [gr.Button(label_, size="sm", variant="secondary", min_width=0)
                          for label_, _ in TEXT["uz"]["quick_actions"]]
 
-    with gr.Row(equal_height=True, elem_id="askrow"):
-        ask = gr.Textbox(placeholder=TEXT["uz"]["placeholder"], show_label=False, scale=8, lines=1,
-                         max_lines=4, autofocus=True, elem_id="ask")
-        send = gr.Button(TEXT["uz"]["send"], variant="primary", scale=1, min_width=110)
-        stop = gr.Button(TEXT["uz"]["stop"], variant="stop", scale=1, min_width=110, visible=False)
-
-    examples_title = gr.Markdown(f"<small>{TEXT['uz']['examples']}</small>")
-    with gr.Row(elem_classes="example"):
+    examples_title = gr.Markdown(TEXT["uz"]["examples"], elem_classes="cb-label")
+    with gr.Row(elem_classes=["chips", "examples"]):
         example_buttons = [gr.Button(q, size="sm", variant="secondary", min_width=0)
                            for q in TEXT["uz"]["examples_list"]]
 
-    with gr.Row():
-        new = gr.Button(TEXT["uz"]["new_chat"], size="sm")
-        details = gr.Checkbox(label=TEXT["uz"]["details"], value=False)
-    with gr.Accordion(TEXT["uz"]["about"], open=False) as about:
+    with gr.Row(elem_id="toolbar"):
+        new = gr.Button(TEXT["uz"]["new_chat"], size="sm", variant="secondary", elem_id="newchat")
+        details = gr.Checkbox(label=TEXT["uz"]["details"], value=False, container=False, elem_id="details")
+    with gr.Accordion(TEXT["uz"]["about"], open=False, elem_id="about") as about:
         about_text = gr.Markdown()
     disclaimer = gr.Markdown(TEXT["uz"]["disclaimer"], elem_id="disclaimer")
 
@@ -256,12 +223,13 @@ with gr.Blocks(title="CarBot", fill_height=True) as demo:
     language.change(
         switch_language,
         inputs=[language, chatbot],
-        outputs=[lang, title, status, chatbot, ask, send, stop, new, details, quick_title, examples_title,
+        outputs=[lang, header, chatbot, ask, send, stop, new, details, quick_title, examples_title,
                  about, about_text, disclaimer, *quick_buttons, *example_buttons],
     )
-    demo.load(status_html, inputs=lang, outputs=status)
+    demo.load(header_html, inputs=lang, outputs=header)
     demo.load(about_md, inputs=lang, outputs=about_text)
 
 
 if __name__ == "__main__":
-    demo.queue(default_concurrency_limit=1).launch(server_name="127.0.0.1", server_port=7860, theme=THEME, css=CSS)
+    demo.queue(default_concurrency_limit=1).launch(server_name="127.0.0.1", server_port=7860, theme=THEME, css=CSS,
+                                                   allowed_paths=[str(BOT_AVATAR.parent)])

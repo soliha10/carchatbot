@@ -33,5 +33,7 @@ def test_vin_card_and_histogram():
     import json
     card = render_card("decode_vin", json.dumps(DECODED), "uz")
     assert "Hyundai Sonata SEL" in card and "2 500 sm³" in card
-    bars = histogram([{"from_usd": 7000, "to_usd": 8000, "n": 10}, {"from_usd": 8000, "to_usd": 9000, "n": 5}])
-    assert bars[1].count("█") == 18 and bars[2].count("█") == 9
+    from app.agent.cards import LABELS
+    bars = histogram([{"from_usd": 7000, "to_usd": 8000, "n": 10}, {"from_usd": 8000, "to_usd": 9000, "n": 5}],
+                     LABELS["uz"])
+    assert bars[2].count("█") == 14 and bars[3].count("█") == 7

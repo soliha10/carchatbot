@@ -12,6 +12,7 @@ LABELS = {
         "utilization_fee": "Utilizatsiya yig'imi", "clearance_fee": "Rasmiylashtirish yig'imi",
         "registration": "Ro'yxatga olish", "km": "km", "count": "E'lon", "years_span": "Yillar",
         "no_data": "Bazada mos e'lon topilmadi.", "estimate": "Taxminiy hisob.",
+        "metric": "Ko'rsatkich", "value": "Qiymat", "price_band": "Narx oralig'i", "spread": "Taqsimot",
         "widened": "E'lonlar kam bo'lgani uchun yillar oralig'i ±1 yilga kengaytirildi.",
         "small_sample": "E'lonlar kam ({n} ta) — narx taxminiy, ehtiyot bo'ling.",
     },
@@ -26,6 +27,7 @@ LABELS = {
         "utilization_fee": "Утилизационный сбор", "clearance_fee": "Сбор за оформление",
         "registration": "Регистрация", "km": "км", "count": "Объявл.", "years_span": "Годы",
         "no_data": "Подходящих объявлений в базе нет.", "estimate": "Оценочный расчёт.",
+        "metric": "Показатель", "value": "Значение", "price_band": "Диапазон цены", "spread": "Распределение",
         "widened": "Объявлений мало, поэтому диапазон лет расширен на ±1 год.",
         "small_sample": "Объявлений мало ({n}) — цена ориентировочная.",
     },
@@ -40,6 +42,7 @@ LABELS = {
         "utilization_fee": "Utilization fee", "clearance_fee": "Clearance fee",
         "registration": "Registration", "km": "km", "count": "Listings", "years_span": "Years",
         "no_data": "No matching listings in the database.", "estimate": "Estimate.",
+        "metric": "Metric", "value": "Value", "price_band": "Price band", "spread": "Distribution",
         "widened": "Few listings, so the year range was widened by ±1 year.",
         "small_sample": "Only {n} listings — treat the price as a rough guide.",
     },
@@ -69,27 +72,26 @@ def parse(content: str):
         return None
 
 
-def histogram(dist: list[dict], width: int = 18) -> list[str]:
+def histogram(dist: list[dict], t: dict, width: int = 14) -> list[str]:
     peak = max((b["n"] for b in dist), default=0)
     if not peak:
         return []
-    lines = ["```"]
+    lines = [f"| {t['price_band']} | {t['spread']} | {t['n']} |", "|---|:---|---:|"]
     for b in dist:
-        bar = "█" * max(1, round(width * b["n"] / peak)) if b["n"] else ""
-        lines.append(f"{num(b['from_usd']):>8} – {num(b['to_usd']):<8} $ {bar} {b['n']}")
-    lines.append("```")
+        bar = "█" * max(1, round(width * b["n"] / peak)) if b["n"] else "·"
+        lines.append(f"| {num(b['from_usd'])} – {num(b['to_usd'])} $ | {bar} | {b['n']} |")
     return lines
 
 
 def market_card(d: dict, t: dict) -> str | None:
     if not d.get("n"):
-        return f"**{t['market']}** · {t['no_data']}"
-    head = f"**{t['market']}: {d.get('make', '')} {d.get('model', '')}**"
+        return f"#### {t['market']}\n{t['no_data']}"
+    head = f"#### {t['market']} · {d.get('make', '')} {d.get('model', '')}"
     meta = [f"{t['years']}: {d['years']}" if d.get("years") else None,
             d.get("city", "").title() or None,
             f"{t['n']}: {d['n']}"]
     rows = [
-        f"| {t['median']} | **{usd(d.get('median'))}** |",
+        f"| **{t['median']}** | **{usd(d.get('median'))}** |",
         f"| {t['p25']} | {usd(d.get('p25'))} |",
         f"| {t['p75']} | {usd(d.get('p75'))} |",
         f"| {t['range']} | {usd(d.get('min'))} – {usd(d.get('max'))} |",
@@ -98,17 +100,18 @@ def market_card(d: dict, t: dict) -> str | None:
     foot = f"<sub>{t['sources']}: {sources} · {t['date']}: {d.get('data_date', '—')}</sub>"
     notes = [f"> ⚠️ {t[d[k + '_code']].format(n=d.get('n'))}" if d.get(k + "_code") in t else f"> ⚠️ {d[k]}"
              for k in ("note", "warning") if d.get(k)]
-    chart = histogram(d.get("distribution") or [])
-    return "\n".join([head, " · ".join(m for m in meta if m), "", "| | |", "|---|---|", *rows, "", *chart,
-                      *notes, foot])
+    chart = histogram(d.get("distribution") or [], t)
+    return "\n".join([head, f"<sub>{' · '.join(m for m in meta if m)}</sub>", "",
+                      f"| {t['metric']} | {t['value']} |", "|---|---:|", *rows, "",
+                      *chart, "" if chart else "", *notes, "" if notes else "", foot])
 
 
 def listings_card(rows: list, t: dict) -> str | None:
     if not rows:
         return f"**{t['listings']}** · {t['no_data']}"
-    lines = [f"**{t['listings']}** · {len(rows)}", "",
+    lines = [f"#### {t['listings']} · {len(rows)}", "",
              f"| {t['model']} | {t['year']} | {t['mileage']} | {t['price']} | {t['city']} | {t['link']} |",
-             "|---|---|---|---|---|---|"]
+             "|---|---:|---:|---:|---|---|"]
     for r in rows[:10]:
         mileage = f"{num(r.get('mileage_km'))} {t['km']}" if r.get("mileage_km") else "—"
         src = SOURCE_NAMES.get(r.get("source"), r.get("source"))
@@ -120,8 +123,8 @@ def listings_card(rows: list, t: dict) -> str | None:
 def budget_card(rows: list, t: dict) -> str | None:
     if not rows:
         return f"**{t['budget']}** · {t['no_data']}"
-    lines = [f"**{t['budget']}**", "", f"| {t['model']} | {t['median']} | {t['count']} | {t['years_span']} |",
-             "|---|---|---|---|"]
+    lines = [f"#### {t['budget']}", "", f"| {t['model']} | {t['median']} | {t['count']} | {t['years_span']} |",
+             "|---|---:|---:|---:|"]
     for r in rows:
         lines.append(f"| {r['make']} {r['model']} | **{usd(r['median_usd'])}** | {r['n']} "
                      f"| {r['year_min']}–{r['year_max']} |")
@@ -131,7 +134,7 @@ def budget_card(rows: list, t: dict) -> str | None:
 def import_card(d: dict, t: dict) -> str | None:
     if "breakdown" not in d:
         return None
-    lines = [f"**{t['import']}**", "", f"| {t['item']} | USD | UZS |", "|---|---:|---:|"]
+    lines = [f"#### {t['import']}", "", f"| {t['item']} | USD | UZS |", "|---|---:|---:|"]
     for row in d["breakdown"]:
         lines.append(f"| {t.get(row['item'], row['item'])} | {usd(row['usd'])} | {uzs(row['uzs'])} |")
     lines.append(f"| **{t['total']}** | **{usd(d['total_usd'])}** | **{uzs(d['total_uzs'])}** |")
@@ -142,7 +145,7 @@ def import_card(d: dict, t: dict) -> str | None:
     lines.append("")
     if d.get("verdict"):
         icon = "🟢" if d.get("cheaper") == "import" else "🔵"
-        lines.append(f"{icon} **{d['verdict']}**")
+        lines.append(f"> {icon} **{d['verdict']}**")
         lines.append("")
     rules = d.get("rules_source") or {}
     foot = [f"{t['rules']}: [{rules.get('url', '').split('/')[2] if rules.get('url') else '—'}]({rules.get('url', '')})"
@@ -170,7 +173,8 @@ def vin_card(d: dict, language: str) -> str | None:
               d.get("transmission"), d.get("plant_country")]
     rows = [f"| {n} | {v} |" for n, v in zip(names, values) if v]
     notes = [f"> ⚠️ {d['warning']}"] if d.get("warning") else []
-    return "\n".join([f"**{title}: `{d['vin']}`**", "", "| | |", "|---|---|", *rows, "", *notes,
+    return "\n".join([f"#### {title} · `{d['vin']}`", "", f"| {names[0]} | {values[0]} |", "|---|---|", *rows[1:], "",
+                      *notes,
                       "<sub>NHTSA vPIC · https://vpic.nhtsa.dot.gov</sub>"])
 
 

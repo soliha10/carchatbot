@@ -2,7 +2,6 @@ LANGUAGES = {"uz": "O'zbekcha", "ru": "Русский", "en": "English"}
 
 TEXT = {
     "uz": {
-        "title": "🚗 CarBot",
         "subtitle": "Mashina narxlari, e'lonlar va chet eldan olib kelish bo'yicha yordamchi",
         "placeholder": "Savolingizni yozing, masalan: 2019 Cobalt avtomat qancha turadi?",
         "send": "Yuborish",
@@ -63,7 +62,6 @@ TEXT = {
         ],
     },
     "ru": {
-        "title": "🚗 CarBot",
         "subtitle": "Помощник по ценам на авто, объявлениям и ввозу из-за границы",
         "placeholder": "Напишите вопрос, например: Сколько стоит Кобальт 2019 автомат?",
         "send": "Отправить",
@@ -124,7 +122,6 @@ TEXT = {
         ],
     },
     "en": {
-        "title": "🚗 CarBot",
         "subtitle": "Your helper for car prices, listings and importing cars to Uzbekistan",
         "placeholder": "Ask a question, e.g.: How much is a 2019 Chevrolet Cobalt automatic?",
         "send": "Send",
