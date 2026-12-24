@@ -274,8 +274,25 @@ def apply_vin(request: Request, decoded: dict) -> Request:
     return Request(**data)
 
 
+FOLLOWUP_RE = re.compile(
+    r"-?chi\b|\bshu\b|\buni(ng)?\b|\bbuni\b|\bularni\b|^\s*(a|а|и|and|what about|how about)\b|что насч|а если"
+    r"|\bего\b|\bеё\b|\bих\b|\bit\b|\bthem\b|\bthose\b"
+    r"|kamchilig|kamchiliklari|afzallig|afzalliklari|muammolari|sarfi\b|rasxodi|ehtiyot qismlari"
+    r"|недостатк|минусы|плюсы|расход\b|its\b|problems\b|cons\b|pros\b",
+    re.I,
+)
+WORD_RE = re.compile(r"[^\W\d_]{3,}", re.U)
+
+
+def is_followup(text: str, intent: str | None) -> bool:
+    if FOLLOWUP_RE.search(text):
+        return True
+    return intent != "advice" and len(WORD_RE.findall(text)) <= 3
+
+
 def apply_followup(request: Request, previous: Request | None, text: str) -> Request:
-    if previous is None or request.model or not previous.model or request.budget_usd:
+    if previous is None or request.model or not previous.model or request.budget_usd \
+            or not is_followup(text, request.intent):
         return request
     data = request.model_dump()
     data.update(make=previous.make, model=previous.model, followup=True)

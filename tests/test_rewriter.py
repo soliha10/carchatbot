@@ -74,3 +74,20 @@ def test_transmission():
     assert parse_request("Gentra 2019 avtomat").transmission == "automatic"
     assert parse_request("Spark mexanika qancha").transmission == "manual"
     assert parse_request("Cobalt 2020").transmission is None
+
+
+def test_followup_only_when_it_is_a_followup():
+    from app.agent.rewriter import apply_followup
+    first = parse_request("2019 Cobalt avtomat qancha turadi?")
+    tracker = apply_followup(parse_request("2024-yilgi treker narxi qancha"), first, "2024-yilgi treker narxi qancha")
+    assert tracker.model == "Tracker" and not tracker.followup
+    ev = apply_followup(parse_request("Elektromobil olsam bo'ladimi?"), first, "Elektromobil olsam bo'ladimi?")
+    assert ev.model is None
+    cons = apply_followup(parse_request("kamchiliklari nima?"), first, "kamchiliklari nima?")
+    assert cons.model == "Cobalt" and cons.followup
+
+
+@pytest.mark.parametrize("text, model", [("treker 2024", "Tracker"), ("malibuu 2020", "Malibu"),
+                                          ("sonnata 2021", "Sonata"), ("kamchiliklari nima", None)])
+def test_fuzzy_model_names(text, model):
+    assert parse_request(text).model == model
