@@ -14,6 +14,7 @@ dependencies = [
   "pydantic>=2",
   "pydantic-settings",
   "selectolax>=1.0.2",
+  "gradio>=6.34.0",
 ]
 
 [dependency-groups]
