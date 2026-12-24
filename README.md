@@ -17,7 +17,7 @@ Faqat open-source va bepul vositalar: Ollama (Qwen3 4B Instruct, bge-m3), Postgr
 - Docker Desktop
 - [uv](https://docs.astral.sh/uv/)
 - [Ollama](https://ollama.com)
-- 8 GB+ RAM (16 GB bo'lsa `qwen3:8b` sifatliroq javob beradi)
+- 8 GB+ RAM, ~10 GB bo'sh disk (modellar va Docker obrazlari uchun)
 
 ## Ishga tushirish
 
@@ -26,7 +26,7 @@ Barcha buyruqlar loyiha papkasida, ketma-ket ishga tushiriladi.
 1. Repozitoriyni yuklab olish:
 
 ```bash
-git clone <repo-url> carchatbot
+git clone https://github.com/soliha10/carchatbot.git
 cd carchatbot
 ```
 
@@ -53,7 +53,7 @@ uv sync
 5. LLM va embedding modellarini yuklab olish:
 
 ```bash
-ollama pull qwen3:4b-instruct-2507-q4_K_M
+ollama pull gemma4:e2b-it-qat
 ollama pull bge-m3
 ```
 
