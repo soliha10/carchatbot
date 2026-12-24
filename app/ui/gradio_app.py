@@ -84,23 +84,46 @@ def respond(message: str, history: list, session_id: str, lang: str, details: bo
     history = [*history, {"role": "user", "content": message}]
     steps: list[dict] = []
     open_steps: dict[str, tuple[dict, float]] = {}
+    agent_steps: dict[str, dict] = {}
+    active: list[str] = []
     cards: list[str] = []
     text = ""
     draft = ""
     status = t["thinking"]
 
     def render() -> list[dict]:
-        body = "\n\n---\n\n".join([*cards, text.strip()] if text.strip() else cards)
-        if not body:
-            body = f"_{status}_"
-        elif not text.strip():
-            body = f"{body}\n\n_{status}_"
+        if text.strip():
+            body = "\n\n".join([text.strip(), *cards])
+        else:
+            working = " · ".join(t["agents"][a] for a in active if a in t["agents"])
+            line = f"_{working} {t['agents']['working']}_" if working else f"_{status}_"
+            body = "\n\n".join([line, *cards])
         return [*history, *(steps if details else []), {"role": "assistant", "content": body}]
 
     yield render(), ""
     for event in stream_answer(message, thread_id=session_id, ui_language=lang):
         kind = event["type"]
-        if kind == "tool_call":
+        if kind == "agent":
+            name = event["agent"]
+            if event["status"] == "start":
+                active.append(name)
+                step = {"role": "assistant", "content": "",
+                        "metadata": {"title": t["agents"].get(name, name), "status": "pending"}}
+                agent_steps[name] = step
+                steps.append(step)
+            else:
+                if name in active:
+                    active.remove(name)
+                if name in agent_steps:
+                    agent_steps[name]["metadata"]["status"] = "done"
+                    agent_steps[name]["metadata"]["duration"] = event.get("seconds")
+        elif kind == "tool_call" and event.get("agent") in agent_steps:
+            shown = {k: v for k, v in event["args"].items() if v not in (None, "") and k != "price_source"}
+            agent_steps[event["agent"]]["content"] += f"`{event['tool']}` " + ", ".join(
+                f"{k}={v}" for k, v in shown.items()) + "\n\n"
+        elif kind == "tool_result" and event.get("agent") in agent_steps:
+            agent_steps[event["agent"]]["content"] += short_result(event["content"]) + "\n\n"
+        elif kind == "tool_call":
             status = t["tools"].get(event["tool"], t["thinking"])
             step = step_message(event["tool"], event["args"])
             open_steps[event["tool"]] = (step, time.perf_counter())

@@ -5,7 +5,7 @@ FONT = [gr.themes.GoogleFont("Inter"), "system-ui", "-apple-system", "Segoe UI",
 FONT_MONO = [gr.themes.GoogleFont("JetBrains Mono"), "ui-monospace", "SFMono-Regular", "Menlo", "monospace"]
 
 THEME = gr.themes.Base(
-    primary_hue=gr.themes.colors.indigo,
+    primary_hue=gr.themes.colors.violet,
     secondary_hue=gr.themes.colors.slate,
     neutral_hue=gr.themes.colors.slate,
     radius_size=gr.themes.sizes.radius_lg,
@@ -33,13 +33,13 @@ THEME = gr.themes.Base(
     input_background_fill_dark="#0f172a",
     input_border_color="#dfe3ec",
     input_border_color_dark="#334155",
-    input_border_color_focus="#6366f1",
-    input_shadow_focus="0 0 0 3px rgba(99, 102, 241, .18)",
+    input_border_color_focus="#8b5cf6",
+    input_shadow_focus="0 0 0 3px rgba(139, 92, 246, .18)",
     input_radius="14px",
     button_large_radius="14px",
     button_small_radius="999px",
-    button_primary_background_fill="#4f46e5",
-    button_primary_background_fill_hover="#4338ca",
+    button_primary_background_fill="#7c3aed",
+    button_primary_background_fill_hover="#6d28d9",
     button_primary_text_color="#ffffff",
     button_secondary_background_fill="#ffffff",
     button_secondary_background_fill_dark="#111827",
@@ -54,9 +54,9 @@ THEME = gr.themes.Base(
 )
 
 CSS = """
-:root { --cb-accent: #4f46e5; --cb-accent-soft: #eef2ff; --cb-line: #e6e9f0; --cb-muted: #64748b;
+:root { --cb-accent: #7c3aed; --cb-accent-soft: #f3efff; --cb-line: #e6e9f0; --cb-muted: #64748b;
   --cb-surface: #ffffff; --cb-page: #f7f8fb; }
-.dark { --cb-accent-soft: rgba(99, 102, 241, .16); --cb-line: #1f2937; --cb-muted: #94a3b8;
+.dark { --cb-accent: #a78bfa; --cb-accent-soft: rgba(139, 92, 246, .18); --cb-line: #1f2937; --cb-muted: #94a3b8;
   --cb-surface: #111827; --cb-page: #0b1020; }
 
 html, body { height: 100%; overflow: hidden; }
@@ -151,6 +151,7 @@ footer { display: none !important; }
 #chat .message th[align=right], #chat .message td[align=right] { text-align: right !important; white-space: nowrap; }
 #chat .message th[align=left], #chat .message td[align=left] { text-align: left !important; }
 #chat .message td a { white-space: nowrap; }
+#chat .message td[align=left] { color: var(--cb-accent); letter-spacing: -1px; }
 #chat .message tr:last-child td { border-bottom: 0 !important; }
 #chat .message tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--cb-line) 22%, transparent); }
 #chat .message a { color: var(--cb-accent); text-decoration: none; font-weight: 500; }
@@ -161,7 +162,7 @@ footer { display: none !important; }
 #ask { flex: 0 0 auto !important; margin-top: 4px; border: 1px solid var(--cb-line) !important;
   border-radius: 22px !important; background: var(--cb-surface) !important; padding: 6px 6px 6px 16px !important;
   box-shadow: 0 4px 24px rgba(15, 23, 42, .06) !important; transition: border-color .15s, box-shadow .15s; }
-#ask:focus-within { border-color: var(--cb-accent) !important; box-shadow: 0 0 0 4px rgba(99, 102, 241, .12) !important; }
+#ask:focus-within { border-color: var(--cb-accent) !important; box-shadow: 0 0 0 4px rgba(139, 92, 246, .14) !important; }
 #ask textarea { border: 0 !important; box-shadow: none !important; background: transparent !important;
   font-size: 1rem !important; line-height: 1.5 !important; padding: 8px 0 !important; min-height: 24px; resize: none; }
 #ask button { width: 38px !important; height: 38px !important; min-width: 38px !important; border-radius: 50% !important;
@@ -169,6 +170,7 @@ footer { display: none !important; }
 #ask button:disabled { opacity: .35; }
 #ask button svg { width: 18px; height: 18px; }
 
+#chat .message .cb-agents { font-size: .85rem; color: var(--cb-muted); }
 #disclaimer { flex: 0 0 auto !important; padding: 6px 0 12px; min-height: 0 !important; }
 #disclaimer p { text-align: center; margin: 0; }
 #disclaimer sub { font-size: .75rem; color: var(--cb-muted); }
