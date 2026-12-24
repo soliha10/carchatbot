@@ -19,6 +19,7 @@ UZ_WORDS_RE = re.compile(
     r"|kerak|emas|ham|lekin|yoki|agar|sizga|siz|uni|shu|ushbu|asosida|ga|da|dan)\b",
     re.I,
 )
+UZ_LATIN_HINT_RE = re.compile(r"[og]['ʻ‘’`]|\b\w+(?:chi|mi|ni|ga|da|dan|gacha|lar)\b", re.I)
 YEAR_RE = re.compile(r"(?<![\d$])(19[89]\d|20[0-3]\d)(?![\d.,])(?!\s*(?:\$|usd|dollar|долл|so'm|сум|ming|тыс))", re.I)
 ENGINE_RE = re.compile(r"(?<![\d.])([0-6][.,]\d)\s*(?:l\b|л\b|litr\w*|литр\w*|turbo|t\b|tsi|tfsi)?", re.I)
 ENGINE_CC_RE = re.compile(r"\b(\d{3,4})\s*(?:cc|sm3|sm³|см3|см³|куб)", re.I)
@@ -111,14 +112,18 @@ class Request(BaseModel):
 LANGUAGE_NAMES = {"uz": "Uzbek (Latin script)", "ru": "Russian", "en": "English"}
 
 
-def detect_language(text: str) -> Literal["uz", "ru", "en"]:
+def detect_language(text: str, default: Literal["uz", "ru", "en"] = "uz") -> Literal["uz", "ru", "en"]:
     if UZ_CYRILLIC_RE.search(text):
         return "uz"
     if CYRILLIC_RE.search(text):
         return "ru"
     en = len(EN_WORDS_RE.findall(text))
-    uz = len(UZ_WORDS_RE.findall(text))
-    return "en" if en >= 2 and en > uz else "uz"
+    uz = len(UZ_WORDS_RE.findall(text)) + len(UZ_LATIN_HINT_RE.findall(text))
+    if en >= 2 and en > uz:
+        return "en"
+    if uz:
+        return "uz"
+    return default
 
 
 def detect_model(text: str) -> tuple[str, str] | None:
@@ -168,13 +173,13 @@ def detect_intent(text: str, has_model: bool, budget: int | None, country: str |
     return None
 
 
-def parse_request(text: str) -> Request:
+def parse_request(text: str, default_language: Literal["uz", "ru", "en"] = "uz") -> Request:
     years = sorted(int(y) for y in YEAR_RE.findall(text))
     budget = detect_budget(text)
     found = detect_model(text)
     country = detect_country(text)
     return Request(
-        language=detect_language(text),
+        language=detect_language(text, default_language),
         make=found[0] if found else None,
         model=found[1] if found else None,
         year_from=years[0] if years else None,

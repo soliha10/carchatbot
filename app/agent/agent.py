@@ -50,9 +50,9 @@ def get_agent():
                         checkpointer=InMemorySaver())
 
 
-def stream_answer(user_text: str, thread_id: str) -> Iterator[dict]:
+def stream_answer(user_text: str, thread_id: str, ui_language: str = "uz") -> Iterator[dict]:
     started = time.perf_counter()
-    request = apply_followup(parse_request(user_text), LAST_REQUEST.get(thread_id), user_text)
+    request = apply_followup(parse_request(user_text, ui_language), LAST_REQUEST.get(thread_id), user_text)
     vin_result = None
     if request.vin:
         yield {"type": "tool_call", "tool": "decode_vin", "args": {"vin": request.vin}}
