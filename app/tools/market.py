@@ -191,8 +191,10 @@ def local_stats(model: str, make: str | None, year_from: int | None, year_to: in
         result["city"] = city
     if widened:
         result["note"] = "E'lonlar kam bo'lgani uchun yil oralig'i ±1 yilga kengaytirildi."
+        result["note_code"] = "widened"
     if row["n"] < 5:
         result["warning"] = f"Ma'lumot kam (n={row['n']}), statistika ishonchli emas."
+        result["warning_code"] = "small_sample"
     return result
 
 

@@ -40,3 +40,9 @@ def test_followup_keeps_car():
     assert (second.model, second.year_from, second.intent, second.followup) == ("Cobalt", 2021, "price", True)
     budget = apply_followup(parse_request("10 000$ gacha nima olsam bo'ladi?"), first, "x")
     assert budget.model is None and budget.intent == "budget"
+
+
+def test_notes_are_localized():
+    stats = {**STATS, "n": 3, "note": "x", "note_code": "widened", "warning": "y", "warning_code": "small_sample"}
+    ru = render_card("market_stats", json.dumps(stats), "ru")
+    assert "расширен" in ru and "Объявлений мало (3)" in ru

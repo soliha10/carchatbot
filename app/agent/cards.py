@@ -12,6 +12,8 @@ LABELS = {
         "utilization_fee": "Utilizatsiya yig'imi", "clearance_fee": "Rasmiylashtirish yig'imi",
         "registration": "Ro'yxatga olish", "km": "km", "count": "E'lon", "years_span": "Yillar",
         "no_data": "Bazada mos e'lon topilmadi.", "estimate": "Taxminiy hisob.",
+        "widened": "E'lonlar kam bo'lgani uchun yillar oralig'i ±1 yilga kengaytirildi.",
+        "small_sample": "E'lonlar kam ({n} ta) — narx taxminiy, ehtiyot bo'ling.",
     },
     "ru": {
         "market": "Цены на местном рынке", "listings": "Объявления", "budget": "Модели в рамках бюджета",
@@ -24,6 +26,8 @@ LABELS = {
         "utilization_fee": "Утилизационный сбор", "clearance_fee": "Сбор за оформление",
         "registration": "Регистрация", "km": "км", "count": "Объявл.", "years_span": "Годы",
         "no_data": "Подходящих объявлений в базе нет.", "estimate": "Оценочный расчёт.",
+        "widened": "Объявлений мало, поэтому диапазон лет расширен на ±1 год.",
+        "small_sample": "Объявлений мало ({n}) — цена ориентировочная.",
     },
     "en": {
         "market": "Local market price", "listings": "Listings", "budget": "Models within budget",
@@ -36,6 +40,8 @@ LABELS = {
         "utilization_fee": "Utilization fee", "clearance_fee": "Clearance fee",
         "registration": "Registration", "km": "km", "count": "Listings", "years_span": "Years",
         "no_data": "No matching listings in the database.", "estimate": "Estimate.",
+        "widened": "Few listings, so the year range was widened by ±1 year.",
+        "small_sample": "Only {n} listings — treat the price as a rough guide.",
     },
 }
 
@@ -90,7 +96,8 @@ def market_card(d: dict, t: dict) -> str | None:
     ]
     sources = ", ".join(SOURCE_NAMES.get(s, s) for s in d.get("sources") or [])
     foot = f"<sub>{t['sources']}: {sources} · {t['date']}: {d.get('data_date', '—')}</sub>"
-    notes = [f"> ⚠️ {d[k]}" for k in ("note", "warning") if d.get(k)]
+    notes = [f"> ⚠️ {t[d[k + '_code']].format(n=d.get('n'))}" if d.get(k + "_code") in t else f"> ⚠️ {d[k]}"
+             for k in ("note", "warning") if d.get(k)]
     chart = histogram(d.get("distribution") or [])
     return "\n".join([head, " · ".join(m for m in meta if m), "", "| | |", "|---|---|", *rows, "", *chart,
                       *notes, foot])
