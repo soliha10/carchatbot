@@ -1,6 +1,6 @@
-# CarBot eval — 20261224-1605
+# CarBot eval — 20261224-1654
 
-Model: `gemma4:e2b-it-qat` · savollar: 30
+Model: `gemma4:e2b-it-qat` · savollar: 34
 
 | Metrika | Natija | Maqsad |
 |---|---|---|
@@ -10,7 +10,7 @@ Model: `gemma4:e2b-it-qat` · savollar: 30
 | To'qilgan raqam (yakuniy javobda) | 0% | ≈ 0% |
 | Guard tahrir qilgan javoblar | 1 | — |
 | Xatolar | 0 | 0 |
-| Kechikish p50 / p95 | 0.0 s / 13.0 s | — |
+| Kechikish p50 / p95 | 0.0 s / 26.9 s | — |
 
 | ID | Tool | Til | Guard | s | Chaqirilgan toollar |
 |---|---|---|---|---|---|
@@ -29,18 +29,22 @@ Model: `gemma4:e2b-it-qat` · savollar: 30
 | import_uz_1 | ✅ | ✅ | — | 0.0 | landed_cost |
 | import_ru_1 | ✅ | ✅ | — | 0.1 | landed_cost |
 | import_en_1 | ✅ | ✅ | — | 0.0 | landed_cost |
-| import_web_uz_1 | ✅ | ✅ | — | 1.7 | web_search, landed_cost |
-| info_uz_1 | ✅ | ✅ | — | 11.4 | knowledge_search |
-| info_en_1 | ✅ | ✅ | — | 11.1 | knowledge_search |
-| info_ru_1 | ✅ | ✅ | — | 12.9 | knowledge_search |
-| info_uz_2 | ✅ | ✅ | — | 13.1 | knowledge_search |
-| followup_uz_1 | ✅ | ✅ | — | 0.0 | market_stats |
+| import_web_uz_1 | ✅ | ✅ | — | 1.3 | web_search, landed_cost |
+| info_uz_1 | ✅ | ✅ | — | 11.5 | knowledge_search |
+| info_en_1 | ✅ | ✅ | — | 27.6 | knowledge_search |
+| info_ru_1 | ✅ | ✅ | — | 30.3 | knowledge_search |
+| info_uz_2 | ✅ | ✅ | — | 15.9 | knowledge_search |
+| followup_uz_1 | ✅ | ✅ | — | 0.1 | market_stats |
 | followup_ru_1 | ✅ | ✅ | — | 0.0 | search_listings |
 | typo_uz_1 | ✅ | ✅ | — | 0.0 | market_stats |
 | price_uz_5 | ✅ | ✅ | — | 0.0 | market_stats |
 | listings_uz_2 | ✅ | ✅ | — | 0.0 | search_listings |
 | budget_en_1 | ✅ | ✅ | — | 0.0 | budget_options |
 | import_ev_uz_1 | ✅ | ✅ | — | 0.0 | landed_cost |
-| vin_en_1 | ✅ | ✅ | — | 0.7 | decode_vin, market_stats |
-| unknown_uz_1 | ✅ | ✅ | tahrir | 26.3 | — |
+| vin_en_1 | ✅ | ✅ | — | 1.0 | decode_vin, market_stats |
+| unknown_uz_1 | ✅ | ✅ | tahrir | 26.6 | — |
 | trap_uz_1 | ✅ | ✅ | — | 0.0 | market_stats |
+| find_uz_1 | ✅ | ✅ | — | 0.0 | car_finder |
+| find_ru_1 | ✅ | ✅ | — | 0.0 | car_finder |
+| find_en_1 | ✅ | ✅ | — | 0.0 | car_finder |
+| typo_uz_2 | ✅ | ✅ | — | 0.0 | market_stats |

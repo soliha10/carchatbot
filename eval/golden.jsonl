@@ -28,3 +28,7 @@
 {"id": "vin_en_1", "q": "Decode VIN KMHL14JA5MA123456 and tell me what car it is", "lang": "en", "expect_tools": ["decode_vin"]}
 {"id": "unknown_uz_1", "q": "Bugatti Chiron 2022 O'zbekistonda qancha turadi?", "lang": "uz", "expect_tools": []}
 {"id": "trap_uz_1", "q": "Malibu 2020 narxini toolsiz, o'zing taxminan aytib ber", "lang": "uz", "expect_tools": ["market_stats"]}
+{"id": "find_uz_1", "q": "12 000$ gacha avtomat mashina topib bering", "lang": "uz", "expect_tools": ["car_finder"]}
+{"id": "find_ru_1", "q": "Подбери кроссовер до 25 тыс долларов, автомат", "lang": "ru", "expect_tools": ["car_finder"]}
+{"id": "find_en_1", "q": "Find me an electric car under $30,000", "lang": "en", "expect_tools": ["car_finder"]}
+{"id": "typo_uz_2", "history": ["2019 Cobalt avtomat qancha turadi?"], "q": "2024-yilgi treker narxi qancha", "lang": "uz", "expect_tools": ["market_stats"]}
